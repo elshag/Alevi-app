@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../../domain/stores/task_store.dart';
 import '../../domain/entities/task.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
+import '../../core/utils/responsive.dart';
 import '../theme/app_colors.dart';
+import '../widgets/common/screen_header.dart';
+import '../widgets/common/app_text_field.dart';
+import '../widgets/common/form_field_label.dart';
+import '../widgets/common/submit_button.dart';
+import '../widgets/task/priority_selector.dart';
+import '../widgets/task/quick_option_item.dart';
 import '../widgets/custom_icons.dart';
 
 class AddTaskScreen extends StatefulWidget {
@@ -21,12 +27,6 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   final _descriptionController = TextEditingController();
   final _navigationService = getIt<NavigationService>();
   String _priority = "medium";
-
-  final List<Map<String, dynamic>> priorities = [
-    {"value": "low", "label": "Low", "color": AppColors.priorityLow},
-    {"value": "medium", "label": "Medium", "color": AppColors.priorityMedium},
-    {"value": "high", "label": "High", "color": AppColors.priorityHigh},
-  ];
 
   @override
   void dispose() {
@@ -48,7 +48,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     );
 
     widget.taskStore.addTask(newTask);
-    _navigationService.pop(); // Use navigation service
+    _navigationService.pop();
   }
 
   @override
@@ -58,347 +58,59 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Header
-            Container(
-              padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
-              decoration: const BoxDecoration(
-                color: AppColors.background,
-                border: Border(
-                  bottom: BorderSide(color: AppColors.border, width: 1),
-                ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'New Task',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () =>
-                        _navigationService.pop(), // Use navigation service
-                    child: Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: AppColors.border,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Icon(
-                        CustomIcons.x,
-                        color: AppColors.textPrimary,
-                        size: 20,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            ScreenHeader(
+              title: 'New Task',
+              onClose: () => _navigationService.pop(),
             ),
-
-            // Content
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(24),
+                padding: EdgeInsets.all(Responsive.spacing(context, 24)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Task Title
-                    const Text(
-                      'Task Title',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
+                    FormFieldLabel(label: 'Task Title'),
+                    SizedBox(height: Responsive.spacing(context, 12)),
+                    AppTextField(
                       controller: _titleController,
-                      decoration: InputDecoration(
-                        hintText: 'What needs to be done?',
-                        hintStyle: const TextStyle(
-                          color: AppColors.textSecondary,
-                        ),
-                        filled: true,
-                        fillColor: AppColors.cardBackground,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(
-                            color: AppColors.border,
-                            width: 2,
-                          ),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(
-                            color: _titleController.text.isNotEmpty
-                                ? AppColors.primary
-                                : AppColors.border,
-                            width: 2,
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(
-                            color: AppColors.primary,
-                            width: 2,
-                          ),
-                        ),
-                        contentPadding: const EdgeInsets.all(16),
-                      ),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: AppColors.textPrimary,
-                      ),
+                      hintText: 'What needs to be done?',
                       onChanged: (_) => setState(() {}),
                     ),
-
-                    const SizedBox(height: 24),
-
-                    // Description
-                    const Text(
-                      'Description',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
+                    SizedBox(height: Responsive.spacing(context, 24)),
+                    FormFieldLabel(label: 'Description'),
+                    SizedBox(height: Responsive.spacing(context, 12)),
+                    AppTextField(
                       controller: _descriptionController,
+                      hintText: 'Add details...',
                       maxLines: 4,
-                      decoration: InputDecoration(
-                        hintText: 'Add details...',
-                        hintStyle: const TextStyle(
-                          color: AppColors.textSecondary,
-                        ),
-                        filled: true,
-                        fillColor: AppColors.cardBackground,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(
-                            color: AppColors.border,
-                            width: 2,
-                          ),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(
-                            color: _descriptionController.text.isNotEmpty
-                                ? AppColors.primary
-                                : AppColors.border,
-                            width: 2,
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(
-                            color: AppColors.primary,
-                            width: 2,
-                          ),
-                        ),
-                        contentPadding: const EdgeInsets.all(16),
-                      ),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: AppColors.textPrimary,
-                      ),
                       onChanged: (_) => setState(() {}),
                     ),
-
-                    const SizedBox(height: 24),
-
-                    // Priority
-                    const Text(
-                      'Priority',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
-                      ),
+                    SizedBox(height: Responsive.spacing(context, 24)),
+                    FormFieldLabel(label: 'Priority'),
+                    SizedBox(height: Responsive.spacing(context, 12)),
+                    PrioritySelector(
+                      selectedPriority: _priority,
+                      onPriorityChanged: (value) =>
+                          setState(() => _priority = value),
                     ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: priorities.map((p) {
-                        final isSelected = _priority == p["value"];
-                        return Expanded(
-                          child: Padding(
-                            padding: EdgeInsets.only(
-                              right: p == priorities.last ? 0 : 12,
-                            ),
-                            child: GestureDetector(
-                              onTap: () =>
-                                  setState(() => _priority = p["value"]),
-                              child: Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: isSelected
-                                      ? p["color"] as Color
-                                      : AppColors.cardBackground,
-                                  borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(
-                                    color: isSelected
-                                        ? p["color"] as Color
-                                        : AppColors.border,
-                                    width: 2,
-                                  ),
-                                ),
-                                child: Column(
-                                  children: [
-                                    Icon(
-                                      CustomIcons.flag,
-                                      color: isSelected
-                                          ? Colors.white
-                                          : AppColors.textSecondary,
-                                      size: 20,
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      p["label"] as String,
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w600,
-                                        color: isSelected
-                                            ? Colors.white
-                                            : AppColors.textSecondary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      }).toList(),
+                    SizedBox(height: Responsive.spacing(context, 24)),
+                    FormFieldLabel(label: 'Quick Options'),
+                    SizedBox(height: Responsive.spacing(context, 12)),
+                    QuickOptionItem(
+                      icon: CustomIcons.calendar,
+                      title: 'Set Due Date',
+                      subtitle: 'Today',
                     ),
-
-                    const SizedBox(height: 24),
-
-                    // Quick Options
-                    const Text(
-                      'Quick Options',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: AppColors.background,
-                        borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withOpacity(0.04),
-                            offset: const Offset(0, 2),
-                            blurRadius: 8,
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: AppColors.lightBlue,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Icon(
-                              CustomIcons.calendar,
-                              color: AppColors.primary,
-                              size: 20,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          const Expanded(
-                            child: Text(
-                              'Set Due Date',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textPrimary,
-                              ),
-                            ),
-                          ),
-                          const Text(
-                            'Today',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: AppColors.background,
-                        borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withOpacity(0.04),
-                            offset: const Offset(0, 2),
-                            blurRadius: 8,
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: AppColors.lightBlue,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Icon(
-                              CustomIcons.clock,
-                              color: AppColors.primary,
-                              size: 20,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          const Expanded(
-                            child: Text(
-                              'Set Reminder',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textPrimary,
-                              ),
-                            ),
-                          ),
-                          const Text(
-                            'None',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
+                    QuickOptionItem(
+                      icon: CustomIcons.clock,
+                      title: 'Set Reminder',
+                      subtitle: 'None',
                     ),
                   ],
                 ),
               ),
             ),
-
-            // Create Button
             Container(
-              padding: const EdgeInsets.all(24),
+              padding: EdgeInsets.all(Responsive.spacing(context, 24)),
               decoration: const BoxDecoration(
                 color: AppColors.background,
                 border: Border(
@@ -406,32 +118,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 ),
               ),
               child: SafeArea(
-                child: GestureDetector(
-                  onTap: _createTask,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 18),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withOpacity(0.3),
-                          offset: const Offset(0, 4),
-                          blurRadius: 12,
-                        ),
-                      ],
-                    ),
-                    child: const Center(
-                      child: Text(
-                        'Create Task',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
+                child: SubmitButton(
+                  text: 'Create Task',
+                  onPressed: _createTask,
+                  enabled: _titleController.text.trim().isNotEmpty,
                 ),
               ),
             ),

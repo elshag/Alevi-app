@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "677720976970",
+    "project_id": "mindpilot-dcfae",
+    "storage_bucket": "mindpilot-dcfae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:677720976970:android:273a6928a43639a6c440b3",
+        "android_client_info": {
+          "package_name": "com.mindpilot.mindpilot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtjhH5KRGDnw56do1H_mLUoWZNA51jsaE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

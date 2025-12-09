@@ -22,6 +22,9 @@ abstract class ApiService {
   @POST('/auth/logout')
   Future<void> logout();
 
+  @POST('/auth/forgot-password')
+  Future<void> forgotPassword(@Body() Map<String, dynamic> data);
+
   // Task endpoints
   @GET('/tasks')
   Future<List<Task>> getTasks();

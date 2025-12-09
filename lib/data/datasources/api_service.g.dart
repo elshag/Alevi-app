@@ -69,6 +69,8 @@ class _ApiService implements ApiService {
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, _result);
       rethrow;
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, _result);
     }
     return _value;
   }
@@ -112,6 +114,26 @@ class _ApiService implements ApiService {
           .compose(
             _dio.options,
             '/auth/logout',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    await _dio.fetch<void>(_options);
+  }
+
+  @override
+  Future<void> forgotPassword(Map<String, dynamic> data) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(data);
+    final _options = _setStreamType<void>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/auth/forgot-password',
             queryParameters: queryParameters,
             data: _data,
           )

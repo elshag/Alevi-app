@@ -29,12 +29,12 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
+    gh.singleton<_i796.NavigationService>(() => _i796.NavigationService());
     gh.singleton<_i234.CoachStore>(() => _i234.CoachStore());
     gh.singleton<_i560.TaskStore>(() => _i560.TaskStore());
     gh.singleton<_i77.PlannerStore>(() => _i77.PlannerStore());
     gh.singleton<_i802.FocusStore>(() => _i802.FocusStore());
     gh.singleton<_i877.AuthStore>(() => _i877.AuthStore());
-    gh.singleton<_i796.NavigationService>(() => _i796.NavigationService());
     gh.lazySingleton<_i361.Dio>(() => dioModule.dio());
     gh.lazySingleton<_i1039.ApiService>(
       () => dioModule.apiService(gh<_i361.Dio>()),

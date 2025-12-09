@@ -5,6 +5,10 @@ import '../screens/add_task_screen.dart';
 import '../screens/coach_screen.dart';
 import '../screens/focus_screen.dart';
 import '../screens/planner_screen.dart';
+import '../screens/login_screen.dart';
+import '../screens/register_screen.dart';
+import '../screens/forgot_password_screen.dart';
+import '../screens/profile_screen.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/constants/app_routes.dart';
@@ -12,13 +16,13 @@ import '../../domain/stores/task_store.dart';
 import '../../domain/stores/coach_store.dart';
 import '../../domain/stores/focus_store.dart';
 import '../../domain/stores/planner_store.dart';
+import '../../domain/stores/auth_store.dart';
 import '../widgets/custom_icons.dart';
 import '../theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 
 class AppRouter {
-  final NavigationService _navigationService = getIt<NavigationService>();
-
   AppRouter();
 
   GoRouter get router => _router;
@@ -52,6 +56,11 @@ class AppRouter {
               child: CoachScreen(coachStore: getIt<CoachStore>()),
             ),
           ),
+          GoRoute(
+            path: AppRoutes.profile,
+            pageBuilder: (context, state) =>
+                _buildScaleFadePage(state: state, child: const ProfileScreen()),
+          ),
         ],
       ),
       GoRoute(
@@ -68,10 +77,26 @@ class AppRouter {
           child: FocusScreen(focusStore: getIt<FocusStore>()),
         ),
       ),
+      GoRoute(
+        path: AppRoutes.login,
+        pageBuilder: (context, state) =>
+            _buildModalScalePage(state: state, child: const LoginScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        pageBuilder: (context, state) =>
+            _buildModalScalePage(state: state, child: const RegisterScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        pageBuilder: (context, state) => _buildModalScalePage(
+          state: state,
+          child: const ForgotPasswordScreen(),
+        ),
+      ),
     ],
   );
 
-  // Helper method for scale + fade transition (for bottom nav screens)
   Page _buildScaleFadePage({
     required GoRouterState state,
     required Widget child,
@@ -80,8 +105,6 @@ class AppRouter {
       key: state.pageKey,
       child: child,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        // Forward: scale from 0.95 to 1.0, fade in
-        // Reverse: scale from 1.0 to 0.95, fade out
         return FadeTransition(
           opacity: animation,
           child: ScaleTransition(
@@ -97,7 +120,6 @@ class AppRouter {
     );
   }
 
-  // Helper method for modal scale transition (for full-screen modals)
   Page _buildModalScalePage({
     required GoRouterState state,
     required Widget child,
@@ -106,8 +128,6 @@ class AppRouter {
       key: state.pageKey,
       child: child,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        // Forward: scale from 0.0 to 1.0, fade in (appear from center)
-        // Reverse: scale from 1.0 to 0.0, fade out (disappear to center)
         return FadeTransition(
           opacity: animation,
           child: ScaleTransition(
@@ -162,6 +182,7 @@ class MainShell extends StatelessWidget {
   final Widget child;
   final String currentLocation;
   final NavigationService navigationService = getIt<NavigationService>();
+  final AuthStore authStore = getIt<AuthStore>();
 
   MainShell({super.key, required this.child, required this.currentLocation});
 
@@ -174,7 +195,7 @@ class MainShell extends StatelessWidget {
           color: AppColors.background,
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(0.1),
+              color: AppColors.primary.withValues(alpha: 0.1),
               offset: const Offset(0, -2),
               blurRadius: 8,
             ),
@@ -184,31 +205,41 @@ class MainShell extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.only(top: Responsive.spacing(context, 8)),
             height: Responsive.spacing(context, 70),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _NavItem(
-                  icon: CustomIcons.home,
-                  label: 'Home',
-                  route: AppRoutes.home,
-                  isActive: currentLocation == AppRoutes.home,
-                  onTap: () => navigationService.go(AppRoutes.home),
-                ),
-                _NavItem(
-                  icon: CustomIcons.calendar,
-                  label: 'Planner',
-                  route: AppRoutes.planner,
-                  isActive: currentLocation == AppRoutes.planner,
-                  onTap: () => navigationService.go(AppRoutes.planner),
-                ),
-                _NavItem(
-                  icon: CustomIcons.message,
-                  label: 'Coach',
-                  route: AppRoutes.coach,
-                  isActive: currentLocation == AppRoutes.coach,
-                  onTap: () => navigationService.go(AppRoutes.coach),
-                ),
-              ],
+            child: Observer(
+              builder: (_) => Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _NavItem(
+                    icon: CustomIcons.home,
+                    label: 'Home',
+                    route: AppRoutes.home,
+                    isActive: currentLocation == AppRoutes.home,
+                    onTap: () => navigationService.go(AppRoutes.home),
+                  ),
+                  _NavItem(
+                    icon: CustomIcons.calendar,
+                    label: 'Planner',
+                    route: AppRoutes.planner,
+                    isActive: currentLocation == AppRoutes.planner,
+                    onTap: () => navigationService.go(AppRoutes.planner),
+                  ),
+                  _NavItem(
+                    icon: CustomIcons.message,
+                    label: 'Coach',
+                    route: AppRoutes.coach,
+                    isActive: currentLocation == AppRoutes.coach,
+                    onTap: () => navigationService.go(AppRoutes.coach),
+                  ),
+                  _ProfileNavItem(
+                    isActive: currentLocation == AppRoutes.profile,
+                    isAuthenticated: authStore.isAuthenticated,
+                    userName: authStore.isAuthenticated
+                        ? authStore.auth!.user.name
+                        : null,
+                    onTap: () => navigationService.go(AppRoutes.profile),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -251,6 +282,73 @@ class _NavItem extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             label,
+            style: TextStyle(
+              fontSize: Responsive.fontSize(context, 11),
+              fontWeight: FontWeight.w600,
+              color: isActive ? AppColors.primary : AppColors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileNavItem extends StatelessWidget {
+  final bool isActive;
+  final bool isAuthenticated;
+  final String? userName;
+  final VoidCallback onTap;
+
+  const _ProfileNavItem({
+    required this.isActive,
+    required this.isAuthenticated,
+    this.userName,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        debugPrint('ProfileNavItem tapped');
+        onTap();
+      },
+      behavior: HitTestBehavior.opaque,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          isAuthenticated
+              ? Container(
+                  width: Responsive.iconSize(context, 32),
+                  height: Responsive.iconSize(context, 32),
+                  decoration: BoxDecoration(
+                    color: isActive
+                        ? AppColors.primary
+                        : AppColors.textSecondary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: Text(
+                      (userName != null && userName!.isNotEmpty)
+                          ? userName!.substring(0, 1).toUpperCase()
+                          : 'U',
+                      style: TextStyle(
+                        fontSize: Responsive.fontSize(context, 14),
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                )
+              : Icon(
+                  CustomIcons.person,
+                  color: isActive ? AppColors.primary : AppColors.textSecondary,
+                  size: Responsive.iconSize(context, 24),
+                ),
+          const SizedBox(height: 4),
+          Text(
+            isAuthenticated ? 'Profile' : 'Login',
             style: TextStyle(
               fontSize: Responsive.fontSize(context, 11),
               fontWeight: FontWeight.w600,

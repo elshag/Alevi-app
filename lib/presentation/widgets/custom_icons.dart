@@ -23,4 +23,6 @@ class CustomIcons {
   static IconData sunset = Icons.wb_twilight;
   static IconData moon = Icons.nightlight;
   static IconData chevronRight = Icons.chevron_right;
+  static IconData person = Icons.person;
+  static IconData logout = Icons.logout;
 }
