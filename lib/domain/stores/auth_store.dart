@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:mobx/mobx.dart';
 import 'package:injectable/injectable.dart';
 import 'package:firebase_auth/firebase_auth.dart' hide User;
@@ -56,28 +57,68 @@ abstract class _AuthStore with Store {
   }
 
   Future<void> _loadUserData(firebase_auth.User firebaseUser) async {
+    String? jwt;
+    String? name;
+    
     try {
-      final userDoc = await _firestore
-          .collection('users')
-          .doc(firebaseUser.uid)
-          .get();
-      final userData = userDoc.data();
+      // Try to get JWT token with error handling for Pigeon issues
+      try {
+        jwt = await firebaseUser.getIdToken();
+      } catch (e) {
+        debugPrint('Error getting ID token: $e');
+        // If getIdToken fails, use empty string as fallback
+        jwt = '';
+      }
+
+      // Try to get user data from Firestore
+      try {
+        final userDoc = await _firestore
+            .collection('users')
+            .doc(firebaseUser.uid)
+            .get();
+        final userData = userDoc.data();
+
+        if (userData != null && userData['name'] != null) {
+          final nameValue = userData['name'];
+          if (nameValue is String) {
+            name = nameValue;
+          } else {
+            name = firebaseUser.displayName;
+          }
+        } else {
+          name = firebaseUser.displayName;
+        }
+      } catch (e) {
+        debugPrint('Error loading Firestore user data: $e');
+        name = firebaseUser.displayName;
+      }
 
       final user = User(
         id: firebaseUser.uid,
         email: firebaseUser.email,
-        name: userData?['name'] as String? ?? firebaseUser.displayName,
+        name: name ?? firebaseUser.displayName,
       );
 
-      auth = Auth(jwt: await firebaseUser.getIdToken() ?? '', user: user);
-    } catch (e) {
+      auth = Auth(jwt: jwt ?? '', user: user);
+    } catch (e, stackTrace) {
+      debugPrint('Error in _loadUserData: $e');
+      debugPrint('Stack Trace: $stackTrace');
+      
+      // Fallback: create user with minimal data
       final user = User(
         id: firebaseUser.uid,
         email: firebaseUser.email,
         name: firebaseUser.displayName,
       );
 
-      auth = Auth(jwt: await firebaseUser.getIdToken() ?? '', user: user);
+      // Try to get token one more time, but don't fail if it errors
+      try {
+        jwt = await firebaseUser.getIdToken();
+      } catch (e) {
+        jwt = '';
+      }
+      
+      auth = Auth(jwt: jwt ?? '', user: user);
     }
   }
 
@@ -98,10 +139,13 @@ abstract class _AuthStore with Store {
       isLoading = false;
       return true;
     } on FirebaseAuthException catch (e) {
-      errorMessage = _getFirebaseErrorMessage(e.code);
+      debugPrint('Firebase Auth Error - Code: ${e.code}, Message: ${e.message}');
+      errorMessage = _getFirebaseErrorMessage(e.code, e.message);
       isLoading = false;
       return false;
-    } catch (e) {
+    } catch (e, stackTrace) {
+      debugPrint('Login Error: $e');
+      debugPrint('Stack Trace: $stackTrace');
       errorMessage = e.toString().replaceAll('Exception: ', '');
       isLoading = false;
       return false;
@@ -133,7 +177,7 @@ abstract class _AuthStore with Store {
       isLoading = false;
       return true;
     } on FirebaseAuthException catch (e) {
-      errorMessage = _getFirebaseErrorMessage(e.code);
+      errorMessage = _getFirebaseErrorMessage(e.code, e.message);
       isLoading = false;
       return false;
     } catch (e) {
@@ -152,7 +196,7 @@ abstract class _AuthStore with Store {
       isLoading = false;
       return true;
     } on FirebaseAuthException catch (e) {
-      errorMessage = _getFirebaseErrorMessage(e.code);
+      errorMessage = _getFirebaseErrorMessage(e.code, e.message);
       isLoading = false;
       return false;
     } catch (e) {
@@ -172,16 +216,14 @@ abstract class _AuthStore with Store {
     }
   }
 
-  String _getFirebaseErrorMessage(String code) {
+  String _getFirebaseErrorMessage(String code, [String? message]) {
     switch (code) {
       case 'user-not-found':
         return 'No user found with this email.';
       case 'wrong-password':
         return 'Wrong password provided.';
-      case 'email-already-in-use':
-        return 'An account already exists with this email.';
-      case 'weak-password':
-        return 'Password is too weak.';
+      case 'invalid-credential':
+        return 'Invalid email or password.';
       case 'invalid-email':
         return 'Invalid email address.';
       case 'user-disabled':
@@ -190,8 +232,32 @@ abstract class _AuthStore with Store {
         return 'Too many requests. Please try again later.';
       case 'operation-not-allowed':
         return 'This operation is not allowed.';
+      case 'email-already-in-use':
+        return 'An account already exists with this email.';
+      case 'weak-password':
+        return 'Password is too weak.';
+      case 'network-request-failed':
+        return 'Network error. Please check your connection.';
+      case 'requires-recent-login':
+        return 'Please log out and log in again to perform this action.';
+      case 'credential-already-in-use':
+        return 'This credential is already associated with another account.';
+      case 'invalid-verification-code':
+        return 'Invalid verification code.';
+      case 'invalid-verification-id':
+        return 'Invalid verification ID.';
+      case 'missing-verification-code':
+        return 'Verification code is required.';
+      case 'missing-verification-id':
+        return 'Verification ID is required.';
+      case 'quota-exceeded':
+        return 'Quota exceeded. Please try again later.';
       default:
-        return 'An error occurred. Please try again.';
+        // Return the Firebase message if available, otherwise show the code
+        if (message != null && message.isNotEmpty) {
+          return message;
+        }
+        return 'An error occurred: $code. Please try again.';
     }
   }
 }
