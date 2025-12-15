@@ -19,7 +19,6 @@ class Responsive {
   static double height(BuildContext context) =>
       MediaQuery.of(context).size.height;
 
-  // Responsive padding
   static EdgeInsets padding(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     if (width < _mobileBreakpoint) {
@@ -53,7 +52,6 @@ class Responsive {
     }
   }
 
-  // Responsive font sizes
   static double fontSize(BuildContext context, double baseSize) {
     final width = MediaQuery.of(context).size.width;
     if (width < _mobileBreakpoint) {
@@ -65,7 +63,6 @@ class Responsive {
     }
   }
 
-  // Responsive spacing
   static double spacing(BuildContext context, double baseSpacing) {
     final width = MediaQuery.of(context).size.width;
     if (width < _mobileBreakpoint) {
@@ -77,7 +74,6 @@ class Responsive {
     }
   }
 
-  // Responsive icon sizes
   static double iconSize(BuildContext context, double baseSize) {
     final width = MediaQuery.of(context).size.width;
     if (width < _mobileBreakpoint) {
@@ -89,7 +85,6 @@ class Responsive {
     }
   }
 
-  // Responsive container sizes
   static double containerWidth(BuildContext context, double baseWidth) {
     final width = MediaQuery.of(context).size.width;
     if (width < _mobileBreakpoint) {
@@ -101,7 +96,6 @@ class Responsive {
     }
   }
 
-  // Max content width for tablets/desktop
   static double maxContentWidth(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     if (width < _mobileBreakpoint) {
@@ -113,7 +107,6 @@ class Responsive {
     }
   }
 
-  // Responsive border radius
   static double borderRadius(BuildContext context, double baseRadius) {
     final width = MediaQuery.of(context).size.width;
     if (width < _mobileBreakpoint) {

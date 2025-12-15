@@ -7,8 +7,13 @@ import '../custom_icons.dart';
 
 class TimerControls extends StatelessWidget {
   final FocusStore focusStore;
+  final VoidCallback? onStartFocus;
 
-  const TimerControls({super.key, required this.focusStore});
+  const TimerControls({
+    super.key,
+    required this.focusStore,
+    this.onStartFocus,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +28,16 @@ class TimerControls extends StatelessWidget {
           SizedBox(width: Responsive.spacing(context, 16)),
           _MainControlButton(
             icon: focusStore.isRunning ? CustomIcons.pause : CustomIcons.play,
-            onTap: focusStore.toggleTimer,
+            onTap: () {
+              if (!focusStore.isRunning && 
+                  focusStore.mode == "focus" && 
+                  focusStore.focusIntention == null &&
+                  onStartFocus != null) {
+                onStartFocus!();
+              } else {
+                focusStore.toggleTimer();
+              }
+            },
           ),
           SizedBox(width: Responsive.spacing(context, 16)),
           SizedBox(width: Responsive.iconSize(context, 56)),

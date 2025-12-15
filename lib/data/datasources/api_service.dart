@@ -9,7 +9,6 @@ part 'api_service.g.dart';
 abstract class ApiService {
   factory ApiService(Dio dio, {String baseUrl}) = _ApiService;
 
-  // Auth endpoints
   @POST('/auth/login')
   Future<Auth> login(@Body() Map<String, dynamic> credentials);
 
@@ -25,7 +24,6 @@ abstract class ApiService {
   @POST('/auth/forgot-password')
   Future<void> forgotPassword(@Body() Map<String, dynamic> data);
 
-  // Task endpoints
   @GET('/tasks')
   Future<List<Task>> getTasks();
 
@@ -41,7 +39,6 @@ abstract class ApiService {
   @DELETE('/tasks/{id}')
   Future<void> deleteTask(@Path('id') int id);
 
-  // Coach endpoints
   @POST('/coach/message')
   Future<Map<String, dynamic>> sendMessage(
     @Body() Map<String, dynamic> message,

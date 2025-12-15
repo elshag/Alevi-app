@@ -69,8 +69,6 @@ class _ApiService implements ApiService {
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, _result);
       rethrow;
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, _result);
     }
     return _value;
   }
@@ -293,7 +291,10 @@ class _ApiService implements ApiService {
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late Map<String, dynamic> _value;
     try {
-      _value = _result.data!;
+      _value = _result.data!.map(
+        (k, dynamic v) =>
+            MapEntry(k, v as dynamic),
+      );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, _result);
       rethrow;

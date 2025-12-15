@@ -44,7 +44,6 @@ abstract class _CoachStore with Store {
       Message(id: messages.length + 1, type: "user", text: text, time: timeStr),
     );
 
-    // Simulate AI response
     Future.delayed(const Duration(seconds: 1), () {
       messages.add(
         Message(

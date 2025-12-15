@@ -61,16 +61,13 @@ abstract class _AuthStore with Store {
     String? name;
     
     try {
-      // Try to get JWT token with error handling for Pigeon issues
       try {
         jwt = await firebaseUser.getIdToken();
       } catch (e) {
         debugPrint('Error getting ID token: $e');
-        // If getIdToken fails, use empty string as fallback
         jwt = '';
       }
 
-      // Try to get user data from Firestore
       try {
         final userDoc = await _firestore
             .collection('users')
@@ -104,14 +101,12 @@ abstract class _AuthStore with Store {
       debugPrint('Error in _loadUserData: $e');
       debugPrint('Stack Trace: $stackTrace');
       
-      // Fallback: create user with minimal data
       final user = User(
         id: firebaseUser.uid,
         email: firebaseUser.email,
         name: firebaseUser.displayName,
       );
 
-      // Try to get token one more time, but don't fail if it errors
       try {
         jwt = await firebaseUser.getIdToken();
       } catch (e) {
@@ -253,7 +248,6 @@ abstract class _AuthStore with Store {
       case 'quota-exceeded':
         return 'Quota exceeded. Please try again later.';
       default:
-        // Return the Firebase message if available, otherwise show the code
         if (message != null && message.isNotEmpty) {
           return message;
         }

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/auth_store.dart';
+import '../../domain/stores/task_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/constants/app_routes.dart';
 import '../theme/app_colors.dart';
-import '../widgets/common/submit_button.dart';
 import '../widgets/custom_icons.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -16,6 +16,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final authStore = getIt<AuthStore>();
     final navigationService = getIt<NavigationService>();
+    final taskStore = getIt<TaskStore>();
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -28,185 +29,31 @@ class ProfileScreen extends StatelessWidget {
             child: Observer(
               builder: (_) {
                 if (!authStore.isAuthenticated) {
-                  return SingleChildScrollView(
-                    padding: Responsive.horizontalPadding(context),
-                    child: Column(
-                      children: [
-                        SizedBox(height: Responsive.spacing(context, 40)),
-                        Text(
-                          'Profile',
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 24),
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                        SizedBox(height: Responsive.spacing(context, 80)),
-                        Icon(
-                          CustomIcons.person,
-                          size: Responsive.iconSize(context, 100),
-                          color: AppColors.textSecondary,
-                        ),
-                        SizedBox(height: Responsive.spacing(context, 24)),
-                        Text(
-                          'Welcome!',
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 24),
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                        SizedBox(height: Responsive.spacing(context, 8)),
-                        Text(
-                          'Login to access your profile and manage your account',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 16),
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                        SizedBox(height: Responsive.spacing(context, 48)),
-                        SubmitButton(
-                          text: 'Login',
-                          onPressed: () {
-                            navigationService.push(AppRoutes.login);
-                          },
-                        ),
-                        SizedBox(height: Responsive.spacing(context, 16)),
-                        GestureDetector(
-                          onTap: () {
-                            navigationService.push(AppRoutes.register);
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              vertical: Responsive.spacing(context, 18),
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.cardBackground,
-                              borderRadius: BorderRadius.circular(
-                                Responsive.borderRadius(context, 16),
-                              ),
-                              border: Border.all(
-                                color: AppColors.border,
-                                width: 2,
-                              ),
-                            ),
-                            child: Center(
-                              child: Text(
-                                'Create Account',
-                                style: TextStyle(
-                                  fontSize: Responsive.fontSize(context, 16),
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primary,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: Responsive.spacing(context, 40)),
-                      ],
-                    ),
+                  return _UnauthenticatedView(
+                    navigationService: navigationService,
                   );
                 }
 
                 final user = authStore.auth?.user;
+                final completedCount = taskStore.completedCount;
+                final totalTasks = taskStore.tasks.length;
+
                 return SingleChildScrollView(
                   padding: Responsive.horizontalPadding(context),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(height: Responsive.spacing(context, 40)),
-                      Text(
-                        'Profile',
-                        style: TextStyle(
-                          fontSize: Responsive.fontSize(context, 24),
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      SizedBox(height: Responsive.spacing(context, 40)),
-                      Center(
-                        child: Container(
-                          width: Responsive.iconSize(context, 100),
-                          height: Responsive.iconSize(context, 100),
-                          decoration: BoxDecoration(
-                            color: AppColors.primary,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            CustomIcons.person,
-                            size: Responsive.iconSize(context, 60),
-                            color: Colors.white,
-                          ),
-                        ),
+                      SizedBox(height: Responsive.spacing(context, 24)),
+                      _ProfileHeader(user: user),
+                      SizedBox(height: Responsive.spacing(context, 32)),
+                      _StatsCard(
+                        completedCount: completedCount,
+                        totalTasks: totalTasks,
                       ),
                       SizedBox(height: Responsive.spacing(context, 24)),
-                      Center(
-                        child: Text(
-                          user?.name ?? 'User',
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 24),
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: Responsive.spacing(context, 8)),
-                      Center(
-                        child: Text(
-                          user?.email ?? '',
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 16),
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: Responsive.spacing(context, 48)),
-                      Container(
-                        padding: EdgeInsets.all(
-                          Responsive.spacing(context, 20),
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.cardBackground,
-                          borderRadius: BorderRadius.circular(
-                            Responsive.borderRadius(context, 16),
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Account Information',
-                              style: TextStyle(
-                                fontSize: Responsive.fontSize(context, 18),
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.textPrimary,
-                              ),
-                            ),
-                            SizedBox(height: Responsive.spacing(context, 16)),
-                            _InfoRow(label: 'User ID', value: user?.id ?? ''),
-                            SizedBox(height: Responsive.spacing(context, 12)),
-                            _InfoRow(
-                              label: 'Email',
-                              value: user?.email ?? 'Not provided',
-                            ),
-                            SizedBox(height: Responsive.spacing(context, 12)),
-                            _InfoRow(
-                              label: 'Name',
-                              value: user?.name ?? 'Not provided',
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: Responsive.spacing(context, 32)),
-                      SubmitButton(
-                        text: 'Logout',
-                        onPressed: () async {
-                          await authStore.signOut();
-                          if (context.mounted) {
-                            navigationService.go(AppRoutes.home);
-                          }
-                        },
+                      _MenuSection(
+                        navigationService: navigationService,
+                        authStore: authStore,
+                        taskStore: taskStore,
                       ),
                       SizedBox(height: Responsive.spacing(context, 40)),
                     ],
@@ -221,38 +68,465 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-class _InfoRow extends StatelessWidget {
-  final String label;
-  final String value;
+class _UnauthenticatedView extends StatelessWidget {
+  final NavigationService navigationService;
 
-  const _InfoRow({required this.label, required this.value});
+  const _UnauthenticatedView({required this.navigationService});
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: Responsive.spacing(context, 100),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 14),
-              color: AppColors.textSecondary,
-            ),
+    return SingleChildScrollView(
+      padding: Responsive.horizontalPadding(context),
+      child: Column(
+        children: [
+          SizedBox(height: Responsive.spacing(context, 80)),
+          Icon(
+            CustomIcons.person,
+            size: Responsive.iconSize(context, 100),
+            color: AppColors.textSecondary,
           ),
-        ),
-        Expanded(
-          child: Text(
-            value,
+          SizedBox(height: Responsive.spacing(context, 24)),
+          Text(
+            'Welcome!',
             style: TextStyle(
-              fontSize: Responsive.fontSize(context, 14),
-              fontWeight: FontWeight.w600,
+              fontSize: Responsive.fontSize(context, 24),
+              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),
+          SizedBox(height: Responsive.spacing(context, 8)),
+          Text(
+            'Login to access your profile and manage your account',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: Responsive.fontSize(context, 16),
+              color: AppColors.textSecondary,
+            ),
+          ),
+          SizedBox(height: Responsive.spacing(context, 48)),
+          _ActionButton(
+            text: 'Login',
+            icon: CustomIcons.person,
+            onPressed: () {
+              navigationService.push(AppRoutes.login);
+            },
+            isPrimary: true,
+          ),
+          SizedBox(height: Responsive.spacing(context, 16)),
+          _ActionButton(
+            text: 'Create Account',
+            icon: CustomIcons.person,
+            onPressed: () {
+              navigationService.push(AppRoutes.register);
+            },
+            isPrimary: false,
+          ),
+          SizedBox(height: Responsive.spacing(context, 40)),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileHeader extends StatelessWidget {
+  final dynamic user;
+
+  const _ProfileHeader({required this.user});
+
+  @override
+  Widget build(BuildContext context) {
+    final initials = user?.name != null && user!.name.isNotEmpty
+        ? user.name
+            .split(' ')
+            .map((n) => n[0])
+            .take(2)
+            .join()
+            .toUpperCase()
+        : 'U';
+
+    return Column(
+      children: [
+        Container(
+          width: Responsive.iconSize(context, 120),
+          height: Responsive.iconSize(context, 120),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                AppColors.primary,
+                AppColors.primary.withValues(alpha: 0.7),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withValues(alpha: 0.3),
+                blurRadius: 20,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Center(
+            child: Text(
+              initials,
+              style: TextStyle(
+                fontSize: Responsive.fontSize(context, 36),
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ),
+        SizedBox(height: Responsive.spacing(context, 20)),
+        Text(
+          user?.name ?? 'User',
+          style: TextStyle(
+            fontSize: Responsive.fontSize(context, 28),
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        SizedBox(height: Responsive.spacing(context, 8)),
+        Text(
+          user?.email ?? '',
+          style: TextStyle(
+            fontSize: Responsive.fontSize(context, 16),
+            color: AppColors.textSecondary,
+          ),
         ),
       ],
+    );
+  }
+}
+
+class _StatsCard extends StatelessWidget {
+  final int completedCount;
+  final int totalTasks;
+
+  const _StatsCard({
+    required this.completedCount,
+    required this.totalTasks,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(Responsive.spacing(context, 24)),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            AppColors.primary.withValues(alpha: 0.1),
+            AppColors.lightBlue,
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(
+          Responsive.borderRadius(context, 20),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _StatItem(
+            icon: CustomIcons.checkCircle,
+            value: completedCount.toString(),
+            label: 'Completed',
+          ),
+          Container(
+            width: 1,
+            height: Responsive.spacing(context, 40),
+            color: AppColors.border,
+          ),
+          _StatItem(
+            icon: CustomIcons.circle,
+            value: totalTasks.toString(),
+            label: 'Total Tasks',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatItem extends StatelessWidget {
+  final IconData icon;
+  final String value;
+  final String label;
+
+  const _StatItem({
+    required this.icon,
+    required this.value,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Icon(
+          icon,
+          size: Responsive.iconSize(context, 32),
+          color: AppColors.primary,
+        ),
+        SizedBox(height: Responsive.spacing(context, 8)),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: Responsive.fontSize(context, 24),
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        SizedBox(height: Responsive.spacing(context, 4)),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: Responsive.fontSize(context, 14),
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _MenuSection extends StatelessWidget {
+  final NavigationService navigationService;
+  final AuthStore authStore;
+  final TaskStore taskStore;
+
+  const _MenuSection({
+    required this.navigationService,
+    required this.authStore,
+    required this.taskStore,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        _MenuCard(
+          icon: CustomIcons.history,
+          title: 'Tasks Story',
+          subtitle: 'View your completed tasks',
+          onTap: () {
+            navigationService.push(AppRoutes.tasksStory);
+          },
+          iconColor: AppColors.primary,
+        ),
+        SizedBox(height: Responsive.spacing(context, 12)),
+        _MenuCard(
+          icon: CustomIcons.settings,
+          title: 'Settings',
+          subtitle: 'Manage your preferences',
+          onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Settings coming soon!'),
+                backgroundColor: AppColors.primary,
+              ),
+            );
+          },
+          iconColor: AppColors.textPrimary,
+        ),
+        SizedBox(height: Responsive.spacing(context, 12)),
+        _MenuCard(
+          icon: CustomIcons.logout,
+          title: 'Logout',
+          subtitle: 'Sign out of your account',
+          onTap: () async {
+            final shouldLogout = await showDialog<bool>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: Text(
+                  'Logout',
+                  style: TextStyle(
+                    fontSize: Responsive.fontSize(context, 20),
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                content: Text(
+                  'Are you sure you want to logout?',
+                  style: TextStyle(
+                    fontSize: Responsive.fontSize(context, 16),
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                    Responsive.borderRadius(context, 16),
+                  ),
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(false),
+                    child: Text(
+                      'Cancel',
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(true),
+                    child: Text(
+                      'Logout',
+                      style: TextStyle(
+                        color: AppColors.priorityHigh,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+
+            if (shouldLogout == true) {
+              await authStore.signOut();
+              if (context.mounted) {
+                navigationService.go(AppRoutes.home);
+              }
+            }
+          },
+          iconColor: AppColors.priorityHigh,
+        ),
+      ],
+    );
+  }
+}
+
+class _MenuCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+  final Color iconColor;
+
+  const _MenuCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    required this.iconColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(Responsive.spacing(context, 20)),
+        decoration: BoxDecoration(
+          color: AppColors.cardBackground,
+          borderRadius: BorderRadius.circular(
+            Responsive.borderRadius(context, 16),
+          ),
+          border: Border.all(
+            color: AppColors.border,
+            width: 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(Responsive.spacing(context, 12)),
+              decoration: BoxDecoration(
+                color: iconColor.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(
+                  Responsive.borderRadius(context, 12),
+                ),
+              ),
+              child: Icon(
+                icon,
+                size: Responsive.iconSize(context, 24),
+                color: iconColor,
+              ),
+            ),
+            SizedBox(width: Responsive.spacing(context, 16)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: Responsive.fontSize(context, 18),
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  SizedBox(height: Responsive.spacing(context, 4)),
+                  Text(
+                    subtitle,
+                    style: TextStyle(
+                      fontSize: Responsive.fontSize(context, 14),
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              CustomIcons.chevronRight,
+              size: Responsive.iconSize(context, 20),
+              color: AppColors.textSecondary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ActionButton extends StatelessWidget {
+  final String text;
+  final IconData icon;
+  final VoidCallback onPressed;
+  final bool isPrimary;
+
+  const _ActionButton({
+    required this.text,
+    required this.icon,
+    required this.onPressed,
+    required this.isPrimary,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(
+          vertical: Responsive.spacing(context, 18),
+        ),
+        decoration: BoxDecoration(
+          color: isPrimary ? AppColors.primary : AppColors.cardBackground,
+          borderRadius: BorderRadius.circular(
+            Responsive.borderRadius(context, 16),
+          ),
+          border: isPrimary
+              ? null
+              : Border.all(
+                  color: AppColors.border,
+                  width: 2,
+                ),
+        ),
+        child: Center(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: Responsive.fontSize(context, 16),
+              fontWeight: FontWeight.w700,
+              color: isPrimary ? Colors.white : AppColors.primary,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

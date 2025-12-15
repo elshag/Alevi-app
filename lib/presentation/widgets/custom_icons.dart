@@ -25,4 +25,6 @@ class CustomIcons {
   static IconData chevronRight = Icons.chevron_right;
   static IconData person = Icons.person;
   static IconData logout = Icons.logout;
+  static IconData settings = Icons.settings;
+  static IconData history = Icons.history;
 }

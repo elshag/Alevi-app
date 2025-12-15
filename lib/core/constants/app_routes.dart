@@ -10,6 +10,9 @@ class AppRoutes {
   static const String register = '/register';
   static const String forgotPassword = '/forgot-password';
   static const String profile = '/profile';
+  static const String tasksStory = '/tasks-story';
+  static const String onboarding = '/onboarding';
+  static const String paywall = '/paywall';
 
   static const String initial = home;
 }

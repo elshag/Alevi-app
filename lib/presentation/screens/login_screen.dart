@@ -5,6 +5,7 @@ import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/constants/app_routes.dart';
+import '../../core/services/onboarding_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/app_text_field.dart';
 import '../widgets/common/submit_button.dart';
@@ -23,6 +24,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _authStore = getIt<AuthStore>();
   final _navigationService = getIt<NavigationService>();
+  final _onboardingService = getIt<OnboardingService>();
   bool _obscurePassword = true;
 
   @override
@@ -41,7 +43,13 @@ class _LoginScreenState extends State<LoginScreen> {
     );
 
     if (success && mounted) {
-      _navigationService.pop();
+      final isOnboardingCompleted = await _onboardingService.isOnboardingCompleted();
+      if (!isOnboardingCompleted) {
+        _navigationService.pop();
+        _navigationService.push(AppRoutes.onboarding);
+      } else {
+        _navigationService.pop();
+      }
     }
   }
 

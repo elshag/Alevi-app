@@ -4,17 +4,23 @@ part 'task.g.dart';
 
 @JsonSerializable()
 class Task {
-  final int id;
+  final String id;
   final String title;
   final String? description;
   final bool completed;
-  final String priority; // 'low', 'medium', 'high'
+  final String priority;
 
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime? dueDate;
 
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime? reminder;
+
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime? createdAt;
+
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime? updatedAt;
 
   Task({
     required this.id,
@@ -24,12 +30,13 @@ class Task {
     this.priority = 'medium',
     this.dueDate,
     this.reminder,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory Task.fromJson(Map<String, dynamic> json) => _$TaskFromJson(json);
   Map<String, dynamic> toJson() => _$TaskToJson(this);
 
-  // Helper methods for DateTime serialization
   static DateTime? _dateTimeFromJson(String? date) {
     if (date == null) return null;
     return DateTime.parse(date);
@@ -40,13 +47,15 @@ class Task {
   }
 
   Task copyWith({
-    int? id,
+    String? id,
     String? title,
     String? description,
     bool? completed,
     String? priority,
     DateTime? dueDate,
     DateTime? reminder,
+    DateTime? createdAt,
+    DateTime? updatedAt,
   }) {
     return Task(
       id: id ?? this.id,
@@ -56,6 +65,8 @@ class Task {
       priority: priority ?? this.priority,
       dueDate: dueDate ?? this.dueDate,
       reminder: reminder ?? this.reminder,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
     );
   }
 }

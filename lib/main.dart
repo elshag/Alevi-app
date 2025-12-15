@@ -31,7 +31,6 @@ void main() async {
 
   navigationService.setRouter(appRouter.router);
 
-  // Set system UI overlay style
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,

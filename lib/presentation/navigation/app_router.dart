@@ -9,6 +9,9 @@ import '../screens/login_screen.dart';
 import '../screens/register_screen.dart';
 import '../screens/forgot_password_screen.dart';
 import '../screens/profile_screen.dart';
+import '../screens/tasks_story_screen.dart';
+import '../screens/onboarding_screen.dart';
+import '../screens/paywall_screen.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/constants/app_routes.dart';
@@ -92,6 +95,27 @@ class AppRouter {
         pageBuilder: (context, state) => _buildModalScalePage(
           state: state,
           child: const ForgotPasswordScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        pageBuilder: (context, state) => _buildModalScalePage(
+          state: state,
+          child: const OnboardingScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.paywall,
+        pageBuilder: (context, state) => _buildModalScalePage(
+          state: state,
+          child: const PaywallScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.tasksStory,
+        pageBuilder: (context, state) => _buildModalScalePage(
+          state: state,
+          child: const TasksStoryScreen(),
         ),
       ),
     ],

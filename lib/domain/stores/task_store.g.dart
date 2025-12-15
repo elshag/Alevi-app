@@ -39,63 +39,88 @@ mixin _$TaskStore on _TaskStore, Store {
     });
   }
 
-  late final _$_TaskStoreActionController = ActionController(
-    name: '_TaskStore',
+  late final _$isLoadingAtom = Atom(
+    name: '_TaskStore.isLoading',
     context: context,
   );
 
   @override
-  void toggleTask(int id) {
-    final _$actionInfo = _$_TaskStoreActionController.startAction(
-      name: '_TaskStore.toggleTask',
-    );
-    try {
-      return super.toggleTask(id);
-    } finally {
-      _$_TaskStoreActionController.endAction(_$actionInfo);
-    }
+  bool get isLoading {
+    _$isLoadingAtom.reportRead();
+    return super.isLoading;
   }
 
   @override
-  void addTask(Task task) {
-    final _$actionInfo = _$_TaskStoreActionController.startAction(
-      name: '_TaskStore.addTask',
-    );
-    try {
-      return super.addTask(task);
-    } finally {
-      _$_TaskStoreActionController.endAction(_$actionInfo);
-    }
+  set isLoading(bool value) {
+    _$isLoadingAtom.reportWrite(value, super.isLoading, () {
+      super.isLoading = value;
+    });
+  }
+
+  late final _$errorMessageAtom = Atom(
+    name: '_TaskStore.errorMessage',
+    context: context,
+  );
+
+  @override
+  String? get errorMessage {
+    _$errorMessageAtom.reportRead();
+    return super.errorMessage;
   }
 
   @override
-  void removeTask(int id) {
-    final _$actionInfo = _$_TaskStoreActionController.startAction(
-      name: '_TaskStore.removeTask',
-    );
-    try {
-      return super.removeTask(id);
-    } finally {
-      _$_TaskStoreActionController.endAction(_$actionInfo);
-    }
+  set errorMessage(String? value) {
+    _$errorMessageAtom.reportWrite(value, super.errorMessage, () {
+      super.errorMessage = value;
+    });
   }
 
+  late final _$toggleTaskAsyncAction = AsyncAction(
+    '_TaskStore.toggleTask',
+    context: context,
+  );
+
   @override
-  void updateTask(Task task) {
-    final _$actionInfo = _$_TaskStoreActionController.startAction(
-      name: '_TaskStore.updateTask',
-    );
-    try {
-      return super.updateTask(task);
-    } finally {
-      _$_TaskStoreActionController.endAction(_$actionInfo);
-    }
+  Future<void> toggleTask(String id) {
+    return _$toggleTaskAsyncAction.run(() => super.toggleTask(id));
+  }
+
+  late final _$addTaskAsyncAction = AsyncAction(
+    '_TaskStore.addTask',
+    context: context,
+  );
+
+  @override
+  Future<void> addTask(Task task) {
+    return _$addTaskAsyncAction.run(() => super.addTask(task));
+  }
+
+  late final _$removeTaskAsyncAction = AsyncAction(
+    '_TaskStore.removeTask',
+    context: context,
+  );
+
+  @override
+  Future<void> removeTask(String id) {
+    return _$removeTaskAsyncAction.run(() => super.removeTask(id));
+  }
+
+  late final _$updateTaskAsyncAction = AsyncAction(
+    '_TaskStore.updateTask',
+    context: context,
+  );
+
+  @override
+  Future<void> updateTask(Task task) {
+    return _$updateTaskAsyncAction.run(() => super.updateTask(task));
   }
 
   @override
   String toString() {
     return '''
 tasks: ${tasks},
+isLoading: ${isLoading},
+errorMessage: ${errorMessage},
 completedCount: ${completedCount},
 progress: ${progress}
     ''';

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Custom page transition that scales and fades from center
 class ScaleFadeTransition extends PageTransitionsBuilder {
   @override
   Widget buildTransitions<T extends Object?>(
@@ -22,7 +21,6 @@ class ScaleFadeTransition extends PageTransitionsBuilder {
   }
 }
 
-/// Custom page transition for modal screens (full screen scale)
 class ModalScaleTransition extends PageTransitionsBuilder {
   @override
   Widget buildTransitions<T extends Object?>(
@@ -45,7 +43,6 @@ class ModalScaleTransition extends PageTransitionsBuilder {
   }
 }
 
-/// Custom page transition with slide and scale
 class SlideScaleTransition extends PageTransitionsBuilder {
   @override
   Widget buildTransitions<T extends Object?>(

@@ -56,7 +56,19 @@ flutter pub get
 flutter pub run build_runner build --delete-conflicting-outputs
 ```
 
-3. Run the app:
+3. **Setup Firebase SHA Keys (Required for Android)**:
+   - Run the SHA key extraction script:
+   ```bash
+   chmod +x android/get_sha_keys.sh
+   ./android/get_sha_keys.sh
+   ```
+   - Copy the SHA-1 and SHA-256 keys displayed
+   - Go to [Firebase Console](https://console.firebase.google.com)
+   - Select your project → Project Settings → Your Apps → Android App
+   - Click "Add fingerprint" and paste both SHA-1 and SHA-256 keys
+   - Download the updated `google-services.json` and replace the one in `android/app/`
+
+4. Run the app:
 ```bash
 flutter run
 ```

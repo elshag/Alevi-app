@@ -82,18 +82,54 @@ mixin _$FocusStore on _FocusStore, Store {
     });
   }
 
+  late final _$focusIntentionAtom = Atom(
+    name: '_FocusStore.focusIntention',
+    context: context,
+  );
+
+  @override
+  String? get focusIntention {
+    _$focusIntentionAtom.reportRead();
+    return super.focusIntention;
+  }
+
+  @override
+  set focusIntention(String? value) {
+    _$focusIntentionAtom.reportWrite(value, super.focusIntention, () {
+      super.focusIntention = value;
+    });
+  }
+
+  late final _$focusReflectionAtom = Atom(
+    name: '_FocusStore.focusReflection',
+    context: context,
+  );
+
+  @override
+  String? get focusReflection {
+    _$focusReflectionAtom.reportRead();
+    return super.focusReflection;
+  }
+
+  @override
+  set focusReflection(String? value) {
+    _$focusReflectionAtom.reportWrite(value, super.focusReflection, () {
+      super.focusReflection = value;
+    });
+  }
+
   late final _$_FocusStoreActionController = ActionController(
     name: '_FocusStore',
     context: context,
   );
 
   @override
-  void toggleTimer() {
+  void toggleTimer({String? intention}) {
     final _$actionInfo = _$_FocusStoreActionController.startAction(
       name: '_FocusStore.toggleTimer',
     );
     try {
-      return super.toggleTimer();
+      return super.toggleTimer(intention: intention);
     } finally {
       _$_FocusStoreActionController.endAction(_$actionInfo);
     }
@@ -124,11 +160,25 @@ mixin _$FocusStore on _FocusStore, Store {
   }
 
   @override
+  void setFocusReflection(String reflection) {
+    final _$actionInfo = _$_FocusStoreActionController.startAction(
+      name: '_FocusStore.setFocusReflection',
+    );
+    try {
+      return super.setFocusReflection(reflection);
+    } finally {
+      _$_FocusStoreActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   String toString() {
     return '''
 isRunning: ${isRunning},
 timeLeft: ${timeLeft},
 mode: ${mode},
+focusIntention: ${focusIntention},
+focusReflection: ${focusReflection},
 minutes: ${minutes},
 seconds: ${seconds},
 progress: ${progress}

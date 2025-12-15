@@ -35,11 +35,11 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     super.dispose();
   }
 
-  void _createTask() {
+  void _createTask() async {
     if (_titleController.text.trim().isEmpty) return;
 
     final newTask = Task(
-      id: DateTime.now().millisecondsSinceEpoch,
+      id: '',
       title: _titleController.text.trim(),
       description: _descriptionController.text.trim().isEmpty
           ? null
@@ -47,8 +47,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       priority: _priority,
     );
 
-    widget.taskStore.addTask(newTask);
-    _navigationService.pop();
+    await widget.taskStore.addTask(newTask);
+    if (mounted) {
+      _navigationService.pop();
+    }
   }
 
   @override

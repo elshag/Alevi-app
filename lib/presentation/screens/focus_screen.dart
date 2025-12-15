@@ -10,6 +10,8 @@ import '../widgets/focus/mode_selector.dart';
 import '../widgets/focus/timer_display.dart';
 import '../widgets/focus/timer_controls.dart';
 import '../widgets/focus/timer_info.dart';
+import '../widgets/focus/focus_intention_dialog.dart';
+import '../widgets/focus/focus_reflection_dialog.dart';
 
 class FocusScreen extends StatefulWidget {
   final FocusStore focusStore;
@@ -29,6 +31,7 @@ class _FocusScreenState extends State<FocusScreen> {
   void initState() {
     super.initState();
     _startPulseAnimation();
+    widget.focusStore.onTimerComplete = _showReflectionDialog;
   }
 
   void _startPulseAnimation() {
@@ -54,7 +57,40 @@ class _FocusScreenState extends State<FocusScreen> {
   @override
   void dispose() {
     _animationTimer?.cancel();
+    widget.focusStore.onTimerComplete = null;
     super.dispose();
+  }
+
+  void _showIntentionDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => FocusIntentionDialog(
+        onConfirm: (intention) {
+          Navigator.of(context).pop();
+          widget.focusStore.toggleTimer(intention: intention);
+        },
+        onCancel: () {
+          Navigator.of(context).pop();
+        },
+      ),
+    );
+  }
+
+  void _showReflectionDialog() {
+    if (!mounted || widget.focusStore.focusIntention == null) return;
+    
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => FocusReflectionDialog(
+        intention: widget.focusStore.focusIntention!,
+        onConfirm: (reflection) {
+          Navigator.of(context).pop();
+          widget.focusStore.setFocusReflection(reflection);
+        },
+      ),
+    );
   }
 
   @override
@@ -79,7 +115,10 @@ class _FocusScreenState extends State<FocusScreen> {
                       pulseScale: _pulseScale,
                     ),
                     SizedBox(height: Responsive.spacing(context, 60)),
-                    TimerControls(focusStore: widget.focusStore),
+                    TimerControls(
+                      focusStore: widget.focusStore,
+                      onStartFocus: _showIntentionDialog,
+                    ),
                   ],
                 ),
               ),
