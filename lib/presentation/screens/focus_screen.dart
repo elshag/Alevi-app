@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'dart:async';
 import '../../domain/stores/focus_store.dart';
 import '../../core/injection/injection.dart';
@@ -10,8 +11,7 @@ import '../widgets/focus/mode_selector.dart';
 import '../widgets/focus/timer_display.dart';
 import '../widgets/focus/timer_controls.dart';
 import '../widgets/focus/timer_info.dart';
-import '../widgets/focus/focus_intention_dialog.dart';
-import '../widgets/focus/focus_reflection_dialog.dart';
+import '../../core/constants/app_routes.dart';
 
 class FocusScreen extends StatefulWidget {
   final FocusStore focusStore;
@@ -31,7 +31,8 @@ class _FocusScreenState extends State<FocusScreen> {
   void initState() {
     super.initState();
     _startPulseAnimation();
-    widget.focusStore.onTimerComplete = _showReflectionDialog;
+    widget.focusStore.onTimerComplete = _showReflectionScreen;
+    widget.focusStore.onTimeWarning = _showTimeWarning;
   }
 
   void _startPulseAnimation() {
@@ -58,39 +59,67 @@ class _FocusScreenState extends State<FocusScreen> {
   void dispose() {
     _animationTimer?.cancel();
     widget.focusStore.onTimerComplete = null;
+    widget.focusStore.onTimeWarning = null;
     super.dispose();
   }
 
-  void _showIntentionDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => FocusIntentionDialog(
-        onConfirm: (intention) {
-          Navigator.of(context).pop();
-          widget.focusStore.toggleTimer(intention: intention);
-        },
-        onCancel: () {
-          Navigator.of(context).pop();
-        },
+  void _showTimeWarning() {
+    if (!mounted) return;
+    HapticFeedback.heavyImpact();
+    
+    Future.delayed(const Duration(milliseconds: 150), () {
+      if (mounted) HapticFeedback.heavyImpact();
+    });
+    
+    Future.delayed(const Duration(milliseconds: 300), () {
+      if (mounted) HapticFeedback.mediumImpact();
+    });
+    
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Row(
+          children: [
+            Icon(
+              Icons.timer_outlined,
+              color: Colors.white,
+              size: Responsive.iconSize(context, 20),
+            ),
+            SizedBox(width: Responsive.spacing(context, 12)),
+            Expanded(
+              child: Text(
+                '⏰ Your time is about to expire! 10 seconds remaining...',
+                style: TextStyle(
+                  fontSize: Responsive.fontSize(context, 14),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+        backgroundColor: AppColors.priorityHigh,
+        duration: const Duration(seconds: 3),
+        behavior: SnackBarBehavior.floating,
+        margin: EdgeInsets.all(Responsive.spacing(context, 16)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 12)),
+        ),
       ),
     );
   }
 
-  void _showReflectionDialog() {
+  void _showIntentionScreen() {
+    _navigationService.push(AppRoutes.focusIntention);
+  }
+
+  void _showReflectionScreen() {
     if (!mounted || widget.focusStore.focusIntention == null) return;
     
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => FocusReflectionDialog(
-        intention: widget.focusStore.focusIntention!,
-        onConfirm: (reflection) {
-          Navigator.of(context).pop();
-          widget.focusStore.setFocusReflection(reflection);
-        },
-      ),
+    final intention = widget.focusStore.focusIntention!;
+    final uri = Uri(
+      path: AppRoutes.focusReflection,
+      queryParameters: {'intention': intention},
     );
+    _navigationService.push(uri.toString());
   }
 
   @override
@@ -117,7 +146,7 @@ class _FocusScreenState extends State<FocusScreen> {
                     SizedBox(height: Responsive.spacing(context, 60)),
                     TimerControls(
                       focusStore: widget.focusStore,
-                      onStartFocus: _showIntentionDialog,
+                      onStartFocus: _showIntentionScreen,
                     ),
                   ],
                 ),

@@ -53,10 +53,13 @@ class TaskFirestoreService {
       description: data['description'],
       completed: data['completed'] ?? false,
       priority: data['priority'] ?? 'medium',
+      timeEstimateMinutes: data['timeEstimateMinutes'] ?? 0,
       dueDate: data['dueDate']?.toDate(),
       reminder: data['reminder']?.toDate(),
       createdAt: data['createdAt']?.toDate(),
       updatedAt: data['updatedAt']?.toDate(),
+      startedAt: data['startedAt']?.toDate(),
+      extendedMinutes: data['extendedMinutes'] ?? 0,
     );
   }
 
@@ -66,8 +69,11 @@ class TaskFirestoreService {
       'description': task.description,
       'completed': task.completed,
       'priority': task.priority,
+      'timeEstimateMinutes': task.timeEstimateMinutes,
       'dueDate': task.dueDate,
       'reminder': task.reminder,
+      'startedAt': task.startedAt,
+      'extendedMinutes': task.extendedMinutes,
     };
   }
 }

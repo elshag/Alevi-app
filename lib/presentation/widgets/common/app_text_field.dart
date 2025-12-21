@@ -8,6 +8,7 @@ class AppTextField extends StatefulWidget {
   final int? maxLines;
   final ValueChanged<String>? onChanged;
   final bool enabled;
+  final TextInputType? keyboardType;
 
   const AppTextField({
     super.key,
@@ -16,6 +17,7 @@ class AppTextField extends StatefulWidget {
     this.maxLines,
     this.onChanged,
     this.enabled = true,
+    this.keyboardType,
   });
 
   @override
@@ -62,6 +64,7 @@ class _AppTextFieldState extends State<AppTextField> {
         controller: widget.controller,
         maxLines: widget.maxLines,
         enabled: widget.enabled,
+        keyboardType: widget.keyboardType,
         decoration: InputDecoration(
           hintText: widget.hintText,
           hintStyle: const TextStyle(color: AppColors.textSecondary),

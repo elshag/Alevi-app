@@ -85,6 +85,16 @@ mixin _$TaskStore on _TaskStore, Store {
     return _$toggleTaskAsyncAction.run(() => super.toggleTask(id));
   }
 
+  late final _$startTaskAsyncAction = AsyncAction(
+    '_TaskStore.startTask',
+    context: context,
+  );
+
+  @override
+  Future<void> startTask(String id) {
+    return _$startTaskAsyncAction.run(() => super.startTask(id));
+  }
+
   late final _$addTaskAsyncAction = AsyncAction(
     '_TaskStore.addTask',
     context: context,
@@ -113,6 +123,42 @@ mixin _$TaskStore on _TaskStore, Store {
   @override
   Future<void> updateTask(Task task) {
     return _$updateTaskAsyncAction.run(() => super.updateTask(task));
+  }
+
+  late final _$extendTaskTimeAsyncAction = AsyncAction(
+    '_TaskStore.extendTaskTime',
+    context: context,
+  );
+
+  @override
+  Future<void> extendTaskTime(String id, int minutes) {
+    return _$extendTaskTimeAsyncAction.run(
+      () => super.extendTaskTime(id, minutes),
+    );
+  }
+
+  late final _$markPartialProgressAsyncAction = AsyncAction(
+    '_TaskStore.markPartialProgress',
+    context: context,
+  );
+
+  @override
+  Future<void> markPartialProgress(String id) {
+    return _$markPartialProgressAsyncAction.run(
+      () => super.markPartialProgress(id),
+    );
+  }
+
+  late final _$handleNotificationActionAsyncAction = AsyncAction(
+    '_TaskStore.handleNotificationAction',
+    context: context,
+  );
+
+  @override
+  Future<void> handleNotificationAction(String taskId, String actionId) {
+    return _$handleNotificationActionAsyncAction.run(
+      () => super.handleNotificationAction(taskId, actionId),
+    );
   }
 
   @override

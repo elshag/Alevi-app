@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/auth_store.dart';
 import '../../domain/stores/task_store.dart';
+import '../../domain/stores/language_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/localization_extension.dart';
 import '../../core/constants/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/custom_icons.dart';
@@ -317,20 +319,7 @@ class _MenuSection extends StatelessWidget {
           iconColor: AppColors.primary,
         ),
         SizedBox(height: Responsive.spacing(context, 12)),
-        _MenuCard(
-          icon: CustomIcons.settings,
-          title: 'Settings',
-          subtitle: 'Manage your preferences',
-          onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Settings coming soon!'),
-                backgroundColor: AppColors.primary,
-              ),
-            );
-          },
-          iconColor: AppColors.textPrimary,
-        ),
+        _LanguageCard(),
         SizedBox(height: Responsive.spacing(context, 12)),
         _MenuCard(
           icon: CustomIcons.logout,
@@ -525,6 +514,234 @@ class _ActionButton extends StatelessWidget {
               color: isPrimary ? Colors.white : AppColors.primary,
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageCard extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final languageStore = getIt<LanguageStore>();
+    
+    return Observer(
+      builder: (_) => GestureDetector(
+        onTap: () => _showLanguageSelector(context, languageStore),
+        child: Container(
+          padding: EdgeInsets.all(Responsive.spacing(context, 20)),
+          decoration: BoxDecoration(
+            color: AppColors.cardBackground,
+            borderRadius: BorderRadius.circular(
+              Responsive.borderRadius(context, 16),
+            ),
+            border: Border.all(
+              color: AppColors.border,
+              width: 1,
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: EdgeInsets.all(Responsive.spacing(context, 12)),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(
+                    Responsive.borderRadius(context, 12),
+                  ),
+                ),
+                child: Icon(
+                  Icons.language,
+                  size: Responsive.iconSize(context, 24),
+                  color: AppColors.primary,
+                ),
+              ),
+              SizedBox(width: Responsive.spacing(context, 16)),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.l10n.settings,
+                      style: TextStyle(
+                        fontSize: Responsive.fontSize(context, 18),
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    SizedBox(height: Responsive.spacing(context, 4)),
+                    Text(
+                      languageStore.getLanguageName(languageStore.currentLocale),
+                      style: TextStyle(
+                        fontSize: Responsive.fontSize(context, 14),
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                CustomIcons.chevronRight,
+                size: Responsive.iconSize(context, 20),
+                color: AppColors.textSecondary,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+  
+  void _showLanguageSelector(BuildContext context, LanguageStore languageStore) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) => _LanguageSelectorSheet(languageStore: languageStore),
+    );
+  }
+}
+
+class _LanguageSelectorSheet extends StatelessWidget {
+  final LanguageStore languageStore;
+  
+  const _LanguageSelectorSheet({required this.languageStore});
+  
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.background,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(Responsive.borderRadius(context, 24)),
+        ),
+      ),
+      child: SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              margin: EdgeInsets.only(top: Responsive.spacing(context, 12)),
+              width: Responsive.spacing(context, 40),
+              height: Responsive.spacing(context, 4),
+              decoration: BoxDecoration(
+                color: AppColors.border,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.all(Responsive.spacing(context, 24)),
+              child: Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(Responsive.spacing(context, 12)),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(
+                        Responsive.borderRadius(context, 12),
+                      ),
+                    ),
+                    child: Icon(
+                      Icons.language,
+                      size: Responsive.iconSize(context, 24),
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  SizedBox(width: Responsive.spacing(context, 16)),
+                  Expanded(
+                    child: Text(
+                      context.l10n.settings,
+                      style: TextStyle(
+                        fontSize: Responsive.fontSize(context, 24),
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: Icon(
+                      Icons.close,
+                      color: AppColors.textSecondary,
+                      size: Responsive.iconSize(context, 24),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Observer(
+              builder: (_) {
+                final currentLocale = languageStore.currentLocale;
+                return ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: EdgeInsets.fromLTRB(
+                    Responsive.spacing(context, 24),
+                    0,
+                    Responsive.spacing(context, 24),
+                    Responsive.spacing(context, 24),
+                  ),
+                  itemCount: languageStore.supportedLocales.length,
+                  separatorBuilder: (_, __) => SizedBox(height: Responsive.spacing(context, 8)),
+                  itemBuilder: (context, index) {
+                    final locale = languageStore.supportedLocales[index];
+                    final isSelected = currentLocale.languageCode == locale.languageCode;
+                  
+                  return GestureDetector(
+                    onTap: () async {
+                      await languageStore.setLocale(locale);
+                      if (context.mounted) {
+                        Navigator.of(context).pop();
+                      }
+                    },
+                    child: Container(
+                      padding: EdgeInsets.all(Responsive.spacing(context, 20)),
+                      decoration: BoxDecoration(
+                        color: isSelected
+                            ? AppColors.primary.withValues(alpha: 0.1)
+                            : AppColors.cardBackground,
+                        borderRadius: BorderRadius.circular(
+                          Responsive.borderRadius(context, 16),
+                        ),
+                        border: Border.all(
+                          color: isSelected
+                              ? AppColors.primary
+                              : AppColors.border,
+                          width: isSelected ? 2 : 1,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              languageStore.getLanguageName(locale),
+                              style: TextStyle(
+                                fontSize: Responsive.fontSize(context, 16),
+                                fontWeight: isSelected
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: isSelected
+                                    ? AppColors.primary
+                                    : AppColors.textPrimary,
+                              ),
+                            ),
+                          ),
+                          if (isSelected)
+                            Icon(
+                              Icons.check_circle,
+                              color: AppColors.primary,
+                              size: Responsive.iconSize(context, 24),
+                            ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+                );
+              },
+            ),
+            SizedBox(height: Responsive.spacing(context, 24)),
+          ],
         ),
       ),
     );

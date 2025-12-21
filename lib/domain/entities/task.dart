@@ -9,6 +9,7 @@ class Task {
   final String? description;
   final bool completed;
   final String priority;
+  final int timeEstimateMinutes;
 
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime? dueDate;
@@ -22,16 +23,24 @@ class Task {
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime? updatedAt;
 
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime? startedAt;
+
+  final int extendedMinutes;
+
   Task({
     required this.id,
     required this.title,
     this.description,
     this.completed = false,
     this.priority = 'medium',
+    required this.timeEstimateMinutes,
     this.dueDate,
     this.reminder,
     this.createdAt,
     this.updatedAt,
+    this.startedAt,
+    this.extendedMinutes = 0,
   });
 
   factory Task.fromJson(Map<String, dynamic> json) => _$TaskFromJson(json);
@@ -52,10 +61,13 @@ class Task {
     String? description,
     bool? completed,
     String? priority,
+    int? timeEstimateMinutes,
     DateTime? dueDate,
     DateTime? reminder,
     DateTime? createdAt,
     DateTime? updatedAt,
+    DateTime? startedAt,
+    int? extendedMinutes,
   }) {
     return Task(
       id: id ?? this.id,
@@ -63,10 +75,15 @@ class Task {
       description: description ?? this.description,
       completed: completed ?? this.completed,
       priority: priority ?? this.priority,
+      timeEstimateMinutes: timeEstimateMinutes ?? this.timeEstimateMinutes,
       dueDate: dueDate ?? this.dueDate,
       reminder: reminder ?? this.reminder,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      startedAt: startedAt ?? this.startedAt,
+      extendedMinutes: extendedMinutes ?? this.extendedMinutes,
     );
   }
+
+  int get totalTimeMinutes => timeEstimateMinutes + extendedMinutes;
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/utils/localization_extension.dart';
 import '../screens/home_screen.dart';
 import '../screens/add_task_screen.dart';
 import '../screens/coach_screen.dart';
@@ -12,6 +13,8 @@ import '../screens/profile_screen.dart';
 import '../screens/tasks_story_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../screens/paywall_screen.dart';
+import '../screens/focus_intention_screen.dart';
+import '../screens/focus_reflection_screen.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/constants/app_routes.dart';
@@ -117,6 +120,37 @@ class AppRouter {
           state: state,
           child: const TasksStoryScreen(),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.focusIntention,
+        pageBuilder: (context, state) {
+          final focusStore = getIt<FocusStore>();
+          return _buildModalScalePage(
+            state: state,
+            child: FocusIntentionScreen(
+              onConfirm: (intention) {
+                focusStore.toggleTimer(intention: intention);
+              },
+              onCancel: () {},
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.focusReflection,
+        pageBuilder: (context, state) {
+          final focusStore = getIt<FocusStore>();
+          final intention = state.uri.queryParameters['intention'] ?? '';
+          return _buildModalScalePage(
+            state: state,
+            child: FocusReflectionScreen(
+              intention: intention,
+              onConfirm: (reflection) {
+                focusStore.setFocusReflection(reflection);
+              },
+            ),
+          );
+        },
       ),
     ],
   );
@@ -235,21 +269,21 @@ class MainShell extends StatelessWidget {
                 children: [
                   _NavItem(
                     icon: CustomIcons.home,
-                    label: 'Home',
+                    label: context.l10n.home,
                     route: AppRoutes.home,
                     isActive: currentLocation == AppRoutes.home,
                     onTap: () => navigationService.go(AppRoutes.home),
                   ),
                   _NavItem(
                     icon: CustomIcons.calendar,
-                    label: 'Planner',
+                    label: context.l10n.planner,
                     route: AppRoutes.planner,
                     isActive: currentLocation == AppRoutes.planner,
                     onTap: () => navigationService.go(AppRoutes.planner),
                   ),
                   _NavItem(
                     icon: CustomIcons.message,
-                    label: 'Coach',
+                    label: context.l10n.coach,
                     route: AppRoutes.coach,
                     isActive: currentLocation == AppRoutes.coach,
                     onTap: () => navigationService.go(AppRoutes.coach),
@@ -371,13 +405,17 @@ class _ProfileNavItem extends StatelessWidget {
                   size: Responsive.iconSize(context, 24),
                 ),
           const SizedBox(height: 4),
-          Text(
-            isAuthenticated ? 'Profile' : 'Login',
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 11),
-              fontWeight: FontWeight.w600,
-              color: isActive ? AppColors.primary : AppColors.textSecondary,
-            ),
+          Builder(
+            builder: (context) {
+              return Text(
+                isAuthenticated ? context.l10n.profile : context.l10n.login,
+                style: TextStyle(
+                  fontSize: Responsive.fontSize(context, 11),
+                  fontWeight: FontWeight.w600,
+                  color: isActive ? AppColors.primary : AppColors.textSecondary,
+                ),
+              );
+            },
           ),
         ],
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/auth_store.dart';
+import '../../core/utils/localization_extension.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/utils/responsive.dart';
@@ -72,13 +73,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     SizedBox(height: Responsive.spacing(context, 40)),
                     ScreenHeader(
-                      title: 'Welcome Back',
+                      title: context.l10n.welcomeBack,
                       onClose: () => _navigationService.pop(),
                     ),
                     SizedBox(height: Responsive.spacing(context, 40)),
                     AppTextField(
                       controller: _emailController,
-                      hintText: 'Email',
+                      hintText: context.l10n.email,
                     ),
                     SizedBox(height: Responsive.spacing(context, 16)),
                     Container(
@@ -102,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         controller: _passwordController,
                         obscureText: _obscurePassword,
                         decoration: InputDecoration(
-                          hintText: 'Password',
+                          hintText: context.l10n.password,
                           hintStyle: const TextStyle(
                             color: AppColors.textSecondary,
                           ),
@@ -137,7 +138,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         onTap: () =>
                             _navigationService.push(AppRoutes.forgotPassword),
                         child: Text(
-                          'Forgot Password?',
+                          context.l10n.forgotPassword,
                           style: TextStyle(
                             fontSize: Responsive.fontSize(context, 14),
                             color: AppColors.primary,
@@ -149,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(height: Responsive.spacing(context, 32)),
                     Observer(
                       builder: (_) => SubmitButton(
-                        text: 'Login',
+                        text: context.l10n.login,
                         enabled: !_authStore.isLoading,
                         onPressed: _handleLogin,
                       ),
@@ -187,7 +188,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          "Don't have an account? ",
+                          context.l10n.dontHaveAccount,
                           style: TextStyle(
                             fontSize: Responsive.fontSize(context, 14),
                             color: AppColors.textSecondary,
@@ -197,7 +198,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           onTap: () =>
                               _navigationService.push(AppRoutes.register),
                           child: Text(
-                            'Sign Up',
+                            context.l10n.signUp,
                             style: TextStyle(
                               fontSize: Responsive.fontSize(context, 14),
                               color: AppColors.primary,

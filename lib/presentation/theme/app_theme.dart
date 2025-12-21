@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static const Color primaryColor = Color(0xFF5A8DEE);
-  static const Color backgroundColor = Color(0xFFFFFFFF);
+  static const Color backgroundColor = Color(0xFFFAFAFA);
   static const Color textPrimary = Color(0xFF1D2433);
   static const Color textSecondary = Color(0xFF9CA3AF);
   static const Color borderColor = Color(0xFFF3F4F6);

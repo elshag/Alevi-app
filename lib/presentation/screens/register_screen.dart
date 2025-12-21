@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/auth_store.dart';
+import '../../core/utils/localization_extension.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/utils/responsive.dart';
@@ -45,7 +46,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (_passwordController.text != _confirmPasswordController.text) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Passwords do not match'),
+          content: Text(context.l10n.passwordsDoNotMatch),
           backgroundColor: AppColors.priorityHigh,
         ),
       );
@@ -88,18 +89,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   children: [
                     SizedBox(height: Responsive.spacing(context, 40)),
                     ScreenHeader(
-                      title: 'Create Account',
+                      title: context.l10n.createAccount,
                       onClose: () => _navigationService.pop(),
                     ),
                     SizedBox(height: Responsive.spacing(context, 40)),
                     AppTextField(
                       controller: _nameController,
-                      hintText: 'Full Name',
+                      hintText: context.l10n.fullName,
                     ),
                     SizedBox(height: Responsive.spacing(context, 16)),
                     AppTextField(
                       controller: _emailController,
-                      hintText: 'Email',
+                      hintText: context.l10n.email,
                     ),
                     SizedBox(height: Responsive.spacing(context, 16)),
                     Container(
@@ -123,7 +124,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         controller: _passwordController,
                         obscureText: _obscurePassword,
                         decoration: InputDecoration(
-                          hintText: 'Password',
+                          hintText: context.l10n.password,
                           hintStyle: const TextStyle(
                             color: AppColors.textSecondary,
                           ),
@@ -173,7 +174,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         controller: _confirmPasswordController,
                         obscureText: _obscureConfirmPassword,
                         decoration: InputDecoration(
-                          hintText: 'Confirm Password',
+                          hintText: context.l10n.confirmPassword,
                           hintStyle: const TextStyle(
                             color: AppColors.textSecondary,
                           ),

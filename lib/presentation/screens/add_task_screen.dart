@@ -25,6 +25,7 @@ class AddTaskScreen extends StatefulWidget {
 class _AddTaskScreenState extends State<AddTaskScreen> {
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
+  final _timeEstimateController = TextEditingController();
   final _navigationService = getIt<NavigationService>();
   String _priority = "medium";
 
@@ -32,11 +33,18 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   void dispose() {
     _titleController.dispose();
     _descriptionController.dispose();
+    _timeEstimateController.dispose();
     super.dispose();
   }
 
   void _createTask() async {
     if (_titleController.text.trim().isEmpty) return;
+    
+    final timeEstimateText = _timeEstimateController.text.trim();
+    if (timeEstimateText.isEmpty) return;
+    
+    final timeEstimate = int.tryParse(timeEstimateText);
+    if (timeEstimate == null || timeEstimate <= 0) return;
 
     final newTask = Task(
       id: '',
@@ -45,6 +53,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
           ? null
           : _descriptionController.text.trim(),
       priority: _priority,
+      timeEstimateMinutes: timeEstimate,
     );
 
     await widget.taskStore.addTask(newTask);
@@ -87,6 +96,15 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                       onChanged: (_) => setState(() {}),
                     ),
                     SizedBox(height: Responsive.spacing(context, 24)),
+                    FormFieldLabel(label: 'Time Estimate (minutes) *'),
+                    SizedBox(height: Responsive.spacing(context, 12)),
+                    AppTextField(
+                      controller: _timeEstimateController,
+                      hintText: 'e.g. 30, 60, 120',
+                      keyboardType: TextInputType.number,
+                      onChanged: (_) => setState(() {}),
+                    ),
+                    SizedBox(height: Responsive.spacing(context, 24)),
                     FormFieldLabel(label: 'Priority'),
                     SizedBox(height: Responsive.spacing(context, 12)),
                     PrioritySelector(
@@ -123,7 +141,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 child: SubmitButton(
                   text: 'Create Task',
                   onPressed: _createTask,
-                  enabled: _titleController.text.trim().isNotEmpty,
+                  enabled: _titleController.text.trim().isNotEmpty &&
+                      _timeEstimateController.text.trim().isNotEmpty &&
+                      int.tryParse(_timeEstimateController.text.trim()) != null &&
+                      int.tryParse(_timeEstimateController.text.trim())! > 0,
                 ),
               ),
             ),

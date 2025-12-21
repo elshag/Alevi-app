@@ -13,6 +13,8 @@ class AppRoutes {
   static const String tasksStory = '/tasks-story';
   static const String onboarding = '/onboarding';
   static const String paywall = '/paywall';
+  static const String focusIntention = '/focus-intention';
+  static const String focusReflection = '/focus-reflection';
 
   static const String initial = home;
 }

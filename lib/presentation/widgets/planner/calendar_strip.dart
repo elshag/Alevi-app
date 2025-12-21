@@ -57,7 +57,7 @@ class _DateItem extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.only(right: Responsive.spacing(context, 12)),
         padding: EdgeInsets.symmetric(
-          vertical: Responsive.spacing(context, 16),
+          vertical: Responsive.spacing(context, 12),
           horizontal: Responsive.spacing(context, 20),
         ),
         constraints: BoxConstraints(minWidth: Responsive.iconSize(context, 70)),
@@ -80,6 +80,8 @@ class _DateItem extends StatelessWidget {
           ],
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               DateFormat('EEE').format(date),

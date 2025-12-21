@@ -13,8 +13,8 @@ class NavigationService {
     _router?.go(location, extra: extra);
   }
 
-  void push(String location, {Object? extra}) {
-    _router?.push(location, extra: extra);
+  Future<T?> push<T extends Object?>(String location, {Object? extra}) {
+    return _router?.push<T>(location, extra: extra) ?? Future<T?>.value(null);
   }
 
   void pop<T extends Object?>([T? result]) {

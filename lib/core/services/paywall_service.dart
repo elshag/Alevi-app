@@ -1,13 +1,14 @@
 import 'package:injectable/injectable.dart';
-import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/constants/app_routes.dart';
 import '../../domain/stores/subscription_store.dart';
 
 @singleton
 class PaywallService {
-  final NavigationService _navigationService = getIt<NavigationService>();
-  final SubscriptionStore _subscriptionStore = getIt<SubscriptionStore>();
+  final NavigationService _navigationService;
+  final SubscriptionStore _subscriptionStore;
+
+  PaywallService(this._navigationService, this._subscriptionStore);
 
   Future<void> showPaywallIfNeeded({
     bool hasClickedWhatsNext = false,

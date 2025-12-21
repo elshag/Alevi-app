@@ -71,27 +71,30 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: Observer(
-        builder: (_) => FloatingActionButton(
-          onPressed: () {
-            if (_authStore.isAuthenticated) {
-              _navigationService.go(AppRoutes.addTask);
-            } else {
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                backgroundColor: Colors.transparent,
-                builder: (context) => const LoginModal(),
-              );
-            }
-          },
-          backgroundColor: AppColors.primary,
-          elevation: 8,
-          child: Icon(
-            CustomIcons.plus,
-            color: Colors.white,
-            size: Responsive.iconSize(context, 32),
-          ),
-        ),
+        builder: (_) {
+          final isAuthenticated = _authStore.isAuthenticated;
+          return FloatingActionButton(
+            onPressed: () {
+              if (isAuthenticated) {
+                _navigationService.go(AppRoutes.addTask);
+              } else {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: Colors.transparent,
+                  builder: (context) => const LoginModal(),
+                );
+              }
+            },
+            backgroundColor: AppColors.primary,
+            elevation: 8,
+            child: Icon(
+              CustomIcons.plus,
+              color: Colors.white,
+              size: Responsive.iconSize(context, 32),
+            ),
+          );
+        },
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
@@ -180,6 +183,7 @@ class _TasksSection extends StatelessWidget {
                     (task) => TaskItem(
                       task: task,
                       onTap: () => taskStore.toggleTask(task.id),
+                      onStart: () => taskStore.startTask(task.id),
                     ),
                   )
                   .toList(),
