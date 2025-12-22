@@ -6,6 +6,7 @@ import '../../domain/stores/auth_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/localization_extension.dart';
 import '../../core/constants/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/app_header.dart';
@@ -39,7 +40,7 @@ class HomeScreen extends StatelessWidget {
               children: [
                 AppHeader(
                   date: dateStr,
-                  title: 'MindPilot',
+                  title: context.l10n.appTitle,
                   actionIcon: CustomIcons.sparkles,
                   onActionTap: () => _navigationService.go(AppRoutes.coach),
                 ),
@@ -113,7 +114,7 @@ class _QuickActionsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionTitle(title: 'Quick Actions'),
+          SectionTitle(title: context.l10n.quickActions),
           SizedBox(height: Responsive.spacing(context, 16)),
           LayoutBuilder(
             builder: (context, constraints) {
@@ -124,7 +125,7 @@ class _QuickActionsSection extends StatelessWidget {
                         Expanded(
                           child: QuickActionCard(
                             icon: CustomIcons.trendingUp,
-                            title: 'Smart Plan',
+                            title: context.l10n.smartPlan,
                             onTap: () =>
                                 navigationService.go(AppRoutes.planner),
                           ),
@@ -133,7 +134,7 @@ class _QuickActionsSection extends StatelessWidget {
                         Expanded(
                           child: QuickActionCard(
                             icon: CustomIcons.timer,
-                            title: 'Focus Mode',
+                            title: context.l10n.focusMode,
                             onTap: () => navigationService.go(AppRoutes.focus),
                           ),
                         ),
@@ -143,13 +144,13 @@ class _QuickActionsSection extends StatelessWidget {
                       children: [
                         QuickActionCard(
                           icon: CustomIcons.trendingUp,
-                          title: 'Smart Plan',
+                          title: context.l10n.smartPlan,
                           onTap: () => navigationService.go(AppRoutes.planner),
                         ),
                         SizedBox(height: Responsive.spacing(context, 12)),
                         QuickActionCard(
                           icon: CustomIcons.timer,
-                          title: 'Focus Mode',
+                          title: context.l10n.focusMode,
                           onTap: () => navigationService.go(AppRoutes.focus),
                         ),
                       ],
@@ -174,20 +175,40 @@ class _TasksSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionTitle(title: 'Your Tasks'),
+          SectionTitle(title: context.l10n.yourTasks),
           SizedBox(height: Responsive.spacing(context, 16)),
           Observer(
-            builder: (_) => Column(
-              children: taskStore.tasks
-                  .map(
-                    (task) => TaskItem(
-                      task: task,
-                      onTap: () => taskStore.toggleTask(task.id),
-                      onStart: () => taskStore.startTask(task.id),
+            builder: (_) {
+              final tasksToShow = taskStore.tasksForHome;
+              if (tasksToShow.isEmpty) {
+                return Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: Responsive.spacing(context, 24),
+                  ),
+                  child: Center(
+                    child: Text(
+                      context.l10n.noPlannedTasksYet,
+                      style: TextStyle(
+                        fontSize: Responsive.fontSize(context, 14),
+                        color: AppColors.textSecondary,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                  )
-                  .toList(),
-            ),
+                  ),
+                );
+              }
+              return Column(
+                children: tasksToShow
+                    .map(
+                      (task) => TaskItem(
+                        task: task,
+                        onTap: () => taskStore.toggleTask(task.id),
+                        onStart: () => taskStore.startTask(task.id),
+                      ),
+                    )
+                    .toList(),
+              );
+            },
           ),
         ],
       ),

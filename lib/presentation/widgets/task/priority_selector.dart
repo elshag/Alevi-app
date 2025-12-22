@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -16,9 +17,9 @@ class PrioritySelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final priorities = [
-      {"value": "low", "label": "Low", "color": AppColors.priorityLow},
-      {"value": "medium", "label": "Medium", "color": AppColors.priorityMedium},
-      {"value": "high", "label": "High", "color": AppColors.priorityHigh},
+      {"value": "low", "label": context.l10n.priorityLow, "color": AppColors.priorityLow},
+      {"value": "medium", "label": context.l10n.priorityMedium, "color": AppColors.priorityMedium},
+      {"value": "high", "label": context.l10n.priorityHigh, "color": AppColors.priorityHigh},
     ];
 
     return Row(

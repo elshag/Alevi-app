@@ -4,6 +4,7 @@ import '../../domain/stores/task_store.dart';
 import '../../domain/entities/task.dart';
 import '../../core/injection/injection.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
 import '../widgets/custom_icons.dart';
 import 'package:intl/intl.dart';
@@ -29,7 +30,7 @@ class TasksStoryScreen extends StatelessWidget {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
-          'Tasks Story',
+          context.l10n.tasksStory,
           style: TextStyle(
             fontSize: Responsive.fontSize(context, 20),
             fontWeight: FontWeight.w700,
@@ -61,7 +62,7 @@ class TasksStoryScreen extends StatelessWidget {
                   ),
                   SizedBox(height: Responsive.spacing(context, 24)),
                   Text(
-                    'No Completed Tasks Yet',
+                    context.l10n.noCompletedTasksYet,
                     style: TextStyle(
                       fontSize: Responsive.fontSize(context, 20),
                       fontWeight: FontWeight.w700,
@@ -70,7 +71,7 @@ class TasksStoryScreen extends StatelessWidget {
                   ),
                   SizedBox(height: Responsive.spacing(context, 8)),
                   Text(
-                    'Complete some tasks to see them here',
+                    context.l10n.completeSomeTasks,
                     style: TextStyle(
                       fontSize: Responsive.fontSize(context, 16),
                       color: AppColors.textSecondary,
@@ -116,15 +117,15 @@ class _TaskStoryCard extends StatelessWidget {
     }
   }
 
-  String _formatDate(DateTime? date) {
-    if (date == null) return 'No date';
+  String _formatDate(DateTime? date, BuildContext context) {
+    if (date == null) return context.l10n.noDate;
     final now = DateTime.now();
     final difference = now.difference(date);
 
     if (difference.inDays == 0) {
-      return 'Today';
+      return context.l10n.today;
     } else if (difference.inDays == 1) {
-      return 'Yesterday';
+      return context.l10n.yesterday;
     } else if (difference.inDays < 7) {
       return '${difference.inDays} days ago';
     } else {
@@ -243,7 +244,7 @@ class _TaskStoryCard extends StatelessWidget {
                 ),
                 SizedBox(width: Responsive.spacing(context, 4)),
                 Text(
-                  _formatDate(completionDate),
+                  _formatDate(completionDate, context),
                   style: TextStyle(
                     fontSize: Responsive.fontSize(context, 12),
                     color: AppColors.textSecondary,

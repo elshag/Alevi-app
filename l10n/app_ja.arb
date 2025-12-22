@@ -120,6 +120,96 @@
   "focusTime": "フォーカス時間",
   "focusImprovement": "フォーカス改善",
   "completeProjectProposal": "プロジェクト提案を完了",
-  "basedOnSchedule": "スケジュールに基づいて、次の25分間は「プロジェクト提案を完了」に集中してください。これは最優先のタスクです。"
+  "basedOnSchedule": "スケジュールに基づいて、次の25分間は「プロジェクト提案を完了」に集中してください。これは最優先のタスクです。",
+  "noPlannedTasksYet": "まだ計画されたタスクがありません。プランナーに移動して、1日を整理しましょう！",
+  "morning": "朝",
+  "afternoon": "午後",
+  "evening": "夜",
+  "dropTaskHere": "タスクをここにドロップ",
+  "dragTasksHere": "タスクをここにドラッグ",
+  "unplannedTasks": "未計画のタスク",
+  "minutes": "分",
+  "aiInsight": "AIインサイト",
+  "aiInsightMessage": "最も生産性の高い時間は午後1時から3時です。この時間にディープワークセッションをスケジュールしました。",
+  "timeEstimateOptional": "オプション - 例: 30、60、120",
+  "pleaseLoginToAddTasks": "タスクを追加し、すべての機能にアクセスするには、ログインしてください。",
+  "askMeAnything": "何でも聞いてください...",
+  "relaxFor5Minutes": "5分間リラックスしてから、仕事に戻りましょう",
+  "youHaveUnplannedTasks": "未計画のタスクが{count}つ{plural}あります",
+  "@youHaveUnplannedTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "mindpilotCanHelpPlan": "Mindpilotが1日の計画を手伝うことができます — または手動で行うこともできます。",
+  "aiPlanMyDay": "AIが1日を計画",
+  "planManually": "手動で計画",
+  "plannedTasksSuccessfully": "{count}つのタスクを正常に計画しました！",
+  "@plannedTasksSuccessfully": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToPlanTasks": "タスクの計画に失敗しました: {error}",
+  "@failedToPlanTasks": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dragTasksToTimeBlocks": "タスクを時間ブロックにドラッグして手動で計画",
+  "aiSmartPlanner": "AIスマートプランナー",
+  "yourDay": "あなたの1日",
+  "optimize": "最適化",
+  "aiCoachGreeting": "こんにちは！私はあなたのAI生産性コーチです。今日、目標達成のためにどのようにお手伝いできますか？",
+  "feelingOverwhelmed": "タスクに圧倒されています",
+  "aiCoachResponse": "理解しました。一緒に整理しましょう。今日完了する必要がある最も重要なタスクは何ですか？",
+  "aiCoachGenericResponse": "素晴らしい質問です！その点でお手伝いさせてください...",
+  "stayFocused": "集中を保つ",
+  "breakMode": "休憩",
+  "aiConversation": "AI会話",
+  "whatShouldIDoNow": "今何をすべきですか？",
+  "afterBreakMessage": "その後、5分間休憩してから、「メールを確認」に取り組んでください - それは迅速で、勢いを与えます。",
+  "intentionHint": "例：序論の執筆を終える、3章をレビューする、デザインモックアップを完成させる...",
+  "exampleIntentionText": "序論の執筆を終える\n3章をレビューする\nデザインモックアップを完成させる",
+  "focus": "フォーカス",
+  "aiCoach": "AIコーチ",
+  "online": "オンライン",
+  "forgotPasswordTitle": "パスワードをお忘れですか",
+  "noCompletedTasksYet": "まだ完了したタスクがありません",
+  "noDate": "日付なし",
+  "yesterday": "昨日",
+  "weeklyReport": "週次レポート",
+  "tasksDone": "完了したタスク",
+  "progress": "進捗",
+  "whatsNext": "次は何ですか？",
+  "next25Min": "次の25分",
+  "afterBreak": "休憩後",
+  "high": "高",
+  "medium": "中",
+  "low": "低",
+  "priorityLow": "低",
+  "priorityMedium": "中",
+  "priorityHigh": "高",
+  "todaysProgress": "今日の進捗",
+  "tasksCompleted": "{completed}/{total} タスク完了",
+  "@tasksCompleted": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }
 

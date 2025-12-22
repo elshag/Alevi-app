@@ -3,6 +3,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/task_store.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../common/app_card.dart';
 
@@ -23,7 +24,7 @@ class ProgressCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Today's Progress",
+                    context.l10n.todaysProgress,
                     style: context.responsiveTextStyle(
                       fontSize: isTablet ? 18 : 16,
                       fontWeight: FontWeight.w600,
@@ -32,7 +33,7 @@ class ProgressCard extends StatelessWidget {
                   ),
                   SizedBox(height: Responsive.spacing(context, 8)),
                   Text(
-                    "${taskStore.completedCount} of ${taskStore.tasks.length} tasks completed",
+                    context.l10n.tasksCompleted(taskStore.completedCount, taskStore.tasks.length),
                     style: context.responsiveTextStyle(
                       fontSize: 14,
                       color: AppColors.textSecondary,

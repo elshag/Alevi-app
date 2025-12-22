@@ -373,4 +373,196 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get basedOnSchedule =>
       'Basierend auf Ihrem Zeitplan konzentrieren Sie sich in den nächsten 25 Minuten auf \"Projektvorschlag abschließen\". Es ist Ihre Aufgabe mit höchster Priorität.';
+
+  @override
+  String get noPlannedTasksYet =>
+      'Noch keine geplanten Aufgaben. Gehen Sie zum Planer, um Ihren Tag zu organisieren!';
+
+  @override
+  String get morning => 'Morgen';
+
+  @override
+  String get afternoon => 'Nachmittag';
+
+  @override
+  String get evening => 'Abend';
+
+  @override
+  String get dropTaskHere => 'Aufgabe hier ablegen';
+
+  @override
+  String get dragTasksHere => 'Aufgaben hierher ziehen';
+
+  @override
+  String get unplannedTasks => 'Ungeplante Aufgaben';
+
+  @override
+  String get minutes => 'Min';
+
+  @override
+  String get aiInsight => 'KI-Einblick';
+
+  @override
+  String get aiInsightMessage =>
+      'Ihre produktivsten Stunden sind zwischen 13-15 Uhr. Ich habe Ihre Tiefenarbeits-Session für diese Zeit geplant.';
+
+  @override
+  String get timeEstimateOptional => 'Optional - z.B. 30, 60, 120';
+
+  @override
+  String get pleaseLoginToAddTasks =>
+      'Bitte melden Sie sich an, um Aufgaben hinzuzufügen und auf alle Funktionen zuzugreifen.';
+
+  @override
+  String get askMeAnything => 'Fragen Sie mich alles...';
+
+  @override
+  String get relaxFor5Minutes =>
+      'Entspannen Sie sich 5 Minuten lang, dann zurück an die Arbeit';
+
+  @override
+  String youHaveUnplannedTasks(int count, String plural) {
+    return 'Sie haben $count ungeplante Aufgabe$plural';
+  }
+
+  @override
+  String get mindpilotCanHelpPlan =>
+      'Mindpilot kann Ihnen helfen, Ihren Tag zu planen — oder Sie können es manuell tun.';
+
+  @override
+  String get aiPlanMyDay => 'KI plant meinen Tag';
+
+  @override
+  String get planManually => 'Manuell planen';
+
+  @override
+  String plannedTasksSuccessfully(int count) {
+    return '$count Aufgabe(n) erfolgreich geplant!';
+  }
+
+  @override
+  String failedToPlanTasks(String error) {
+    return 'Aufgaben konnten nicht geplant werden: $error';
+  }
+
+  @override
+  String get dragTasksToTimeBlocks =>
+      'Ziehen Sie Aufgaben in Zeitblöcke, um manuell zu planen';
+
+  @override
+  String get aiSmartPlanner => 'KI Intelligenter Planer';
+
+  @override
+  String get yourDay => 'Ihr Tag';
+
+  @override
+  String get optimize => 'Optimieren';
+
+  @override
+  String get aiCoachGreeting =>
+      'Hallo! Ich bin Ihr KI-Produktivitätscoach. Wie kann ich Ihnen heute helfen, Ihre Ziele zu erreichen?';
+
+  @override
+  String get feelingOverwhelmed =>
+      'Ich fühle mich von meinen Aufgaben überfordert';
+
+  @override
+  String get aiCoachResponse =>
+      'Ich verstehe. Lassen Sie uns die Dinge gemeinsam aufschlüsseln. Was ist die wichtigste Aufgabe, die Sie heute erledigen müssen?';
+
+  @override
+  String get aiCoachGenericResponse =>
+      'Das ist eine großartige Frage! Lassen Sie mich Ihnen dabei helfen...';
+
+  @override
+  String get stayFocused => 'Bleiben Sie fokussiert';
+
+  @override
+  String get takeABreak => 'Take a Break';
+
+  @override
+  String get priorityLow => 'Niedrig';
+
+  @override
+  String get priorityMedium => 'Mittel';
+
+  @override
+  String get priorityHigh => 'Hoch';
+
+  @override
+  String get todaysProgress => 'Heutiger Fortschritt';
+
+  @override
+  String tasksCompleted(int completed, int total) {
+    return '$completed von $total Aufgaben abgeschlossen';
+  }
+
+  @override
+  String get aiConversation => 'KI-Unterhaltung';
+
+  @override
+  String get whatShouldIDoNow => 'Was soll ich jetzt tun?';
+
+  @override
+  String get afterBreakMessage =>
+      'Danach machen Sie eine 5-minütige Pause, dann gehen Sie \"E-Mails überprüfen\" an - es ist schnell und gibt Ihnen Schwung.';
+
+  @override
+  String get intentionHint =>
+      'z.B. Einführung fertig schreiben, 3 Kapitel durchgehen, Design-Mockup fertigstellen...';
+
+  @override
+  String get exampleIntentionText =>
+      'Einführung fertig schreiben\n3 Kapitel durchgehen\nDesign-Mockup fertigstellen';
+
+  @override
+  String get focus => 'Fokus';
+
+  @override
+  String get breakMode => 'Pause';
+
+  @override
+  String get aiCoach => 'KI-Coach';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get forgotPasswordTitle => 'Passwort vergessen';
+
+  @override
+  String get noCompletedTasksYet => 'Noch keine abgeschlossenen Aufgaben';
+
+  @override
+  String get noDate => 'Kein Datum';
+
+  @override
+  String get yesterday => 'Gestern';
+
+  @override
+  String get weeklyReport => 'Wochenbericht';
+
+  @override
+  String get tasksDone => 'Erledigte Aufgaben';
+
+  @override
+  String get progress => 'Fortschritt';
+
+  @override
+  String get whatsNext => 'Was kommt als Nächstes?';
+
+  @override
+  String get next25Min => 'Nächste 25 Min';
+
+  @override
+  String get afterBreak => 'Nach der Pause';
+
+  @override
+  String get high => 'Hoch';
+
+  @override
+  String get medium => 'Mittel';
+
+  @override
+  String get low => 'Niedrig';
 }

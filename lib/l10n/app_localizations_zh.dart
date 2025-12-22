@@ -351,4 +351,183 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get basedOnSchedule => '根据您的日程安排，在接下来的25分钟内专注于\"完成项目提案\"。这是您最高优先级的任务。';
+
+  @override
+  String get noPlannedTasksYet => '还没有计划的任务。前往计划器来组织您的一天！';
+
+  @override
+  String get morning => '早晨';
+
+  @override
+  String get afternoon => '下午';
+
+  @override
+  String get evening => '晚上';
+
+  @override
+  String get dropTaskHere => '将任务拖放到此处';
+
+  @override
+  String get dragTasksHere => '将任务拖到此处';
+
+  @override
+  String get unplannedTasks => '未计划的任务';
+
+  @override
+  String get minutes => '分钟';
+
+  @override
+  String get aiInsight => 'AI洞察';
+
+  @override
+  String get aiInsightMessage => '您最高效的时间是下午1-3点。我已经在这个时间段为您安排了深度工作会话。';
+
+  @override
+  String get timeEstimateOptional => '可选 - 例如：30、60、120';
+
+  @override
+  String get pleaseLoginToAddTasks => '请登录以添加任务并访问所有功能。';
+
+  @override
+  String get askMeAnything => '问我任何问题...';
+
+  @override
+  String get relaxFor5Minutes => '放松5分钟，然后继续工作';
+
+  @override
+  String youHaveUnplannedTasks(int count, String plural) {
+    return '您有$count个未计划的任务$plural';
+  }
+
+  @override
+  String get mindpilotCanHelpPlan => 'Mindpilot可以帮助您规划您的一天 — 或者您可以手动完成。';
+
+  @override
+  String get aiPlanMyDay => 'AI规划我的一天';
+
+  @override
+  String get planManually => '手动规划';
+
+  @override
+  String plannedTasksSuccessfully(int count) {
+    return '成功规划了$count个任务！';
+  }
+
+  @override
+  String failedToPlanTasks(String error) {
+    return '规划任务失败：$error';
+  }
+
+  @override
+  String get dragTasksToTimeBlocks => '将任务拖到时间块以手动规划';
+
+  @override
+  String get aiSmartPlanner => 'AI智能规划器';
+
+  @override
+  String get yourDay => '您的一天';
+
+  @override
+  String get optimize => '优化';
+
+  @override
+  String get aiCoachGreeting => '你好！我是您的AI生产力教练。今天我可以如何帮助您实现目标？';
+
+  @override
+  String get feelingOverwhelmed => '我对我的任务感到不知所措';
+
+  @override
+  String get aiCoachResponse => '我理解。让我们一起分解问题。今天您需要完成的最重要的任务是什么？';
+
+  @override
+  String get aiCoachGenericResponse => '这是一个很好的问题！让我帮您解决...';
+
+  @override
+  String get stayFocused => '保持专注';
+
+  @override
+  String get takeABreak => 'Take a Break';
+
+  @override
+  String get priorityLow => '低';
+
+  @override
+  String get priorityMedium => '中';
+
+  @override
+  String get priorityHigh => '高';
+
+  @override
+  String get todaysProgress => '今日进度';
+
+  @override
+  String tasksCompleted(int completed, int total) {
+    return '已完成 $completed/$total 个任务';
+  }
+
+  @override
+  String get aiConversation => 'AI对话';
+
+  @override
+  String get whatShouldIDoNow => '我现在应该做什么？';
+
+  @override
+  String get afterBreakMessage => '之后，休息5分钟，然后处理\"查看邮件\" - 这很快，会给您动力。';
+
+  @override
+  String get intentionHint => '例如：完成引言写作，复习3章，完成设计模型...';
+
+  @override
+  String get exampleIntentionText => '完成引言写作\n复习3章\n完成设计模型';
+
+  @override
+  String get focus => '专注';
+
+  @override
+  String get breakMode => '休息';
+
+  @override
+  String get aiCoach => 'AI教练';
+
+  @override
+  String get online => '在线';
+
+  @override
+  String get forgotPasswordTitle => '忘记密码';
+
+  @override
+  String get noCompletedTasksYet => '还没有完成的任务';
+
+  @override
+  String get noDate => '无日期';
+
+  @override
+  String get yesterday => '昨天';
+
+  @override
+  String get weeklyReport => '周报';
+
+  @override
+  String get tasksDone => '已完成的任务';
+
+  @override
+  String get progress => '进度';
+
+  @override
+  String get whatsNext => '接下来是什么？';
+
+  @override
+  String get next25Min => '接下来25分钟';
+
+  @override
+  String get afterBreak => '休息后';
+
+  @override
+  String get high => '高';
+
+  @override
+  String get medium => '中';
+
+  @override
+  String get low => '低';
 }

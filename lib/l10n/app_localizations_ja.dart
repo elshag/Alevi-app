@@ -355,4 +355,187 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get basedOnSchedule =>
       'スケジュールに基づいて、次の25分間は「プロジェクト提案を完了」に集中してください。これは最優先のタスクです。';
+
+  @override
+  String get noPlannedTasksYet => 'まだ計画されたタスクがありません。プランナーに移動して、1日を整理しましょう！';
+
+  @override
+  String get morning => '朝';
+
+  @override
+  String get afternoon => '午後';
+
+  @override
+  String get evening => '夜';
+
+  @override
+  String get dropTaskHere => 'タスクをここにドロップ';
+
+  @override
+  String get dragTasksHere => 'タスクをここにドラッグ';
+
+  @override
+  String get unplannedTasks => '未計画のタスク';
+
+  @override
+  String get minutes => '分';
+
+  @override
+  String get aiInsight => 'AIインサイト';
+
+  @override
+  String get aiInsightMessage =>
+      '最も生産性の高い時間は午後1時から3時です。この時間にディープワークセッションをスケジュールしました。';
+
+  @override
+  String get timeEstimateOptional => 'オプション - 例: 30、60、120';
+
+  @override
+  String get pleaseLoginToAddTasks => 'タスクを追加し、すべての機能にアクセスするには、ログインしてください。';
+
+  @override
+  String get askMeAnything => '何でも聞いてください...';
+
+  @override
+  String get relaxFor5Minutes => '5分間リラックスしてから、仕事に戻りましょう';
+
+  @override
+  String youHaveUnplannedTasks(int count, String plural) {
+    return '未計画のタスクが$countつ$pluralあります';
+  }
+
+  @override
+  String get mindpilotCanHelpPlan =>
+      'Mindpilotが1日の計画を手伝うことができます — または手動で行うこともできます。';
+
+  @override
+  String get aiPlanMyDay => 'AIが1日を計画';
+
+  @override
+  String get planManually => '手動で計画';
+
+  @override
+  String plannedTasksSuccessfully(int count) {
+    return '$countつのタスクを正常に計画しました！';
+  }
+
+  @override
+  String failedToPlanTasks(String error) {
+    return 'タスクの計画に失敗しました: $error';
+  }
+
+  @override
+  String get dragTasksToTimeBlocks => 'タスクを時間ブロックにドラッグして手動で計画';
+
+  @override
+  String get aiSmartPlanner => 'AIスマートプランナー';
+
+  @override
+  String get yourDay => 'あなたの1日';
+
+  @override
+  String get optimize => '最適化';
+
+  @override
+  String get aiCoachGreeting =>
+      'こんにちは！私はあなたのAI生産性コーチです。今日、目標達成のためにどのようにお手伝いできますか？';
+
+  @override
+  String get feelingOverwhelmed => 'タスクに圧倒されています';
+
+  @override
+  String get aiCoachResponse => '理解しました。一緒に整理しましょう。今日完了する必要がある最も重要なタスクは何ですか？';
+
+  @override
+  String get aiCoachGenericResponse => '素晴らしい質問です！その点でお手伝いさせてください...';
+
+  @override
+  String get stayFocused => '集中を保つ';
+
+  @override
+  String get takeABreak => 'Take a Break';
+
+  @override
+  String get priorityLow => '低';
+
+  @override
+  String get priorityMedium => '中';
+
+  @override
+  String get priorityHigh => '高';
+
+  @override
+  String get todaysProgress => '今日の進捗';
+
+  @override
+  String tasksCompleted(int completed, int total) {
+    return '$completed/$total タスク完了';
+  }
+
+  @override
+  String get aiConversation => 'AI会話';
+
+  @override
+  String get whatShouldIDoNow => '今何をすべきですか？';
+
+  @override
+  String get afterBreakMessage =>
+      'その後、5分間休憩してから、「メールを確認」に取り組んでください - それは迅速で、勢いを与えます。';
+
+  @override
+  String get intentionHint => '例：序論の執筆を終える、3章をレビューする、デザインモックアップを完成させる...';
+
+  @override
+  String get exampleIntentionText => '序論の執筆を終える\n3章をレビューする\nデザインモックアップを完成させる';
+
+  @override
+  String get focus => 'フォーカス';
+
+  @override
+  String get breakMode => '休憩';
+
+  @override
+  String get aiCoach => 'AIコーチ';
+
+  @override
+  String get online => 'オンライン';
+
+  @override
+  String get forgotPasswordTitle => 'パスワードをお忘れですか';
+
+  @override
+  String get noCompletedTasksYet => 'まだ完了したタスクがありません';
+
+  @override
+  String get noDate => '日付なし';
+
+  @override
+  String get yesterday => '昨日';
+
+  @override
+  String get weeklyReport => '週次レポート';
+
+  @override
+  String get tasksDone => '完了したタスク';
+
+  @override
+  String get progress => '進捗';
+
+  @override
+  String get whatsNext => '次は何ですか？';
+
+  @override
+  String get next25Min => '次の25分';
+
+  @override
+  String get afterBreak => '休憩後';
+
+  @override
+  String get high => '高';
+
+  @override
+  String get medium => '中';
+
+  @override
+  String get low => '低';
 }

@@ -362,4 +362,193 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get basedOnSchedule =>
       'بناءً على جدولك، ركز على \"إكمال اقتراح المشروع\" للـ 25 دقيقة القادمة. إنها مهمتك ذات الأولوية الأعلى.';
+
+  @override
+  String get noPlannedTasksYet =>
+      'لا توجد مهام مخططة بعد. اذهب إلى المخطط لتنظيم يومك!';
+
+  @override
+  String get morning => 'الصباح';
+
+  @override
+  String get afternoon => 'بعد الظهر';
+
+  @override
+  String get evening => 'المساء';
+
+  @override
+  String get dropTaskHere => 'أسقط المهمة هنا';
+
+  @override
+  String get dragTasksHere => 'اسحب المهام هنا';
+
+  @override
+  String get unplannedTasks => 'المهام غير المخططة';
+
+  @override
+  String get minutes => 'دقيقة';
+
+  @override
+  String get aiInsight => 'رؤية الذكاء الاصطناعي';
+
+  @override
+  String get aiInsightMessage =>
+      'أكثر ساعاتك إنتاجية هي بين 1-3 مساءً. لقد قمت بجدولة جلسة العمل العميق خلال هذا الوقت.';
+
+  @override
+  String get timeEstimateOptional => 'اختياري - مثلاً: 30، 60، 120';
+
+  @override
+  String get pleaseLoginToAddTasks =>
+      'يرجى تسجيل الدخول لإضافة المهام والوصول إلى جميع الميزات.';
+
+  @override
+  String get askMeAnything => 'اسألني أي شيء...';
+
+  @override
+  String get relaxFor5Minutes => 'استرخ لمدة 5 دقائق، ثم عد إلى العمل';
+
+  @override
+  String youHaveUnplannedTasks(int count, String plural) {
+    return 'لديك $count مهمة غير مخططة$plural';
+  }
+
+  @override
+  String get mindpilotCanHelpPlan =>
+      'يمكن لـ Mindpilot مساعدتك في تخطيط يومك — أو يمكنك القيام بذلك يدوياً.';
+
+  @override
+  String get aiPlanMyDay => 'دع الذكاء الاصطناعي يخطط ليومي';
+
+  @override
+  String get planManually => 'التخطيط يدوياً';
+
+  @override
+  String plannedTasksSuccessfully(int count) {
+    return 'تم تخطيط $count مهمة بنجاح!';
+  }
+
+  @override
+  String failedToPlanTasks(String error) {
+    return 'فشل في تخطيط المهام: $error';
+  }
+
+  @override
+  String get dragTasksToTimeBlocks =>
+      'اسحب المهام إلى الكتل الزمنية للتخطيط يدوياً';
+
+  @override
+  String get aiSmartPlanner => 'المخطط الذكي بالذكاء الاصطناعي';
+
+  @override
+  String get yourDay => 'يومك';
+
+  @override
+  String get optimize => 'تحسين';
+
+  @override
+  String get aiCoachGreeting =>
+      'مرحباً! أنا مدربك بالذكاء الاصطناعي للإنتاجية. كيف يمكنني مساعدتك في تحقيق أهدافك اليوم؟';
+
+  @override
+  String get feelingOverwhelmed => 'أشعر بالإرهاق من مهامي';
+
+  @override
+  String get aiCoachResponse =>
+      'أفهم. دعنا نحلل الأمور معاً. ما هي المهمة الأكثر أهمية التي تحتاج إلى إكمالها اليوم؟';
+
+  @override
+  String get aiCoachGenericResponse => 'هذا سؤال رائع! دعني أساعدك في ذلك...';
+
+  @override
+  String get stayFocused => 'ابق مركزاً';
+
+  @override
+  String get takeABreak => 'Take a Break';
+
+  @override
+  String get priorityLow => 'منخفض';
+
+  @override
+  String get priorityMedium => 'متوسط';
+
+  @override
+  String get priorityHigh => 'عالي';
+
+  @override
+  String get todaysProgress => 'تقدم اليوم';
+
+  @override
+  String tasksCompleted(int completed, int total) {
+    return '$completed من $total مهام مكتملة';
+  }
+
+  @override
+  String get aiConversation => 'محادثة الذكاء الاصطناعي';
+
+  @override
+  String get whatShouldIDoNow => 'ماذا يجب أن أفعل الآن؟';
+
+  @override
+  String get afterBreakMessage =>
+      'بعد ذلك، خذ استراحة لمدة 5 دقائق، ثم تعامل مع \"مراجعة البريد الإلكتروني\" - إنه سريع وسيعطيك زخماً.';
+
+  @override
+  String get intentionHint =>
+      'مثلاً: إنهاء كتابة المقدمة، مراجعة 3 فصول، إكمال نموذج التصميم...';
+
+  @override
+  String get exampleIntentionText =>
+      'إنهاء كتابة المقدمة\nمراجعة 3 فصول\nإكمال نموذج التصميم';
+
+  @override
+  String get focus => 'التركيز';
+
+  @override
+  String get breakMode => 'استراحة';
+
+  @override
+  String get aiCoach => 'مدرب الذكاء الاصطناعي';
+
+  @override
+  String get online => 'متصل';
+
+  @override
+  String get forgotPasswordTitle => 'نسيت كلمة المرور';
+
+  @override
+  String get noCompletedTasksYet => 'لا توجد مهام مكتملة بعد';
+
+  @override
+  String get noDate => 'لا يوجد تاريخ';
+
+  @override
+  String get yesterday => 'أمس';
+
+  @override
+  String get weeklyReport => 'التقرير الأسبوعي';
+
+  @override
+  String get tasksDone => 'المهام المنجزة';
+
+  @override
+  String get progress => 'التقدم';
+
+  @override
+  String get whatsNext => 'ماذا بعد؟';
+
+  @override
+  String get next25Min => 'الـ 25 دقيقة القادمة';
+
+  @override
+  String get afterBreak => 'بعد الاستراحة';
+
+  @override
+  String get high => 'عالي';
+
+  @override
+  String get medium => 'متوسط';
+
+  @override
+  String get low => 'منخفض';
 }

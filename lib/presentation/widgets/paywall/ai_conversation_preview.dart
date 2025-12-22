@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -41,7 +42,7 @@ class AiConversationPreview extends StatelessWidget {
               ),
               SizedBox(width: Responsive.spacing(context, 12)),
               Text(
-                'AI Conversation',
+                context.l10n.aiConversation,
                 style: TextStyle(
                   fontSize: Responsive.fontSize(context, 14),
                   fontWeight: FontWeight.w600,
@@ -52,17 +53,17 @@ class AiConversationPreview extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 16)),
           _MessageBubble(
-            text: 'What should I do now?',
+            text: context.l10n.whatShouldIDoNow,
             isUser: true,
           ),
           SizedBox(height: Responsive.spacing(context, 8)),
           _MessageBubble(
-            text: 'Based on your schedule, focus on "Complete project proposal" for the next 25 minutes. It\'s your highest priority task.',
+            text: context.l10n.basedOnSchedule,
             isUser: false,
           ),
           SizedBox(height: Responsive.spacing(context, 8)),
           _MessageBubble(
-            text: 'After that, take a 5-minute break, then tackle "Review emails" - it\'s quick and will give you momentum.',
+            text: context.l10n.afterBreakMessage,
             isUser: false,
           ),
         ],

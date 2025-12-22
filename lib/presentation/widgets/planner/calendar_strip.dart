@@ -15,6 +15,12 @@ class CalendarStrip extends StatelessWidget {
     required this.dates,
   });
 
+  bool _isSameDay(DateTime date1, DateTime date2) {
+    return date1.year == date2.year &&
+        date1.month == date2.month &&
+        date1.day == date2.day;
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -26,11 +32,14 @@ class CalendarStrip extends StatelessWidget {
         itemBuilder: (context, index) {
           final date = dates[index];
           return Observer(
-            builder: (_) => _DateItem(
-              date: date,
-              isSelected: date.day == plannerStore.selectedDate,
-              onTap: () => plannerStore.setSelectedDate(date.day),
-            ),
+            builder: (_) {
+              final isSelected = _isSameDay(date, plannerStore.selectedDate);
+              return _DateItem(
+                date: date,
+                isSelected: isSelected,
+                onTap: () => plannerStore.setSelectedDate(date),
+              );
+            },
           );
         },
       ),

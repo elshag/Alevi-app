@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../domain/stores/task_store.dart';
 import '../../domain/entities/task.dart';
+import '../../domain/entities/task_status.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/screen_header.dart';
 import '../widgets/common/app_text_field.dart';
@@ -40,11 +42,12 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   void _createTask() async {
     if (_titleController.text.trim().isEmpty) return;
     
+    int? estimate;
     final timeEstimateText = _timeEstimateController.text.trim();
-    if (timeEstimateText.isEmpty) return;
-    
-    final timeEstimate = int.tryParse(timeEstimateText);
-    if (timeEstimate == null || timeEstimate <= 0) return;
+    if (timeEstimateText.isNotEmpty) {
+      estimate = int.tryParse(timeEstimateText);
+      if (estimate != null && estimate <= 0) estimate = null;
+    }
 
     final newTask = Task(
       id: '',
@@ -52,8 +55,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       description: _descriptionController.text.trim().isEmpty
           ? null
           : _descriptionController.text.trim(),
+      status: TaskStatus.todo,
       priority: _priority,
-      timeEstimateMinutes: timeEstimate,
+      estimate: estimate,
+      // All other fields default to null/empty as per requirements
     );
 
     await widget.taskStore.addTask(newTask);
@@ -70,7 +75,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
         child: Column(
           children: [
             ScreenHeader(
-              title: 'New Task',
+              title: context.l10n.newTask,
               onClose: () => _navigationService.pop(),
             ),
             Expanded(
@@ -79,33 +84,33 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    FormFieldLabel(label: 'Task Title'),
+                    FormFieldLabel(label: context.l10n.taskTitle),
                     SizedBox(height: Responsive.spacing(context, 12)),
                     AppTextField(
                       controller: _titleController,
-                      hintText: 'What needs to be done?',
+                      hintText: context.l10n.whatNeedsToBeDone,
                       onChanged: (_) => setState(() {}),
                     ),
                     SizedBox(height: Responsive.spacing(context, 24)),
-                    FormFieldLabel(label: 'Description'),
+                    FormFieldLabel(label: context.l10n.description),
                     SizedBox(height: Responsive.spacing(context, 12)),
                     AppTextField(
                       controller: _descriptionController,
-                      hintText: 'Add details...',
+                      hintText: context.l10n.addDetails,
                       maxLines: 4,
                       onChanged: (_) => setState(() {}),
                     ),
                     SizedBox(height: Responsive.spacing(context, 24)),
-                    FormFieldLabel(label: 'Time Estimate (minutes) *'),
+                    FormFieldLabel(label: context.l10n.timeEstimate),
                     SizedBox(height: Responsive.spacing(context, 12)),
                     AppTextField(
                       controller: _timeEstimateController,
-                      hintText: 'e.g. 30, 60, 120',
+                      hintText: context.l10n.timeEstimateOptional,
                       keyboardType: TextInputType.number,
                       onChanged: (_) => setState(() {}),
                     ),
                     SizedBox(height: Responsive.spacing(context, 24)),
-                    FormFieldLabel(label: 'Priority'),
+                    FormFieldLabel(label: context.l10n.priority),
                     SizedBox(height: Responsive.spacing(context, 12)),
                     PrioritySelector(
                       selectedPriority: _priority,
@@ -113,17 +118,17 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                           setState(() => _priority = value),
                     ),
                     SizedBox(height: Responsive.spacing(context, 24)),
-                    FormFieldLabel(label: 'Quick Options'),
+                    FormFieldLabel(label: context.l10n.quickOptions),
                     SizedBox(height: Responsive.spacing(context, 12)),
                     QuickOptionItem(
                       icon: CustomIcons.calendar,
-                      title: 'Set Due Date',
-                      subtitle: 'Today',
+                      title: context.l10n.setDueDate,
+                      subtitle: context.l10n.today,
                     ),
                     QuickOptionItem(
                       icon: CustomIcons.clock,
-                      title: 'Set Reminder',
-                      subtitle: 'None',
+                      title: context.l10n.setReminder,
+                      subtitle: context.l10n.none,
                     ),
                   ],
                 ),
@@ -139,12 +144,9 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
               ),
               child: SafeArea(
                 child: SubmitButton(
-                  text: 'Create Task',
+                  text: context.l10n.createTask,
                   onPressed: _createTask,
-                  enabled: _titleController.text.trim().isNotEmpty &&
-                      _timeEstimateController.text.trim().isNotEmpty &&
-                      int.tryParse(_timeEstimateController.text.trim()) != null &&
-                      int.tryParse(_timeEstimateController.text.trim())! > 0,
+                  enabled: _titleController.text.trim().isNotEmpty,
                 ),
               ),
             ),

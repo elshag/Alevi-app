@@ -23,6 +23,54 @@ mixin _$TaskStore on _TaskStore, Store {
     () => super.progress,
     name: '_TaskStore.progress',
   )).value;
+  Computed<List<Task>>? _$unplannedTasksComputed;
+
+  @override
+  List<Task> get unplannedTasks =>
+      (_$unplannedTasksComputed ??= Computed<List<Task>>(
+        () => super.unplannedTasks,
+        name: '_TaskStore.unplannedTasks',
+      )).value;
+  Computed<List<Task>>? _$plannedTasksComputed;
+
+  @override
+  List<Task> get plannedTasks =>
+      (_$plannedTasksComputed ??= Computed<List<Task>>(
+        () => super.plannedTasks,
+        name: '_TaskStore.plannedTasks',
+      )).value;
+  Computed<List<Task>>? _$tasksForHomeComputed;
+
+  @override
+  List<Task> get tasksForHome =>
+      (_$tasksForHomeComputed ??= Computed<List<Task>>(
+        () => super.tasksForHome,
+        name: '_TaskStore.tasksForHome',
+      )).value;
+  Computed<List<Task>>? _$tasksByMorningComputed;
+
+  @override
+  List<Task> get tasksByMorning =>
+      (_$tasksByMorningComputed ??= Computed<List<Task>>(
+        () => super.tasksByMorning,
+        name: '_TaskStore.tasksByMorning',
+      )).value;
+  Computed<List<Task>>? _$tasksByAfternoonComputed;
+
+  @override
+  List<Task> get tasksByAfternoon =>
+      (_$tasksByAfternoonComputed ??= Computed<List<Task>>(
+        () => super.tasksByAfternoon,
+        name: '_TaskStore.tasksByAfternoon',
+      )).value;
+  Computed<List<Task>>? _$tasksByEveningComputed;
+
+  @override
+  List<Task> get tasksByEvening =>
+      (_$tasksByEveningComputed ??= Computed<List<Task>>(
+        () => super.tasksByEvening,
+        name: '_TaskStore.tasksByEvening',
+      )).value;
 
   late final _$tasksAtom = Atom(name: '_TaskStore.tasks', context: context);
 
@@ -149,6 +197,52 @@ mixin _$TaskStore on _TaskStore, Store {
     );
   }
 
+  late final _$planTaskAsyncAction = AsyncAction(
+    '_TaskStore.planTask',
+    context: context,
+  );
+
+  @override
+  Future<void> planTask(String id, PlannedBlock plannedBlock, {int? estimate}) {
+    return _$planTaskAsyncAction.run(
+      () => super.planTask(id, plannedBlock, estimate: estimate),
+    );
+  }
+
+  late final _$unplanTaskAsyncAction = AsyncAction(
+    '_TaskStore.unplanTask',
+    context: context,
+  );
+
+  @override
+  Future<void> unplanTask(String id) {
+    return _$unplanTaskAsyncAction.run(() => super.unplanTask(id));
+  }
+
+  late final _$updateTaskEstimateAsyncAction = AsyncAction(
+    '_TaskStore.updateTaskEstimate',
+    context: context,
+  );
+
+  @override
+  Future<void> updateTaskEstimate(String id, int? estimate) {
+    return _$updateTaskEstimateAsyncAction.run(
+      () => super.updateTaskEstimate(id, estimate),
+    );
+  }
+
+  late final _$updateTaskPriorityAsyncAction = AsyncAction(
+    '_TaskStore.updateTaskPriority',
+    context: context,
+  );
+
+  @override
+  Future<void> updateTaskPriority(String id, String priority) {
+    return _$updateTaskPriorityAsyncAction.run(
+      () => super.updateTaskPriority(id, priority),
+    );
+  }
+
   late final _$handleNotificationActionAsyncAction = AsyncAction(
     '_TaskStore.handleNotificationAction',
     context: context,
@@ -168,7 +262,13 @@ tasks: ${tasks},
 isLoading: ${isLoading},
 errorMessage: ${errorMessage},
 completedCount: ${completedCount},
-progress: ${progress}
+progress: ${progress},
+unplannedTasks: ${unplannedTasks},
+plannedTasks: ${plannedTasks},
+tasksForHome: ${tasksForHome},
+tasksByMorning: ${tasksByMorning},
+tasksByAfternoon: ${tasksByAfternoon},
+tasksByEvening: ${tasksByEvening}
     ''';
   }
 }

@@ -371,4 +371,195 @@ class AppLocalizationsHy extends AppLocalizations {
   @override
   String get basedOnSchedule =>
       'Ձեր ժամանակացույցի համաձայն, կենտրոնացեք \"Ավարտել նախագծի առաջարկը\" հաջորդ 25 րոպեի ընթացքում: Սա ձեր ամենաբարձր առաջնահերթության առաջադրանքն է:';
+
+  @override
+  String get noPlannedTasksYet =>
+      'Դեռևս նախատեսված առաջադրանքներ չկան: Գնացեք Պլանավորիչ՝ ձեր օրը կազմակերպելու համար:';
+
+  @override
+  String get morning => 'Առավոտ';
+
+  @override
+  String get afternoon => 'Կեսօր';
+
+  @override
+  String get evening => 'Երեկո';
+
+  @override
+  String get dropTaskHere => 'Թողեք առաջադրանքը այստեղ';
+
+  @override
+  String get dragTasksHere => 'Քաշեք առաջադրանքները այստեղ';
+
+  @override
+  String get unplannedTasks => 'Չնախատեսված առաջադրանքներ';
+
+  @override
+  String get minutes => 'ր';
+
+  @override
+  String get aiInsight => 'AI-ի պատկերացում';
+
+  @override
+  String get aiInsightMessage =>
+      'Ձեր ամենաարդյունավետ ժամերը 13:00-15:00-ն են: Ես ձեր խորը աշխատանքի նիստը նախատեսել եմ այս ժամանակահատվածում:';
+
+  @override
+  String get timeEstimateOptional => 'Ընտրովի - օր. 30, 60, 120';
+
+  @override
+  String get pleaseLoginToAddTasks =>
+      'Խնդրում ենք մուտք գործել առաջադրանքներ ավելացնելու և բոլոր գործառույթներին մուտք ունենալու համար:';
+
+  @override
+  String get askMeAnything => 'Հարցրեք ինձ ցանկացած բան...';
+
+  @override
+  String get relaxFor5Minutes => 'Հանգստացեք 5 րոպե, ապա վերադարձեք աշխատանքին';
+
+  @override
+  String youHaveUnplannedTasks(int count, String plural) {
+    return 'Դուք ունեք $count չնախատեսված առաջադրանք$plural';
+  }
+
+  @override
+  String get mindpilotCanHelpPlan =>
+      'Mindpilot-ը կարող է օգնել ձեզ պլանավորել ձեր օրը — կամ դուք կարող եք դա անել ձեռքով:';
+
+  @override
+  String get aiPlanMyDay => 'AI-ն կպլանավորի իմ օրը';
+
+  @override
+  String get planManually => 'Պլանավորել ձեռքով';
+
+  @override
+  String plannedTasksSuccessfully(int count) {
+    return 'Հաջողությամբ պլանավորվել է $count առաջադրանք:';
+  }
+
+  @override
+  String failedToPlanTasks(String error) {
+    return 'Առաջադրանքները պլանավորելը ձախողվեց: $error';
+  }
+
+  @override
+  String get dragTasksToTimeBlocks =>
+      'Քաշեք առաջադրանքները ժամանակային բլոկներ՝ ձեռքով պլանավորելու համար';
+
+  @override
+  String get aiSmartPlanner => 'AI Խելացի Պլանավորիչ';
+
+  @override
+  String get yourDay => 'Ձեր օրը';
+
+  @override
+  String get optimize => 'Օպտիմալացնել';
+
+  @override
+  String get aiCoachGreeting =>
+      'Ողջույն: Ես ձեր AI արտադրողականության մարզիչն եմ: Ինչպե՞ս կարող եմ օգնել ձեզ հասնել ձեր նպատակներին այսօր:';
+
+  @override
+  String get feelingOverwhelmed =>
+      'Ես զգում եմ, որ գերբեռնված եմ իմ առաջադրանքներով';
+
+  @override
+  String get aiCoachResponse =>
+      'Հասկանում եմ: Եկեք միասին բաժանենք ամեն ինչ: Ո՞րն է ամենակարևոր առաջադրանքը, որը դուք պետք է ավարտեք այսօր:';
+
+  @override
+  String get aiCoachGenericResponse =>
+      'Սա հիանալի հարց է: Թույլ տվեք օգնել ձեզ դրանում...';
+
+  @override
+  String get stayFocused => 'Մնացեք կենտրոնացված';
+
+  @override
+  String get takeABreak => 'Take a Break';
+
+  @override
+  String get priorityLow => 'Ցածր';
+
+  @override
+  String get priorityMedium => 'Միջին';
+
+  @override
+  String get priorityHigh => 'Բարձր';
+
+  @override
+  String get todaysProgress => 'Այսօրվա առաջընթաց';
+
+  @override
+  String tasksCompleted(int completed, int total) {
+    return '$completed $total առաջադրանքներից ավարտված';
+  }
+
+  @override
+  String get aiConversation => 'AI զրույց';
+
+  @override
+  String get whatShouldIDoNow => 'Ի՞նչ պետք է անեմ հիմա:';
+
+  @override
+  String get afterBreakMessage =>
+      'Դրանից հետո 5 րոպե հանգստացեք, ապա զբաղվեք \"Էլ. նամակների ակնարկով\" - դա արագ է և ձեզ թափ կտա:';
+
+  @override
+  String get intentionHint =>
+      'օր. Ավարտել ներածության գրությունը, Դիտարկել 3 գլուխ, Ավարտել դիզայնի մակետը...';
+
+  @override
+  String get exampleIntentionText =>
+      'Ավարտել ներածության գրությունը\nԴիտարկել 3 գլուխ\nԱվարտել դիզայնի մակետը';
+
+  @override
+  String get focus => 'Կենտրոնացում';
+
+  @override
+  String get breakMode => 'Դադար';
+
+  @override
+  String get aiCoach => 'AI մարզիչ';
+
+  @override
+  String get online => 'Առցանց';
+
+  @override
+  String get forgotPasswordTitle => 'Մոռացե՞լ եք գաղտնաբառը';
+
+  @override
+  String get noCompletedTasksYet => 'Դեռևս ավարտված առաջադրանքներ չկան';
+
+  @override
+  String get noDate => 'Ամսաթիվ չկա';
+
+  @override
+  String get yesterday => 'Երեկ';
+
+  @override
+  String get weeklyReport => 'Շաբաթական հաշվետվություն';
+
+  @override
+  String get tasksDone => 'Կատարված առաջադրանքներ';
+
+  @override
+  String get progress => 'Առաջընթաց';
+
+  @override
+  String get whatsNext => 'Ի՞նչ է հաջորդը:';
+
+  @override
+  String get next25Min => 'Հաջորդ 25 ր';
+
+  @override
+  String get afterBreak => 'Դադարից հետո';
+
+  @override
+  String get high => 'Բարձր';
+
+  @override
+  String get medium => 'Միջին';
+
+  @override
+  String get low => 'Ցածր';
 }

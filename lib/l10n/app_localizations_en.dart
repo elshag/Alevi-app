@@ -362,4 +362,194 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get basedOnSchedule =>
       'Based on your schedule, focus on \"Complete project proposal\" for the next 25 minutes. It\'s your highest priority task.';
+
+  @override
+  String get noPlannedTasksYet =>
+      'No planned tasks yet. Go to Planner to organize your day!';
+
+  @override
+  String get morning => 'Morning';
+
+  @override
+  String get afternoon => 'Afternoon';
+
+  @override
+  String get evening => 'Evening';
+
+  @override
+  String get dropTaskHere => 'Drop task here';
+
+  @override
+  String get dragTasksHere => 'Drag tasks here';
+
+  @override
+  String get unplannedTasks => 'Unplanned Tasks';
+
+  @override
+  String get minutes => 'min';
+
+  @override
+  String get aiInsight => 'AI Insight';
+
+  @override
+  String get aiInsightMessage =>
+      'Your most productive hours are between 1-3 PM. I\'ve scheduled your deep work session during this time.';
+
+  @override
+  String get timeEstimateOptional => 'Optional - e.g. 30, 60, 120';
+
+  @override
+  String get pleaseLoginToAddTasks =>
+      'Please login to add tasks and access all features.';
+
+  @override
+  String get askMeAnything => 'Ask me anything...';
+
+  @override
+  String get relaxFor5Minutes => 'Relax for 5 minutes, then get back to work';
+
+  @override
+  String youHaveUnplannedTasks(int count, String plural) {
+    return 'You have $count unplanned task$plural';
+  }
+
+  @override
+  String get mindpilotCanHelpPlan =>
+      'Mindpilot can help you plan your day — or you can do it manually.';
+
+  @override
+  String get aiPlanMyDay => 'AI Plan My Day';
+
+  @override
+  String get planManually => 'Plan Manually';
+
+  @override
+  String plannedTasksSuccessfully(int count) {
+    return 'Planned $count task(s) successfully!';
+  }
+
+  @override
+  String failedToPlanTasks(String error) {
+    return 'Failed to plan tasks: $error';
+  }
+
+  @override
+  String get dragTasksToTimeBlocks =>
+      'Drag tasks to time blocks to plan manually';
+
+  @override
+  String get aiSmartPlanner => 'AI Smart Planner';
+
+  @override
+  String get yourDay => 'Your Day';
+
+  @override
+  String get optimize => 'Optimize';
+
+  @override
+  String get aiCoachGreeting =>
+      'Hi! I\'m your AI productivity coach. How can I help you achieve your goals today?';
+
+  @override
+  String get feelingOverwhelmed => 'I\'m feeling overwhelmed with my tasks';
+
+  @override
+  String get aiCoachResponse =>
+      'I understand. Let\'s break things down together. What\'s the most important task you need to complete today?';
+
+  @override
+  String get aiCoachGenericResponse =>
+      'That\'s a great question! Let me help you with that...';
+
+  @override
+  String get stayFocused => 'Stay Focused';
+
+  @override
+  String get takeABreak => 'Take a Break';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get todaysProgress => 'Today\'s Progress';
+
+  @override
+  String tasksCompleted(int completed, int total) {
+    return '$completed of $total tasks completed';
+  }
+
+  @override
+  String get aiConversation => 'AI Conversation';
+
+  @override
+  String get whatShouldIDoNow => 'What should I do now?';
+
+  @override
+  String get afterBreakMessage =>
+      'After that, take a 5-minute break, then tackle \"Review emails\" - it\'s quick and will give you momentum.';
+
+  @override
+  String get intentionHint =>
+      'e.g., Finish writing the introduction, Review 3 chapters, Complete the design mockup...';
+
+  @override
+  String get exampleIntentionText =>
+      'Finish writing the introduction\nReview 3 chapters\nComplete the design mockup';
+
+  @override
+  String get focus => 'Focus';
+
+  @override
+  String get breakMode => 'Break';
+
+  @override
+  String get aiCoach => 'AI Coach';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get forgotPasswordTitle => 'Forgot Password';
+
+  @override
+  String get noCompletedTasksYet => 'No Completed Tasks Yet';
+
+  @override
+  String get noDate => 'No date';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get weeklyReport => 'Weekly Report';
+
+  @override
+  String get tasksDone => 'Tasks Done';
+
+  @override
+  String get progress => 'Progress';
+
+  @override
+  String get whatsNext => 'What\'s Next?';
+
+  @override
+  String get next25Min => 'Next 25 min';
+
+  @override
+  String get afterBreak => 'After break';
+
+  @override
+  String get high => 'High';
+
+  @override
+  String get medium => 'Medium';
+
+  @override
+  String get low => 'Low';
 }

@@ -2,6 +2,7 @@ import 'package:mobx/mobx.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter/foundation.dart';
 import '../entities/task.dart';
+import '../entities/task_status.dart';
 import '../../data/datasources/task_firestore_service.dart';
 import '../../core/services/task_timer_service.dart';
 import 'auth_store.dart';
@@ -46,7 +47,6 @@ abstract class _TaskStore with Store {
         .getTasksStream(userId)
         .listen((firebaseTasks) {
       runInAction(() {
-        // Cancel notifications for tasks that are no longer in the list
         final oldTaskIds = tasks.map((t) => t.id).toSet();
         final newTaskIds = firebaseTasks.map((t) => t.id).toSet();
         final removedTaskIds = oldTaskIds.difference(newTaskIds);
@@ -56,7 +56,6 @@ abstract class _TaskStore with Store {
 
         tasks = ObservableList<Task>.of(firebaseTasks);
         
-        // Process tasks for notifications
         _processTasksForNotifications(firebaseTasks);
       });
     });
@@ -64,11 +63,9 @@ abstract class _TaskStore with Store {
 
   void _processTasksForNotifications(List<Task> taskList) {
     for (final task in taskList) {
-      if (task.startedAt != null && !task.completed) {
-        // Task is active, schedule notification
+      if (task.isInProgress && task.estimate != null && task.startedAt != null) {
         _taskTimerService.scheduleNotificationForTask(task);
       } else {
-        // Task is not active, cancel notification
         _taskTimerService.cancelNotificationForTask(task.id);
       }
     }
@@ -104,11 +101,12 @@ abstract class _TaskStore with Store {
     final index = tasks.indexWhere((t) => t.id == id);
     if (index != -1) {
       final task = tasks[index];
-      final updatedTask = task.copyWith(completed: !task.completed);
+      final newStatus = task.status == TaskStatus.completed ? TaskStatus.todo : TaskStatus.completed;
+      final updatedTask = task.copyWith(status: newStatus);
       try {
         await _taskFirestoreService.updateTask(userId, updatedTask);
         // Cancel notification if task is completed
-        if (updatedTask.completed) {
+        if (updatedTask.status == TaskStatus.completed) {
           await _taskTimerService.cancelNotificationForTask(id);
         }
       } catch (e) {
@@ -127,7 +125,7 @@ abstract class _TaskStore with Store {
     final index = tasks.indexWhere((t) => t.id == id);
     if (index != -1) {
       final task = tasks[index];
-      if (task.startedAt == null && !task.completed) {
+      if (task.status != TaskStatus.inProgress && task.status != TaskStatus.completed) {
         final startTime = DateTime.now();
         debugPrint('═══════════════════════════════════════════════════════════');
         debugPrint('Starting task: "${task.title}" at $startTime');
@@ -135,12 +133,19 @@ abstract class _TaskStore with Store {
         debugPrint('Notifications will be scheduled from this start time');
         debugPrint('═══════════════════════════════════════════════════════════');
         
-        final updatedTask = task.copyWith(startedAt: startTime);
+        final updatedTask = task.copyWith(
+          status: TaskStatus.inProgress,
+          startedAt: startTime,
+        );
         try {
           await _taskFirestoreService.updateTask(userId, updatedTask);
-          // Schedule notifications based on the start time (when user clicked start)
-          await _taskTimerService.scheduleNotificationForTask(updatedTask);
-          debugPrint('Task started and notifications scheduled successfully');
+          // Schedule notifications only if task has estimate
+          if (updatedTask.estimate != null) {
+            await _taskTimerService.scheduleNotificationForTask(updatedTask);
+            debugPrint('Task started and notifications scheduled successfully');
+          } else {
+            debugPrint('Task started without estimate - no notifications scheduled');
+          }
         } catch (e) {
           debugPrint('Error starting task: $e');
           errorMessage = 'Failed to start task';
@@ -223,9 +228,16 @@ abstract class _TaskStore with Store {
 
   @action
   Future<void> markPartialProgress(String id) async {
+    final auth = _authStore.auth;
+    if (auth == null) return;
+    final userId = auth.user.id;
+
     final index = tasks.indexWhere((t) => t.id == id);
     if (index != -1) {
+      final task = tasks[index];
+      final updatedTask = task.copyWith(status: TaskStatus.partial);
       try {
+        await _taskFirestoreService.updateTask(userId, updatedTask);
         await _taskTimerService.cancelNotificationForTask(id);
         debugPrint('Marked partial progress for task "$id"');
       } catch (e) {
@@ -234,6 +246,111 @@ abstract class _TaskStore with Store {
       }
     }
   }
+
+  @action
+  Future<void> planTask(String id, PlannedBlock plannedBlock, {int? estimate}) async {
+    final auth = _authStore.auth;
+    if (auth == null) return;
+    final userId = auth.user.id;
+
+    final index = tasks.indexWhere((t) => t.id == id);
+    if (index != -1) {
+      final task = tasks[index];
+      final updatedTask = task.copyWith(
+        status: TaskStatus.planned,
+        plannedBlock: plannedBlock,
+        estimate: estimate ?? task.estimate,
+      );
+      try {
+        await _taskFirestoreService.updateTask(userId, updatedTask);
+        debugPrint('Planned task "$id" to ${plannedBlock.name}');
+      } catch (e) {
+        debugPrint('Error planning task: $e');
+        errorMessage = 'Failed to plan task';
+      }
+    }
+  }
+
+  @action
+  Future<void> unplanTask(String id) async {
+    final auth = _authStore.auth;
+    if (auth == null) return;
+    final userId = auth.user.id;
+
+    final index = tasks.indexWhere((t) => t.id == id);
+    if (index != -1) {
+      final task = tasks[index];
+      final updatedTask = task.copyWith(
+        status: TaskStatus.todo,
+        plannedBlock: null,
+      );
+      try {
+        await _taskFirestoreService.updateTask(userId, updatedTask);
+        debugPrint('Unplanned task "$id"');
+      } catch (e) {
+        debugPrint('Error unplanning task: $e');
+        errorMessage = 'Failed to unplan task';
+      }
+    }
+  }
+
+  @action
+  Future<void> updateTaskEstimate(String id, int? estimate) async {
+    final auth = _authStore.auth;
+    if (auth == null) return;
+    final userId = auth.user.id;
+
+    final index = tasks.indexWhere((t) => t.id == id);
+    if (index != -1) {
+      final task = tasks[index];
+      final updatedTask = task.copyWith(estimate: estimate);
+      try {
+        await _taskFirestoreService.updateTask(userId, updatedTask);
+        debugPrint('Updated estimate for task "$id" to ${estimate ?? "null"}');
+      } catch (e) {
+        debugPrint('Error updating task estimate: $e');
+        errorMessage = 'Failed to update estimate';
+      }
+    }
+  }
+
+  @action
+  Future<void> updateTaskPriority(String id, String priority) async {
+    final auth = _authStore.auth;
+    if (auth == null) return;
+    final userId = auth.user.id;
+
+    final index = tasks.indexWhere((t) => t.id == id);
+    if (index != -1) {
+      final task = tasks[index];
+      final updatedTask = task.copyWith(priority: priority);
+      try {
+        await _taskFirestoreService.updateTask(userId, updatedTask);
+        debugPrint('Updated priority for task "$id" to $priority');
+      } catch (e) {
+        debugPrint('Error updating task priority: $e');
+        errorMessage = 'Failed to update priority';
+      }
+    }
+  }
+
+  @computed
+  List<Task> get unplannedTasks => tasks.where((t) => t.isUnplanned).toList();
+
+  @computed
+  List<Task> get plannedTasks => tasks.where((t) => t.isPlanned).toList();
+
+  @computed
+  List<Task> get tasksForHome => tasks.where((t) => !t.isUnplanned).toList();
+
+  @computed
+  List<Task> get tasksByMorning => tasks.where((t) => t.plannedBlock == PlannedBlock.morning).toList();
+
+  @computed
+  List<Task> get tasksByAfternoon => tasks.where((t) => t.plannedBlock == PlannedBlock.afternoon).toList();
+
+  @computed
+  List<Task> get tasksByEvening => tasks.where((t) => t.plannedBlock == PlannedBlock.evening).toList();
 
   @action
   Future<void> handleNotificationAction(String taskId, String actionId) async {

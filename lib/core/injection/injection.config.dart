@@ -13,6 +13,7 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:mindpilot/core/modules/dio_module.dart' as _i168;
+import 'package:mindpilot/core/services/ai_planning_service.dart' as _i1044;
 import 'package:mindpilot/core/services/coaching_message_service.dart' as _i740;
 import 'package:mindpilot/core/services/focus_statistics_service.dart' as _i212;
 import 'package:mindpilot/core/services/language_service.dart' as _i457;
@@ -56,7 +57,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i447.FocusFirestoreService(),
     );
     gh.singleton<_i234.CoachStore>(() => _i234.CoachStore());
-    gh.singleton<_i77.PlannerStore>(() => _i77.PlannerStore());
     gh.singleton<_i877.AuthStore>(() => _i877.AuthStore());
     gh.singleton<_i758.SubscriptionStore>(() => _i758.SubscriptionStore());
     gh.lazySingleton<_i361.Dio>(() => dioModule.dio());
@@ -65,6 +65,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i683.PushNotificationService>(
       () => _i683.PushNotificationService(gh<_i740.CoachingMessageService>()),
+    );
+    gh.singleton<_i1044.AiPlanningService>(
+      () => _i1044.AiPlanningService(gh<_i758.SubscriptionStore>()),
     );
     gh.singleton<_i212.FocusStatisticsService>(
       () => _i212.FocusStatisticsService(
@@ -96,6 +99,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i877.AuthStore>(),
         gh<_i160.TaskTimerService>(),
       ),
+    );
+    gh.singleton<_i77.PlannerStore>(
+      () => _i77.PlannerStore(gh<_i560.TaskStore>()),
     );
     return this;
   }

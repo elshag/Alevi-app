@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 import '../common/app_text_field.dart';
@@ -58,8 +59,8 @@ class _MessageInputState extends State<MessageInput> {
               child: AppTextField(
                 controller: widget.controller,
                 hintText: widget.enabled
-                    ? 'Ask me anything...'
-                    : 'Login to send messages',
+                    ? context.l10n.askMeAnything
+                    : context.l10n.loginToSendMessages,
                 maxLines: null,
                 enabled: widget.enabled,
                 onChanged: (_) => setState(() {}),

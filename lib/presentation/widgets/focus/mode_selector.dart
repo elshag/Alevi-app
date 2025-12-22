@@ -3,6 +3,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/focus_store.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -28,13 +29,13 @@ class ModeSelector extends StatelessWidget {
           children: [
             _ModeButton(
               icon: CustomIcons.zap,
-              label: 'Focus',
+              label: context.l10n.focus,
               isActive: focusStore.mode == "focus",
               onTap: () => focusStore.switchMode("focus"),
             ),
             _ModeButton(
               icon: CustomIcons.coffee,
-              label: 'Break',
+              label: context.l10n.breakMode,
               isActive: focusStore.mode == "break",
               onTap: () => focusStore.switchMode("break"),
             ),

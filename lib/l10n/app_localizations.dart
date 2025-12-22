@@ -793,6 +793,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Based on your schedule, focus on \"Complete project proposal\" for the next 25 minutes. It\'s your highest priority task.'**
   String get basedOnSchedule;
+
+  /// No description provided for @noPlannedTasksYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No planned tasks yet. Go to Planner to organize your day!'**
+  String get noPlannedTasksYet;
+
+  /// No description provided for @morning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get morning;
+
+  /// No description provided for @afternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get afternoon;
+
+  /// No description provided for @evening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get evening;
+
+  /// No description provided for @dropTaskHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop task here'**
+  String get dropTaskHere;
+
+  /// No description provided for @dragTasksHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag tasks here'**
+  String get dragTasksHere;
+
+  /// No description provided for @unplannedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Unplanned Tasks'**
+  String get unplannedTasks;
+
+  /// No description provided for @minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minutes;
+
+  /// No description provided for @aiInsight.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Insight'**
+  String get aiInsight;
+
+  /// No description provided for @aiInsightMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your most productive hours are between 1-3 PM. I\'ve scheduled your deep work session during this time.'**
+  String get aiInsightMessage;
+
+  /// No description provided for @timeEstimateOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional - e.g. 30, 60, 120'**
+  String get timeEstimateOptional;
+
+  /// No description provided for @pleaseLoginToAddTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Please login to add tasks and access all features.'**
+  String get pleaseLoginToAddTasks;
+
+  /// No description provided for @askMeAnything.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me anything...'**
+  String get askMeAnything;
+
+  /// No description provided for @relaxFor5Minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Relax for 5 minutes, then get back to work'**
+  String get relaxFor5Minutes;
+
+  /// Message showing number of unplanned tasks
+  ///
+  /// In en, this message translates to:
+  /// **'You have {count} unplanned task{plural}'**
+  String youHaveUnplannedTasks(int count, String plural);
+
+  /// No description provided for @mindpilotCanHelpPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindpilot can help you plan your day — or you can do it manually.'**
+  String get mindpilotCanHelpPlan;
+
+  /// No description provided for @aiPlanMyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Plan My Day'**
+  String get aiPlanMyDay;
+
+  /// No description provided for @planManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan Manually'**
+  String get planManually;
+
+  /// Success message after planning tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Planned {count} task(s) successfully!'**
+  String plannedTasksSuccessfully(int count);
+
+  /// Error message when planning tasks fails
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to plan tasks: {error}'**
+  String failedToPlanTasks(String error);
+
+  /// No description provided for @dragTasksToTimeBlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag tasks to time blocks to plan manually'**
+  String get dragTasksToTimeBlocks;
+
+  /// No description provided for @aiSmartPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Smart Planner'**
+  String get aiSmartPlanner;
+
+  /// No description provided for @yourDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Day'**
+  String get yourDay;
+
+  /// No description provided for @optimize.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimize'**
+  String get optimize;
+
+  /// No description provided for @aiCoachGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! I\'m your AI productivity coach. How can I help you achieve your goals today?'**
+  String get aiCoachGreeting;
+
+  /// No description provided for @feelingOverwhelmed.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m feeling overwhelmed with my tasks'**
+  String get feelingOverwhelmed;
+
+  /// No description provided for @aiCoachResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand. Let\'s break things down together. What\'s the most important task you need to complete today?'**
+  String get aiCoachResponse;
+
+  /// No description provided for @aiCoachGenericResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s a great question! Let me help you with that...'**
+  String get aiCoachGenericResponse;
+
+  /// No description provided for @stayFocused.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay Focused'**
+  String get stayFocused;
+
+  /// No description provided for @takeABreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a Break'**
+  String get takeABreak;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// No description provided for @priorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get priorityMedium;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// No description provided for @todaysProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Progress'**
+  String get todaysProgress;
+
+  /// Progress message showing completed vs total tasks
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} tasks completed'**
+  String tasksCompleted(int completed, int total);
+
+  /// No description provided for @aiConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Conversation'**
+  String get aiConversation;
+
+  /// No description provided for @whatShouldIDoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'What should I do now?'**
+  String get whatShouldIDoNow;
+
+  /// No description provided for @afterBreakMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'After that, take a 5-minute break, then tackle \"Review emails\" - it\'s quick and will give you momentum.'**
+  String get afterBreakMessage;
+
+  /// No description provided for @intentionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Finish writing the introduction, Review 3 chapters, Complete the design mockup...'**
+  String get intentionHint;
+
+  /// No description provided for @exampleIntentionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish writing the introduction\nReview 3 chapters\nComplete the design mockup'**
+  String get exampleIntentionText;
+
+  /// No description provided for @focus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get focus;
+
+  /// No description provided for @breakMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get breakMode;
+
+  /// No description provided for @aiCoach.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Coach'**
+  String get aiCoach;
+
+  /// No description provided for @online.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get online;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @noCompletedTasksYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Completed Tasks Yet'**
+  String get noCompletedTasksYet;
+
+  /// No description provided for @noDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get noDate;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @weeklyReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Report'**
+  String get weeklyReport;
+
+  /// No description provided for @tasksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks Done'**
+  String get tasksDone;
+
+  /// No description provided for @progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progress;
+
+  /// No description provided for @whatsNext.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s Next?'**
+  String get whatsNext;
+
+  /// No description provided for @next25Min.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 25 min'**
+  String get next25Min;
+
+  /// No description provided for @afterBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'After break'**
+  String get afterBreak;
+
+  /// No description provided for @high.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get high;
+
+  /// No description provided for @medium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get medium;
+
+  /// No description provided for @low.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get low;
 }
 
 class _AppLocalizationsDelegate

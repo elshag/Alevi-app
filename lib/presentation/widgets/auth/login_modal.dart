@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../../core/constants/app_routes.dart';
 import '../../../core/services/navigation_service.dart';
 import '../../../core/injection/injection.dart';
@@ -36,7 +37,7 @@ class LoginModal extends StatelessWidget {
             ),
           ),
           Text(
-            'Login Required',
+            context.l10n.loginRequired,
             style: TextStyle(
               fontSize: Responsive.fontSize(context, 24),
               fontWeight: FontWeight.w700,
@@ -45,7 +46,7 @@ class LoginModal extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 8)),
           Text(
-            'Please login to add tasks and access all features.',
+            context.l10n.pleaseLoginToAddTasks,
             style: TextStyle(
               fontSize: Responsive.fontSize(context, 16),
               color: AppColors.textSecondary,
@@ -53,7 +54,7 @@ class LoginModal extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 32)),
           SubmitButton(
-            text: 'Login',
+            text: context.l10n.login,
             onPressed: () {
               Navigator.of(context).pop();
               navigationService.push(AppRoutes.login);
@@ -78,7 +79,7 @@ class LoginModal extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  'Create Account',
+                  context.l10n.createAccount,
                   style: TextStyle(
                     fontSize: Responsive.fontSize(context, 16),
                     fontWeight: FontWeight.w700,

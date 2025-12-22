@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -42,7 +43,7 @@ class CoachHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'AI Coach',
+                context.l10n.aiCoach,
                 style: context.responsiveTextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
@@ -59,7 +60,7 @@ class CoachHeader extends StatelessWidget {
                   ),
                   SizedBox(width: Responsive.spacing(context, 6)),
                   Text(
-                    'Online',
+                    context.l10n.online,
                     style: context.responsiveTextStyle(
                       fontSize: 13,
                       color: AppColors.textSecondary,

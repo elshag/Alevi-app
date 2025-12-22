@@ -33,6 +33,18 @@ mixin _$CoachStore on _CoachStore, Store {
   );
 
   @override
+  void initializeMessages(AppLocalizations l10n) {
+    final _$actionInfo = _$_CoachStoreActionController.startAction(
+      name: '_CoachStore.initializeMessages',
+    );
+    try {
+      return super.initializeMessages(l10n);
+    } finally {
+      _$_CoachStoreActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   void sendMessage(String text) {
     final _$actionInfo = _$_CoachStoreActionController.startAction(
       name: '_CoachStore.sendMessage',

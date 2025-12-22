@@ -367,4 +367,196 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get basedOnSchedule =>
       'Согласно вашему расписанию, сосредоточьтесь на \"Завершить предложение проекта\" в течение следующих 25 минут. Это ваша задача с наивысшим приоритетом.';
+
+  @override
+  String get noPlannedTasksYet =>
+      'Планируемых задач пока нет. Перейдите в Планировщик, чтобы организовать свой день!';
+
+  @override
+  String get morning => 'Утро';
+
+  @override
+  String get afternoon => 'День';
+
+  @override
+  String get evening => 'Вечер';
+
+  @override
+  String get dropTaskHere => 'Перетащите задачу сюда';
+
+  @override
+  String get dragTasksHere => 'Перетащите задачи сюда';
+
+  @override
+  String get unplannedTasks => 'Незапланированные задачи';
+
+  @override
+  String get minutes => 'мин';
+
+  @override
+  String get aiInsight => 'ИИ-инсайт';
+
+  @override
+  String get aiInsightMessage =>
+      'Ваши самые продуктивные часы - с 13:00 до 15:00. Я запланировал вашу глубокую работу на это время.';
+
+  @override
+  String get timeEstimateOptional => 'Необязательно - например: 30, 60, 120';
+
+  @override
+  String get pleaseLoginToAddTasks =>
+      'Пожалуйста, войдите, чтобы добавлять задачи и получать доступ ко всем функциям.';
+
+  @override
+  String get askMeAnything => 'Спросите меня что угодно...';
+
+  @override
+  String get relaxFor5Minutes =>
+      'Расслабьтесь на 5 минут, затем вернитесь к работе';
+
+  @override
+  String youHaveUnplannedTasks(int count, String plural) {
+    return 'У вас $count незапланированная задача$plural';
+  }
+
+  @override
+  String get mindpilotCanHelpPlan =>
+      'Mindpilot может помочь вам спланировать день — или вы можете сделать это вручную.';
+
+  @override
+  String get aiPlanMyDay => 'ИИ спланирует мой день';
+
+  @override
+  String get planManually => 'Планировать вручную';
+
+  @override
+  String plannedTasksSuccessfully(int count) {
+    return 'Успешно запланировано $count задач!';
+  }
+
+  @override
+  String failedToPlanTasks(String error) {
+    return 'Не удалось запланировать задачи: $error';
+  }
+
+  @override
+  String get dragTasksToTimeBlocks =>
+      'Перетащите задачи в временные блоки для ручного планирования';
+
+  @override
+  String get aiSmartPlanner => 'ИИ Умный Планировщик';
+
+  @override
+  String get yourDay => 'Ваш день';
+
+  @override
+  String get optimize => 'Оптимизировать';
+
+  @override
+  String get aiCoachGreeting =>
+      'Привет! Я ваш ИИ-тренер по продуктивности. Как я могу помочь вам достичь ваших целей сегодня?';
+
+  @override
+  String get feelingOverwhelmed =>
+      'Я чувствую себя перегруженным своими задачами';
+
+  @override
+  String get aiCoachResponse =>
+      'Я понимаю. Давайте разберем все вместе. Какая самая важная задача, которую вам нужно выполнить сегодня?';
+
+  @override
+  String get aiCoachGenericResponse =>
+      'Отличный вопрос! Позвольте мне помочь вам с этим...';
+
+  @override
+  String get stayFocused => 'Оставайтесь сосредоточенными';
+
+  @override
+  String get takeABreak => 'Take a Break';
+
+  @override
+  String get priorityLow => 'Низкий';
+
+  @override
+  String get priorityMedium => 'Средний';
+
+  @override
+  String get priorityHigh => 'Высокий';
+
+  @override
+  String get todaysProgress => 'Прогресс за сегодня';
+
+  @override
+  String tasksCompleted(int completed, int total) {
+    return '$completed из $total задач выполнено';
+  }
+
+  @override
+  String get aiConversation => 'ИИ-разговор';
+
+  @override
+  String get whatShouldIDoNow => 'Что мне делать сейчас?';
+
+  @override
+  String get afterBreakMessage =>
+      'После этого сделайте 5-минутный перерыв, затем займитесь \"Проверкой электронной почты\" - это быстро и даст вам импульс.';
+
+  @override
+  String get intentionHint =>
+      'например: Закончить написание введения, Просмотреть 3 главы, Завершить макет дизайна...';
+
+  @override
+  String get exampleIntentionText =>
+      'Закончить написание введения\nПросмотреть 3 главы\nЗавершить макет дизайна';
+
+  @override
+  String get focus => 'Фокус';
+
+  @override
+  String get breakMode => 'Перерыв';
+
+  @override
+  String get aiCoach => 'ИИ-тренер';
+
+  @override
+  String get online => 'В сети';
+
+  @override
+  String get forgotPasswordTitle => 'Забыли пароль';
+
+  @override
+  String get noCompletedTasksYet => 'Пока нет выполненных задач';
+
+  @override
+  String get noDate => 'Нет даты';
+
+  @override
+  String get yesterday => 'Вчера';
+
+  @override
+  String get weeklyReport => 'Еженедельный отчет';
+
+  @override
+  String get tasksDone => 'Выполненные задачи';
+
+  @override
+  String get progress => 'Прогресс';
+
+  @override
+  String get whatsNext => 'Что дальше?';
+
+  @override
+  String get next25Min => 'Следующие 25 мин';
+
+  @override
+  String get afterBreak => 'После перерыва';
+
+  @override
+  String get high => 'Высокий';
+
+  @override
+  String get medium => 'Средний';
+
+  @override
+  String get low => 'Низкий';
 }

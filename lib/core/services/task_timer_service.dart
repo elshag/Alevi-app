@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 import 'package:flutter/foundation.dart';
 import '../../domain/entities/task.dart';
+import '../../domain/entities/task_status.dart';
 import 'push_notification_service.dart';
 
 @singleton
@@ -12,6 +13,16 @@ class TaskTimerService {
   TaskTimerService(this._pushNotificationService);
 
   Future<void> scheduleNotificationForTask(Task task) async {
+    if (task.status != TaskStatus.inProgress) {
+      debugPrint('Cannot schedule notification: task "${task.title}" is not in_progress');
+      return;
+    }
+
+    if (task.estimate == null || task.estimate == 0) {
+      debugPrint('Cannot schedule notification: task "${task.title}" has no estimate');
+      return;
+    }
+
     if (task.startedAt == null) {
       debugPrint('Cannot schedule notification: task "${task.title}" has no startedAt time');
       return;
@@ -20,11 +31,9 @@ class TaskTimerService {
     await cancelNotificationForTask(task.id);
 
     final totalMinutes = task.totalTimeMinutes;
-    // Use the start time when user clicked "start" - this is when the timer begins
     final startTime = task.startedAt!;
     final now = DateTime.now();
 
-    // Calculate notification times relative to when the user started the task
     final time80Percent = startTime.add(Duration(minutes: (totalMinutes * 0.8).round()));
     final time95Percent = startTime.add(Duration(minutes: (totalMinutes * 0.95).round()));
     final expirationTime = startTime.add(Duration(minutes: totalMinutes));

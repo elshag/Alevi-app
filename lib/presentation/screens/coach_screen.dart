@@ -4,6 +4,8 @@ import '../../domain/stores/coach_store.dart';
 import '../../domain/stores/auth_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/localization_extension.dart';
+import '../../l10n/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../widgets/coach/coach_header.dart';
 import '../widgets/coach/message_bubble.dart';
@@ -29,7 +31,15 @@ class _CoachScreenState extends State<CoachScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkAuthentication();
+      _initializeMessages();
     });
+  }
+
+  void _initializeMessages() {
+    final l10n = AppLocalizations.of(context);
+    if (l10n != null) {
+      widget.coachStore.initializeMessages(l10n);
+    }
   }
 
   @override
@@ -56,6 +66,10 @@ class _CoachScreenState extends State<CoachScreen> {
       return;
     }
     if (_messageController.text.trim().isEmpty) return;
+    final l10n = AppLocalizations.of(context);
+    if (l10n != null) {
+      widget.coachStore.updateLocalization(l10n);
+    }
     widget.coachStore.sendMessage(_messageController.text.trim());
     _messageController.clear();
     setState(() {});
@@ -93,7 +107,7 @@ class _CoachScreenState extends State<CoachScreen> {
                           ),
                           SizedBox(height: Responsive.spacing(context, 16)),
                           Text(
-                            'Please login to access Coach',
+                            context.l10n.pleaseLoginToAccessCoach,
                             style: TextStyle(
                               fontSize: Responsive.fontSize(context, 18),
                               color: AppColors.textSecondary,
@@ -102,7 +116,7 @@ class _CoachScreenState extends State<CoachScreen> {
                           ),
                           SizedBox(height: Responsive.spacing(context, 8)),
                           Text(
-                            'Login to chat with your AI coach',
+                            context.l10n.loginToChatWithCoach,
                             style: TextStyle(
                               fontSize: Responsive.fontSize(context, 14),
                               color: AppColors.textSecondary,

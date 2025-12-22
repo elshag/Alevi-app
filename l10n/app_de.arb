@@ -120,6 +120,96 @@
   "focusTime": "Fokuszeit",
   "focusImprovement": "Fokusverbesserung",
   "completeProjectProposal": "Projektvorschlag abschließen",
-  "basedOnSchedule": "Basierend auf Ihrem Zeitplan konzentrieren Sie sich in den nächsten 25 Minuten auf \"Projektvorschlag abschließen\". Es ist Ihre Aufgabe mit höchster Priorität."
+  "basedOnSchedule": "Basierend auf Ihrem Zeitplan konzentrieren Sie sich in den nächsten 25 Minuten auf \"Projektvorschlag abschließen\". Es ist Ihre Aufgabe mit höchster Priorität.",
+  "noPlannedTasksYet": "Noch keine geplanten Aufgaben. Gehen Sie zum Planer, um Ihren Tag zu organisieren!",
+  "morning": "Morgen",
+  "afternoon": "Nachmittag",
+  "evening": "Abend",
+  "dropTaskHere": "Aufgabe hier ablegen",
+  "dragTasksHere": "Aufgaben hierher ziehen",
+  "unplannedTasks": "Ungeplante Aufgaben",
+  "minutes": "Min",
+  "aiInsight": "KI-Einblick",
+  "aiInsightMessage": "Ihre produktivsten Stunden sind zwischen 13-15 Uhr. Ich habe Ihre Tiefenarbeits-Session für diese Zeit geplant.",
+  "timeEstimateOptional": "Optional - z.B. 30, 60, 120",
+  "pleaseLoginToAddTasks": "Bitte melden Sie sich an, um Aufgaben hinzuzufügen und auf alle Funktionen zuzugreifen.",
+  "askMeAnything": "Fragen Sie mich alles...",
+  "relaxFor5Minutes": "Entspannen Sie sich 5 Minuten lang, dann zurück an die Arbeit",
+  "youHaveUnplannedTasks": "Sie haben {count} ungeplante Aufgabe{plural}",
+  "@youHaveUnplannedTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "mindpilotCanHelpPlan": "Mindpilot kann Ihnen helfen, Ihren Tag zu planen — oder Sie können es manuell tun.",
+  "aiPlanMyDay": "KI plant meinen Tag",
+  "planManually": "Manuell planen",
+  "plannedTasksSuccessfully": "{count} Aufgabe(n) erfolgreich geplant!",
+  "@plannedTasksSuccessfully": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToPlanTasks": "Aufgaben konnten nicht geplant werden: {error}",
+  "@failedToPlanTasks": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dragTasksToTimeBlocks": "Ziehen Sie Aufgaben in Zeitblöcke, um manuell zu planen",
+  "aiSmartPlanner": "KI Intelligenter Planer",
+  "yourDay": "Ihr Tag",
+  "optimize": "Optimieren",
+  "aiCoachGreeting": "Hallo! Ich bin Ihr KI-Produktivitätscoach. Wie kann ich Ihnen heute helfen, Ihre Ziele zu erreichen?",
+  "feelingOverwhelmed": "Ich fühle mich von meinen Aufgaben überfordert",
+  "aiCoachResponse": "Ich verstehe. Lassen Sie uns die Dinge gemeinsam aufschlüsseln. Was ist die wichtigste Aufgabe, die Sie heute erledigen müssen?",
+  "aiCoachGenericResponse": "Das ist eine großartige Frage! Lassen Sie mich Ihnen dabei helfen...",
+  "stayFocused": "Bleiben Sie fokussiert",
+  "breakMode": "Pause",
+  "aiConversation": "KI-Unterhaltung",
+  "whatShouldIDoNow": "Was soll ich jetzt tun?",
+  "afterBreakMessage": "Danach machen Sie eine 5-minütige Pause, dann gehen Sie \"E-Mails überprüfen\" an - es ist schnell und gibt Ihnen Schwung.",
+  "intentionHint": "z.B. Einführung fertig schreiben, 3 Kapitel durchgehen, Design-Mockup fertigstellen...",
+  "exampleIntentionText": "Einführung fertig schreiben\n3 Kapitel durchgehen\nDesign-Mockup fertigstellen",
+  "focus": "Fokus",
+  "aiCoach": "KI-Coach",
+  "online": "Online",
+  "forgotPasswordTitle": "Passwort vergessen",
+  "noCompletedTasksYet": "Noch keine abgeschlossenen Aufgaben",
+  "noDate": "Kein Datum",
+  "yesterday": "Gestern",
+  "weeklyReport": "Wochenbericht",
+  "tasksDone": "Erledigte Aufgaben",
+  "progress": "Fortschritt",
+  "whatsNext": "Was kommt als Nächstes?",
+  "next25Min": "Nächste 25 Min",
+  "afterBreak": "Nach der Pause",
+  "high": "Hoch",
+  "medium": "Mittel",
+  "low": "Niedrig",
+  "priorityLow": "Niedrig",
+  "priorityMedium": "Mittel",
+  "priorityHigh": "Hoch",
+  "todaysProgress": "Heutiger Fortschritt",
+  "tasksCompleted": "{completed} von {total} Aufgaben abgeschlossen",
+  "@tasksCompleted": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }
 

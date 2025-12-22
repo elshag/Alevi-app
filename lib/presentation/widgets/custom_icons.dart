@@ -27,4 +27,6 @@ class CustomIcons {
   static IconData logout = Icons.logout;
   static IconData settings = Icons.settings;
   static IconData history = Icons.history;
+  static IconData inbox = Icons.inbox;
+  static IconData edit = Icons.edit;
 }

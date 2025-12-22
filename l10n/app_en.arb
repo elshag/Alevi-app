@@ -124,6 +124,101 @@
   "focusTime": "Focus Time",
   "focusImprovement": "Focus improvement",
   "completeProjectProposal": "Complete project proposal",
-  "basedOnSchedule": "Based on your schedule, focus on \"Complete project proposal\" for the next 25 minutes. It's your highest priority task."
+  "basedOnSchedule": "Based on your schedule, focus on \"Complete project proposal\" for the next 25 minutes. It's your highest priority task.",
+  "noPlannedTasksYet": "No planned tasks yet. Go to Planner to organize your day!",
+  "morning": "Morning",
+  "afternoon": "Afternoon",
+  "evening": "Evening",
+  "dropTaskHere": "Drop task here",
+  "dragTasksHere": "Drag tasks here",
+  "unplannedTasks": "Unplanned Tasks",
+  "minutes": "min",
+  "aiInsight": "AI Insight",
+  "aiInsightMessage": "Your most productive hours are between 1-3 PM. I've scheduled your deep work session during this time.",
+  "timeEstimateOptional": "Optional - e.g. 30, 60, 120",
+  "pleaseLoginToAddTasks": "Please login to add tasks and access all features.",
+  "askMeAnything": "Ask me anything...",
+  "relaxFor5Minutes": "Relax for 5 minutes, then get back to work",
+  "youHaveUnplannedTasks": "You have {count} unplanned task{plural}",
+  "@youHaveUnplannedTasks": {
+    "description": "Message showing number of unplanned tasks",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "mindpilotCanHelpPlan": "Mindpilot can help you plan your day — or you can do it manually.",
+  "aiPlanMyDay": "AI Plan My Day",
+  "planManually": "Plan Manually",
+  "plannedTasksSuccessfully": "Planned {count} task(s) successfully!",
+  "@plannedTasksSuccessfully": {
+    "description": "Success message after planning tasks",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToPlanTasks": "Failed to plan tasks: {error}",
+  "@failedToPlanTasks": {
+    "description": "Error message when planning tasks fails",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dragTasksToTimeBlocks": "Drag tasks to time blocks to plan manually",
+  "aiSmartPlanner": "AI Smart Planner",
+  "yourDay": "Your Day",
+  "optimize": "Optimize",
+  "aiCoachGreeting": "Hi! I'm your AI productivity coach. How can I help you achieve your goals today?",
+  "feelingOverwhelmed": "I'm feeling overwhelmed with my tasks",
+  "aiCoachResponse": "I understand. Let's break things down together. What's the most important task you need to complete today?",
+  "aiCoachGenericResponse": "That's a great question! Let me help you with that...",
+  "stayFocused": "Stay Focused",
+  "takeABreak": "Take a Break",
+  "priorityLow": "Low",
+  "priorityMedium": "Medium",
+  "priorityHigh": "High",
+  "todaysProgress": "Today's Progress",
+  "tasksCompleted": "{completed} of {total} tasks completed",
+  "@tasksCompleted": {
+    "description": "Progress message showing completed vs total tasks",
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "aiConversation": "AI Conversation",
+  "whatShouldIDoNow": "What should I do now?",
+  "afterBreakMessage": "After that, take a 5-minute break, then tackle \"Review emails\" - it's quick and will give you momentum.",
+  "intentionHint": "e.g., Finish writing the introduction, Review 3 chapters, Complete the design mockup...",
+  "exampleIntentionText": "Finish writing the introduction\nReview 3 chapters\nComplete the design mockup",
+  "focus": "Focus",
+  "breakMode": "Break",
+  "aiCoach": "AI Coach",
+  "online": "Online",
+  "forgotPasswordTitle": "Forgot Password",
+  "noCompletedTasksYet": "No Completed Tasks Yet",
+  "noDate": "No date",
+  "yesterday": "Yesterday",
+  "weeklyReport": "Weekly Report",
+  "tasksDone": "Tasks Done",
+  "progress": "Progress",
+  "whatsNext": "What's Next?",
+  "next25Min": "Next 25 min",
+  "afterBreak": "After break",
+  "high": "High",
+  "medium": "Medium",
+  "low": "Low"
 }
 

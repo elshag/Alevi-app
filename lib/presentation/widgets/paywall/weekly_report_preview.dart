@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -32,7 +33,7 @@ class WeeklyReportPreview extends StatelessWidget {
               ),
               SizedBox(width: Responsive.spacing(context, 8)),
               Text(
-                'Weekly Report',
+                context.l10n.weeklyReport,
                 style: TextStyle(
                   fontSize: Responsive.fontSize(context, 14),
                   fontWeight: FontWeight.w600,
@@ -46,17 +47,17 @@ class WeeklyReportPreview extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _StatItem(
-                label: 'Focus Time',
+                label: context.l10n.focusTime,
                 value: '12.5h',
                 icon: CustomIcons.timer,
               ),
               _StatItem(
-                label: 'Tasks Done',
+                label: context.l10n.tasksDone,
                 value: '28',
                 icon: CustomIcons.checkCircle,
               ),
               _StatItem(
-                label: 'Progress',
+                label: context.l10n.progress,
                 value: '+23%',
                 icon: CustomIcons.trendingUp,
                 isPositive: true,
@@ -76,7 +77,7 @@ class WeeklyReportPreview extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Focus improvement',
+                  context.l10n.focusImprovement,
                   style: TextStyle(
                     fontSize: Responsive.fontSize(context, 12),
                     fontWeight: FontWeight.w600,

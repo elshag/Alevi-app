@@ -2,6 +2,7 @@ import 'package:mobx/mobx.dart';
 import 'package:injectable/injectable.dart';
 import '../entities/message.dart';
 import 'package:intl/intl.dart';
+import '../../l10n/app_localizations.dart';
 
 part 'coach_store.g.dart';
 
@@ -10,28 +11,38 @@ class CoachStore = _CoachStore with _$CoachStore;
 
 abstract class _CoachStore with Store {
   @observable
-  ObservableList<Message> messages = ObservableList<Message>.of([
-    Message(
-      id: 1,
-      type: "ai",
-      text:
-          "Hi! I'm your AI productivity coach. How can I help you achieve your goals today?",
-      time: "9:00 AM",
-    ),
-    Message(
-      id: 2,
-      type: "user",
-      text: "I'm feeling overwhelmed with my tasks",
-      time: "9:02 AM",
-    ),
-    Message(
-      id: 3,
-      type: "ai",
-      text:
-          "I understand. Let's break things down together. What's the most important task you need to complete today?",
-      time: "9:02 AM",
-    ),
-  ]);
+  ObservableList<Message> messages = ObservableList<Message>.of([]);
+
+  AppLocalizations? _l10n;
+
+  @action
+  void initializeMessages(AppLocalizations l10n) {
+    _l10n = l10n;
+    messages = ObservableList<Message>.of([
+      Message(
+        id: 1,
+        type: "ai",
+        text: l10n.aiCoachGreeting,
+        time: "9:00 AM",
+      ),
+      Message(
+        id: 2,
+        type: "user",
+        text: l10n.feelingOverwhelmed,
+        time: "9:02 AM",
+      ),
+      Message(
+        id: 3,
+        type: "ai",
+        text: l10n.aiCoachResponse,
+        time: "9:02 AM",
+      ),
+    ]);
+  }
+
+  void updateLocalization(AppLocalizations l10n) {
+    _l10n = l10n;
+  }
 
   @action
   void sendMessage(String text) {
@@ -44,15 +55,19 @@ abstract class _CoachStore with Store {
       Message(id: messages.length + 1, type: "user", text: text, time: timeStr),
     );
 
-    Future.delayed(const Duration(seconds: 1), () {
-      messages.add(
-        Message(
-          id: messages.length + 2,
-          type: "ai",
-          text: "That's a great question! Let me help you with that...",
-          time: DateFormat('h:mm a').format(DateTime.now()),
-        ),
-      );
-    });
+    final responseText = _l10n?.aiCoachGenericResponse;
+
+    if (responseText != null) {
+      Future.delayed(const Duration(seconds: 1), () {
+        messages.add(
+          Message(
+            id: messages.length + 2,
+            type: "ai",
+            text: responseText,
+            time: DateFormat('h:mm a').format(DateTime.now()),
+          ),
+        );
+      });
+    }
   }
 }

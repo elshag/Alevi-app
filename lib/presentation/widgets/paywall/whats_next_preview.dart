@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -32,7 +33,7 @@ class WhatsNextPreview extends StatelessWidget {
               ),
               SizedBox(width: Responsive.spacing(context, 8)),
               Text(
-                'What\'s Next?',
+                context.l10n.whatsNext,
                 style: TextStyle(
                   fontSize: Responsive.fontSize(context, 14),
                   fontWeight: FontWeight.w600,

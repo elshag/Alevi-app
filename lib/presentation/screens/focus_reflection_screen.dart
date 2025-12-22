@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/responsive_text_styles.dart';
+import '../../core/utils/localization_extension.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../theme/app_colors.dart';
@@ -87,7 +88,7 @@ class FocusReflectionScreen extends HookWidget {
         child: Column(
           children: [
             ScreenHeader(
-              title: 'Reflection',
+              title: context.l10n.reflection,
               onClose: handleSkip,
             ),
             Expanded(
@@ -154,7 +155,7 @@ class FocusReflectionScreen extends HookWidget {
         ),
         SizedBox(height: Responsive.spacing(context, 24)),
         Text(
-          'Focus Reflection',
+          context.l10n.focusReflection,
           style: context.responsiveTextStyle(
             fontSize: 32,
             fontWeight: FontWeight.w800,
@@ -164,7 +165,7 @@ class FocusReflectionScreen extends HookWidget {
         ),
         SizedBox(height: Responsive.spacing(context, 12)),
         Text(
-          'Take a moment to reflect on your focus session',
+          context.l10n.takeMomentToReflect,
           style: context.responsiveTextStyle(
             fontSize: 16,
             color: AppColors.textSecondary,
@@ -208,7 +209,7 @@ class FocusReflectionScreen extends HookWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Your Intention',
+                  context.l10n.yourIntention,
                   style: context.responsiveTextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -238,7 +239,7 @@ class FocusReflectionScreen extends HookWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'How did it go?',
+          context.l10n.howDidItGo,
           style: context.responsiveTextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w700,
@@ -247,7 +248,7 @@ class FocusReflectionScreen extends HookWidget {
         ),
         SizedBox(height: Responsive.spacing(context, 12)),
         Text(
-          'Did you achieve your intention, or was there something that got in the way? Share your thoughts and reflections.',
+          context.l10n.reflectionQuestion,
           style: context.responsiveTextStyle(
             fontSize: 16,
             color: AppColors.textSecondary,
@@ -283,7 +284,7 @@ class FocusReflectionScreen extends HookWidget {
         maxLines: 8,
         textInputAction: TextInputAction.newline,
         decoration: InputDecoration(
-          hintText: "Share your thoughts...",
+          hintText: context.l10n.shareYourThoughts,
           hintStyle: TextStyle(
             color: AppColors.textSecondary.withOpacity(0.6),
             fontSize: Responsive.fontSize(context, 16),
@@ -351,7 +352,7 @@ class FocusReflectionScreen extends HookWidget {
                   ),
                 ),
                 child: Text(
-                  'Skip',
+                  context.l10n.skip,
                   style: context.responsiveTextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -384,7 +385,7 @@ class FocusReflectionScreen extends HookWidget {
                   ),
                   child: Center(
                     child: Text(
-                      'Complete',
+                      context.l10n.complete,
                       style: context.responsiveTextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,

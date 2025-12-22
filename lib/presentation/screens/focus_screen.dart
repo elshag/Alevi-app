@@ -5,6 +5,7 @@ import '../../domain/stores/focus_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/screen_header.dart';
 import '../widgets/focus/mode_selector.dart';
@@ -87,7 +88,7 @@ class _FocusScreenState extends State<FocusScreen> {
             SizedBox(width: Responsive.spacing(context, 12)),
             Expanded(
               child: Text(
-                '⏰ Your time is about to expire! 10 seconds remaining...',
+                context.l10n.timeAboutToExpire,
                 style: TextStyle(
                   fontSize: Responsive.fontSize(context, 14),
                   fontWeight: FontWeight.w600,
@@ -130,7 +131,7 @@ class _FocusScreenState extends State<FocusScreen> {
         child: Column(
           children: [
             ScreenHeader(
-              title: 'Focus Mode',
+              title: context.l10n.focusMode,
               onClose: () => _navigationService.pop(),
             ),
             Expanded(

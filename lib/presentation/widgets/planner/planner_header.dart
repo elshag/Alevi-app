@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -23,7 +24,7 @@ class PlannerHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'AI Smart Planner',
+                context.l10n.aiSmartPlanner,
                 style: context.responsiveTextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
@@ -32,7 +33,7 @@ class PlannerHeader extends StatelessWidget {
               ),
               SizedBox(height: Responsive.spacing(context, 4)),
               Text(
-                'Your Day',
+                context.l10n.yourDay,
                 style: context.responsiveTextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
@@ -68,7 +69,7 @@ class PlannerHeader extends StatelessWidget {
                 ),
                 SizedBox(width: Responsive.spacing(context, 8)),
                 Text(
-                  'Optimize',
+                  context.l10n.optimize,
                   style: context.responsiveTextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,

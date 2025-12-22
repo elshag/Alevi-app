@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/responsive_text_styles.dart';
+import '../../core/utils/localization_extension.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../theme/app_colors.dart';
@@ -87,7 +88,7 @@ class FocusIntentionScreen extends HookWidget {
         child: Column(
           children: [
             ScreenHeader(
-              title: 'Set Intention',
+              title: context.l10n.setIntention,
               onClose: handleCancel,
             ),
             Expanded(
@@ -152,7 +153,7 @@ class FocusIntentionScreen extends HookWidget {
         ),
         SizedBox(height: Responsive.spacing(context, 24)),
         Text(
-          'Focus Intention',
+          context.l10n.focusIntention,
           style: context.responsiveTextStyle(
             fontSize: 32,
             fontWeight: FontWeight.w800,
@@ -162,7 +163,7 @@ class FocusIntentionScreen extends HookWidget {
         ),
         SizedBox(height: Responsive.spacing(context, 12)),
         Text(
-          'What do you want to achieve in these 25 minutes?',
+          context.l10n.whatDoYouWantToAchieve,
           style: context.responsiveTextStyle(
             fontSize: 16,
             color: AppColors.textSecondary,
@@ -206,7 +207,7 @@ class FocusIntentionScreen extends HookWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Examples',
+                  context.l10n.examples,
                   style: context.responsiveTextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -215,7 +216,7 @@ class FocusIntentionScreen extends HookWidget {
                 ),
                 SizedBox(height: Responsive.spacing(context, 8)),
                 Text(
-                  'Finish writing the introduction\nReview 3 chapters\nComplete the design mockup',
+                  context.l10n.exampleIntentionText,
                   style: context.responsiveTextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -256,7 +257,7 @@ class FocusIntentionScreen extends HookWidget {
         maxLines: 6,
         textInputAction: TextInputAction.newline,
         decoration: InputDecoration(
-          hintText: "e.g., Finish writing the introduction, Review 3 chapters, Complete the design mockup...",
+          hintText: context.l10n.intentionHint,
           hintStyle: TextStyle(
             color: AppColors.textSecondary.withOpacity(0.6),
             fontSize: Responsive.fontSize(context, 16),
@@ -324,7 +325,7 @@ class FocusIntentionScreen extends HookWidget {
                   ),
                 ),
                 child: Text(
-                  'Cancel',
+                  context.l10n.cancel,
                   style: context.responsiveTextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -357,7 +358,7 @@ class FocusIntentionScreen extends HookWidget {
                   ),
                   child: Center(
                     child: Text(
-                      'Start Focus',
+                      context.l10n.startFocus,
                       style: context.responsiveTextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,

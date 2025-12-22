@@ -120,6 +120,96 @@
   "focusTime": "Կենտրոնացման ժամանակ",
   "focusImprovement": "Կենտրոնացման բարելավում",
   "completeProjectProposal": "Ավարտել նախագծի առաջարկը",
-  "basedOnSchedule": "Ձեր ժամանակացույցի համաձայն, կենտրոնացեք \"Ավարտել նախագծի առաջարկը\" հաջորդ 25 րոպեի ընթացքում: Սա ձեր ամենաբարձր առաջնահերթության առաջադրանքն է:"
+  "basedOnSchedule": "Ձեր ժամանակացույցի համաձայն, կենտրոնացեք \"Ավարտել նախագծի առաջարկը\" հաջորդ 25 րոպեի ընթացքում: Սա ձեր ամենաբարձր առաջնահերթության առաջադրանքն է:",
+  "noPlannedTasksYet": "Դեռևս նախատեսված առաջադրանքներ չկան: Գնացեք Պլանավորիչ՝ ձեր օրը կազմակերպելու համար:",
+  "morning": "Առավոտ",
+  "afternoon": "Կեսօր",
+  "evening": "Երեկո",
+  "dropTaskHere": "Թողեք առաջադրանքը այստեղ",
+  "dragTasksHere": "Քաշեք առաջադրանքները այստեղ",
+  "unplannedTasks": "Չնախատեսված առաջադրանքներ",
+  "minutes": "ր",
+  "aiInsight": "AI-ի պատկերացում",
+  "aiInsightMessage": "Ձեր ամենաարդյունավետ ժամերը 13:00-15:00-ն են: Ես ձեր խորը աշխատանքի նիստը նախատեսել եմ այս ժամանակահատվածում:",
+  "timeEstimateOptional": "Ընտրովի - օր. 30, 60, 120",
+  "pleaseLoginToAddTasks": "Խնդրում ենք մուտք գործել առաջադրանքներ ավելացնելու և բոլոր գործառույթներին մուտք ունենալու համար:",
+  "askMeAnything": "Հարցրեք ինձ ցանկացած բան...",
+  "relaxFor5Minutes": "Հանգստացեք 5 րոպե, ապա վերադարձեք աշխատանքին",
+  "youHaveUnplannedTasks": "Դուք ունեք {count} չնախատեսված առաջադրանք{plural}",
+  "@youHaveUnplannedTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "mindpilotCanHelpPlan": "Mindpilot-ը կարող է օգնել ձեզ պլանավորել ձեր օրը — կամ դուք կարող եք դա անել ձեռքով:",
+  "aiPlanMyDay": "AI-ն կպլանավորի իմ օրը",
+  "planManually": "Պլանավորել ձեռքով",
+  "plannedTasksSuccessfully": "Հաջողությամբ պլանավորվել է {count} առաջադրանք:",
+  "@plannedTasksSuccessfully": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToPlanTasks": "Առաջադրանքները պլանավորելը ձախողվեց: {error}",
+  "@failedToPlanTasks": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dragTasksToTimeBlocks": "Քաշեք առաջադրանքները ժամանակային բլոկներ՝ ձեռքով պլանավորելու համար",
+  "aiSmartPlanner": "AI Խելացի Պլանավորիչ",
+  "yourDay": "Ձեր օրը",
+  "optimize": "Օպտիմալացնել",
+  "aiCoachGreeting": "Ողջույն: Ես ձեր AI արտադրողականության մարզիչն եմ: Ինչպե՞ս կարող եմ օգնել ձեզ հասնել ձեր նպատակներին այսօր:",
+  "feelingOverwhelmed": "Ես զգում եմ, որ գերբեռնված եմ իմ առաջադրանքներով",
+  "aiCoachResponse": "Հասկանում եմ: Եկեք միասին բաժանենք ամեն ինչ: Ո՞րն է ամենակարևոր առաջադրանքը, որը դուք պետք է ավարտեք այսօր:",
+  "aiCoachGenericResponse": "Սա հիանալի հարց է: Թույլ տվեք օգնել ձեզ դրանում...",
+  "stayFocused": "Մնացեք կենտրոնացված",
+  "breakMode": "Դադար",
+  "aiConversation": "AI զրույց",
+  "whatShouldIDoNow": "Ի՞նչ պետք է անեմ հիմա:",
+  "afterBreakMessage": "Դրանից հետո 5 րոպե հանգստացեք, ապա զբաղվեք \"Էլ. նամակների ակնարկով\" - դա արագ է և ձեզ թափ կտա:",
+  "intentionHint": "օր. Ավարտել ներածության գրությունը, Դիտարկել 3 գլուխ, Ավարտել դիզայնի մակետը...",
+  "exampleIntentionText": "Ավարտել ներածության գրությունը\nԴիտարկել 3 գլուխ\nԱվարտել դիզայնի մակետը",
+  "focus": "Կենտրոնացում",
+  "aiCoach": "AI մարզիչ",
+  "online": "Առցանց",
+  "forgotPasswordTitle": "Մոռացե՞լ եք գաղտնաբառը",
+  "noCompletedTasksYet": "Դեռևս ավարտված առաջադրանքներ չկան",
+  "noDate": "Ամսաթիվ չկա",
+  "yesterday": "Երեկ",
+  "weeklyReport": "Շաբաթական հաշվետվություն",
+  "tasksDone": "Կատարված առաջադրանքներ",
+  "progress": "Առաջընթաց",
+  "whatsNext": "Ի՞նչ է հաջորդը:",
+  "next25Min": "Հաջորդ 25 ր",
+  "afterBreak": "Դադարից հետո",
+  "high": "Բարձր",
+  "medium": "Միջին",
+  "low": "Ցածր",
+  "priorityLow": "Ցածր",
+  "priorityMedium": "Միջին",
+  "priorityHigh": "Բարձր",
+  "todaysProgress": "Այսօրվա առաջընթաց",
+  "tasksCompleted": "{completed} {total} առաջադրանքներից ավարտված",
+  "@tasksCompleted": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }
 

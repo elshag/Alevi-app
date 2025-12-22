@@ -120,6 +120,96 @@
   "focusTime": "وقت التركيز",
   "focusImprovement": "تحسين التركيز",
   "completeProjectProposal": "إكمال اقتراح المشروع",
-  "basedOnSchedule": "بناءً على جدولك، ركز على \"إكمال اقتراح المشروع\" للـ 25 دقيقة القادمة. إنها مهمتك ذات الأولوية الأعلى."
+  "basedOnSchedule": "بناءً على جدولك، ركز على \"إكمال اقتراح المشروع\" للـ 25 دقيقة القادمة. إنها مهمتك ذات الأولوية الأعلى.",
+  "noPlannedTasksYet": "لا توجد مهام مخططة بعد. اذهب إلى المخطط لتنظيم يومك!",
+  "morning": "الصباح",
+  "afternoon": "بعد الظهر",
+  "evening": "المساء",
+  "dropTaskHere": "أسقط المهمة هنا",
+  "dragTasksHere": "اسحب المهام هنا",
+  "unplannedTasks": "المهام غير المخططة",
+  "minutes": "دقيقة",
+  "aiInsight": "رؤية الذكاء الاصطناعي",
+  "aiInsightMessage": "أكثر ساعاتك إنتاجية هي بين 1-3 مساءً. لقد قمت بجدولة جلسة العمل العميق خلال هذا الوقت.",
+  "timeEstimateOptional": "اختياري - مثلاً: 30، 60، 120",
+  "pleaseLoginToAddTasks": "يرجى تسجيل الدخول لإضافة المهام والوصول إلى جميع الميزات.",
+  "askMeAnything": "اسألني أي شيء...",
+  "relaxFor5Minutes": "استرخ لمدة 5 دقائق، ثم عد إلى العمل",
+  "youHaveUnplannedTasks": "لديك {count} مهمة غير مخططة{plural}",
+  "@youHaveUnplannedTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "mindpilotCanHelpPlan": "يمكن لـ Mindpilot مساعدتك في تخطيط يومك — أو يمكنك القيام بذلك يدوياً.",
+  "aiPlanMyDay": "دع الذكاء الاصطناعي يخطط ليومي",
+  "planManually": "التخطيط يدوياً",
+  "plannedTasksSuccessfully": "تم تخطيط {count} مهمة بنجاح!",
+  "@plannedTasksSuccessfully": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToPlanTasks": "فشل في تخطيط المهام: {error}",
+  "@failedToPlanTasks": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dragTasksToTimeBlocks": "اسحب المهام إلى الكتل الزمنية للتخطيط يدوياً",
+  "aiSmartPlanner": "المخطط الذكي بالذكاء الاصطناعي",
+  "yourDay": "يومك",
+  "optimize": "تحسين",
+  "aiCoachGreeting": "مرحباً! أنا مدربك بالذكاء الاصطناعي للإنتاجية. كيف يمكنني مساعدتك في تحقيق أهدافك اليوم؟",
+  "feelingOverwhelmed": "أشعر بالإرهاق من مهامي",
+  "aiCoachResponse": "أفهم. دعنا نحلل الأمور معاً. ما هي المهمة الأكثر أهمية التي تحتاج إلى إكمالها اليوم؟",
+  "aiCoachGenericResponse": "هذا سؤال رائع! دعني أساعدك في ذلك...",
+  "stayFocused": "ابق مركزاً",
+  "breakMode": "استراحة",
+  "aiConversation": "محادثة الذكاء الاصطناعي",
+  "whatShouldIDoNow": "ماذا يجب أن أفعل الآن؟",
+  "afterBreakMessage": "بعد ذلك، خذ استراحة لمدة 5 دقائق، ثم تعامل مع \"مراجعة البريد الإلكتروني\" - إنه سريع وسيعطيك زخماً.",
+  "intentionHint": "مثلاً: إنهاء كتابة المقدمة، مراجعة 3 فصول، إكمال نموذج التصميم...",
+  "exampleIntentionText": "إنهاء كتابة المقدمة\nمراجعة 3 فصول\nإكمال نموذج التصميم",
+  "focus": "التركيز",
+  "aiCoach": "مدرب الذكاء الاصطناعي",
+  "online": "متصل",
+  "forgotPasswordTitle": "نسيت كلمة المرور",
+  "noCompletedTasksYet": "لا توجد مهام مكتملة بعد",
+  "noDate": "لا يوجد تاريخ",
+  "yesterday": "أمس",
+  "weeklyReport": "التقرير الأسبوعي",
+  "tasksDone": "المهام المنجزة",
+  "progress": "التقدم",
+  "whatsNext": "ماذا بعد؟",
+  "next25Min": "الـ 25 دقيقة القادمة",
+  "afterBreak": "بعد الاستراحة",
+  "high": "عالي",
+  "medium": "متوسط",
+  "low": "منخفض",
+  "priorityLow": "منخفض",
+  "priorityMedium": "متوسط",
+  "priorityHigh": "عالي",
+  "todaysProgress": "تقدم اليوم",
+  "tasksCompleted": "{completed} من {total} مهام مكتملة",
+  "@tasksCompleted": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }
 

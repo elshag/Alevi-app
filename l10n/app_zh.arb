@@ -120,6 +120,96 @@
   "focusTime": "专注时间",
   "focusImprovement": "专注度提升",
   "completeProjectProposal": "完成项目提案",
-  "basedOnSchedule": "根据您的日程安排，在接下来的25分钟内专注于\"完成项目提案\"。这是您最高优先级的任务。"
+  "basedOnSchedule": "根据您的日程安排，在接下来的25分钟内专注于\"完成项目提案\"。这是您最高优先级的任务。",
+  "noPlannedTasksYet": "还没有计划的任务。前往计划器来组织您的一天！",
+  "morning": "早晨",
+  "afternoon": "下午",
+  "evening": "晚上",
+  "dropTaskHere": "将任务拖放到此处",
+  "dragTasksHere": "将任务拖到此处",
+  "unplannedTasks": "未计划的任务",
+  "minutes": "分钟",
+  "aiInsight": "AI洞察",
+  "aiInsightMessage": "您最高效的时间是下午1-3点。我已经在这个时间段为您安排了深度工作会话。",
+  "timeEstimateOptional": "可选 - 例如：30、60、120",
+  "pleaseLoginToAddTasks": "请登录以添加任务并访问所有功能。",
+  "askMeAnything": "问我任何问题...",
+  "relaxFor5Minutes": "放松5分钟，然后继续工作",
+  "youHaveUnplannedTasks": "您有{count}个未计划的任务{plural}",
+  "@youHaveUnplannedTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "mindpilotCanHelpPlan": "Mindpilot可以帮助您规划您的一天 — 或者您可以手动完成。",
+  "aiPlanMyDay": "AI规划我的一天",
+  "planManually": "手动规划",
+  "plannedTasksSuccessfully": "成功规划了{count}个任务！",
+  "@plannedTasksSuccessfully": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToPlanTasks": "规划任务失败：{error}",
+  "@failedToPlanTasks": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dragTasksToTimeBlocks": "将任务拖到时间块以手动规划",
+  "aiSmartPlanner": "AI智能规划器",
+  "yourDay": "您的一天",
+  "optimize": "优化",
+  "aiCoachGreeting": "你好！我是您的AI生产力教练。今天我可以如何帮助您实现目标？",
+  "feelingOverwhelmed": "我对我的任务感到不知所措",
+  "aiCoachResponse": "我理解。让我们一起分解问题。今天您需要完成的最重要的任务是什么？",
+  "aiCoachGenericResponse": "这是一个很好的问题！让我帮您解决...",
+  "stayFocused": "保持专注",
+  "breakMode": "休息",
+  "aiConversation": "AI对话",
+  "whatShouldIDoNow": "我现在应该做什么？",
+  "afterBreakMessage": "之后，休息5分钟，然后处理\"查看邮件\" - 这很快，会给您动力。",
+  "intentionHint": "例如：完成引言写作，复习3章，完成设计模型...",
+  "exampleIntentionText": "完成引言写作\n复习3章\n完成设计模型",
+  "focus": "专注",
+  "aiCoach": "AI教练",
+  "online": "在线",
+  "forgotPasswordTitle": "忘记密码",
+  "noCompletedTasksYet": "还没有完成的任务",
+  "noDate": "无日期",
+  "yesterday": "昨天",
+  "weeklyReport": "周报",
+  "tasksDone": "已完成的任务",
+  "progress": "进度",
+  "whatsNext": "接下来是什么？",
+  "next25Min": "接下来25分钟",
+  "afterBreak": "休息后",
+  "high": "高",
+  "medium": "中",
+  "low": "低",
+  "priorityLow": "低",
+  "priorityMedium": "中",
+  "priorityHigh": "高",
+  "todaysProgress": "今日进度",
+  "tasksCompleted": "已完成 {completed}/{total} 个任务",
+  "@tasksCompleted": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }
 

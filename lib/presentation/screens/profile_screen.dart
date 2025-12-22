@@ -89,7 +89,7 @@ class _UnauthenticatedView extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 24)),
           Text(
-            'Welcome!',
+            context.l10n.welcome,
             style: TextStyle(
               fontSize: Responsive.fontSize(context, 24),
               fontWeight: FontWeight.w700,
@@ -98,7 +98,7 @@ class _UnauthenticatedView extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 8)),
           Text(
-            'Login to access your profile and manage your account',
+            context.l10n.loginToAccessProfile,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: Responsive.fontSize(context, 16),
@@ -107,7 +107,7 @@ class _UnauthenticatedView extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 48)),
           _ActionButton(
-            text: 'Login',
+            text: context.l10n.login,
             icon: CustomIcons.person,
             onPressed: () {
               navigationService.push(AppRoutes.login);
@@ -116,7 +116,7 @@ class _UnauthenticatedView extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 16)),
           _ActionButton(
-            text: 'Create Account',
+            text: context.l10n.createAccountAction,
             icon: CustomIcons.person,
             onPressed: () {
               navigationService.push(AppRoutes.register);
@@ -182,7 +182,7 @@ class _ProfileHeader extends StatelessWidget {
         ),
         SizedBox(height: Responsive.spacing(context, 20)),
         Text(
-          user?.name ?? 'User',
+          user?.name ?? context.l10n.user,
           style: TextStyle(
             fontSize: Responsive.fontSize(context, 28),
             fontWeight: FontWeight.w700,
@@ -234,7 +234,7 @@ class _StatsCard extends StatelessWidget {
           _StatItem(
             icon: CustomIcons.checkCircle,
             value: completedCount.toString(),
-            label: 'Completed',
+            label: context.l10n.completed,
           ),
           Container(
             width: 1,
@@ -244,7 +244,7 @@ class _StatsCard extends StatelessWidget {
           _StatItem(
             icon: CustomIcons.circle,
             value: totalTasks.toString(),
-            label: 'Total Tasks',
+            label: context.l10n.totalTasks,
           ),
         ],
       ),
@@ -311,8 +311,8 @@ class _MenuSection extends StatelessWidget {
       children: [
         _MenuCard(
           icon: CustomIcons.history,
-          title: 'Tasks Story',
-          subtitle: 'View your completed tasks',
+          title: context.l10n.tasksStory,
+          subtitle: context.l10n.viewCompletedTasks,
           onTap: () {
             navigationService.push(AppRoutes.tasksStory);
           },
@@ -323,14 +323,14 @@ class _MenuSection extends StatelessWidget {
         SizedBox(height: Responsive.spacing(context, 12)),
         _MenuCard(
           icon: CustomIcons.logout,
-          title: 'Logout',
-          subtitle: 'Sign out of your account',
+          title: context.l10n.logout,
+          subtitle: context.l10n.signOut,
           onTap: () async {
             final shouldLogout = await showDialog<bool>(
               context: context,
               builder: (context) => AlertDialog(
                 title: Text(
-                  'Logout',
+                  context.l10n.logout,
                   style: TextStyle(
                     fontSize: Responsive.fontSize(context, 20),
                     fontWeight: FontWeight.w700,
@@ -338,7 +338,7 @@ class _MenuSection extends StatelessWidget {
                   ),
                 ),
                 content: Text(
-                  'Are you sure you want to logout?',
+                  context.l10n.logoutConfirm,
                   style: TextStyle(
                     fontSize: Responsive.fontSize(context, 16),
                     color: AppColors.textSecondary,
@@ -353,7 +353,7 @@ class _MenuSection extends StatelessWidget {
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(false),
                     child: Text(
-                      'Cancel',
+                      context.l10n.cancel,
                       style: TextStyle(
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.w600,
@@ -363,7 +363,7 @@ class _MenuSection extends StatelessWidget {
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(true),
                     child: Text(
-                      'Logout',
+                      context.l10n.logout,
                       style: TextStyle(
                         color: AppColors.priorityHigh,
                         fontWeight: FontWeight.w700,

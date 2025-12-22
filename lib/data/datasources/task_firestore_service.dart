@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:injectable/injectable.dart';
 import '../../domain/entities/task.dart';
+import '../../domain/entities/task_status.dart';
 
 @singleton
 class TaskFirestoreService {
@@ -47,13 +48,35 @@ class TaskFirestoreService {
 
   Task _documentToTask(DocumentSnapshot doc) {
     final data = doc.data() as Map<String, dynamic>;
+    
+    // Handle status conversion (backward compatible)
+    TaskStatus status;
+    if (data['status'] != null) {
+      status = Task.statusFromJson(data['status']);
+    } else if (data['completed'] == true) {
+      status = TaskStatus.completed;
+    } else {
+      status = TaskStatus.todo;
+    }
+    
+    final estimate = data['estimate'] ?? data['timeEstimateMinutes'];
+    
+    // Handle plannedBlock conversion
+    PlannedBlock? plannedBlock;
+    if (data['plannedBlock'] != null) {
+      plannedBlock = Task.plannedBlockFromJson(data['plannedBlock']);
+    }
+    
     return Task(
       id: doc.id,
       title: data['title'] ?? '',
       description: data['description'],
-      completed: data['completed'] ?? false,
+      status: status,
       priority: data['priority'] ?? 'medium',
-      timeEstimateMinutes: data['timeEstimateMinutes'] ?? 0,
+      estimate: estimate != null ? (estimate is int ? estimate : estimate.toInt()) : null,
+      plannedBlock: plannedBlock,
+      startTime: data['startTime']?.toDate(),
+      endTime: data['endTime']?.toDate(),
       dueDate: data['dueDate']?.toDate(),
       reminder: data['reminder']?.toDate(),
       createdAt: data['createdAt']?.toDate(),
@@ -67,9 +90,12 @@ class TaskFirestoreService {
     return {
       'title': task.title,
       'description': task.description,
-      'completed': task.completed,
+      'status': Task.statusToJson(task.status),
       'priority': task.priority,
-      'timeEstimateMinutes': task.timeEstimateMinutes,
+      'estimate': task.estimate,
+      'plannedBlock': Task.plannedBlockToJson(task.plannedBlock),
+      'startTime': task.startTime,
+      'endTime': task.endTime,
       'dueDate': task.dueDate,
       'reminder': task.reminder,
       'startedAt': task.startedAt,

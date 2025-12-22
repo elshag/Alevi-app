@@ -120,6 +120,96 @@
   "focusTime": "Время фокуса",
   "focusImprovement": "Улучшение фокуса",
   "completeProjectProposal": "Завершить предложение проекта",
-  "basedOnSchedule": "Согласно вашему расписанию, сосредоточьтесь на \"Завершить предложение проекта\" в течение следующих 25 минут. Это ваша задача с наивысшим приоритетом."
+  "basedOnSchedule": "Согласно вашему расписанию, сосредоточьтесь на \"Завершить предложение проекта\" в течение следующих 25 минут. Это ваша задача с наивысшим приоритетом.",
+  "noPlannedTasksYet": "Планируемых задач пока нет. Перейдите в Планировщик, чтобы организовать свой день!",
+  "morning": "Утро",
+  "afternoon": "День",
+  "evening": "Вечер",
+  "dropTaskHere": "Перетащите задачу сюда",
+  "dragTasksHere": "Перетащите задачи сюда",
+  "unplannedTasks": "Незапланированные задачи",
+  "minutes": "мин",
+  "aiInsight": "ИИ-инсайт",
+  "aiInsightMessage": "Ваши самые продуктивные часы - с 13:00 до 15:00. Я запланировал вашу глубокую работу на это время.",
+  "timeEstimateOptional": "Необязательно - например: 30, 60, 120",
+  "pleaseLoginToAddTasks": "Пожалуйста, войдите, чтобы добавлять задачи и получать доступ ко всем функциям.",
+  "askMeAnything": "Спросите меня что угодно...",
+  "relaxFor5Minutes": "Расслабьтесь на 5 минут, затем вернитесь к работе",
+  "youHaveUnplannedTasks": "У вас {count} незапланированная задача{plural}",
+  "@youHaveUnplannedTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  },
+  "mindpilotCanHelpPlan": "Mindpilot может помочь вам спланировать день — или вы можете сделать это вручную.",
+  "aiPlanMyDay": "ИИ спланирует мой день",
+  "planManually": "Планировать вручную",
+  "plannedTasksSuccessfully": "Успешно запланировано {count} задач!",
+  "@plannedTasksSuccessfully": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedToPlanTasks": "Не удалось запланировать задачи: {error}",
+  "@failedToPlanTasks": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "dragTasksToTimeBlocks": "Перетащите задачи в временные блоки для ручного планирования",
+  "aiSmartPlanner": "ИИ Умный Планировщик",
+  "yourDay": "Ваш день",
+  "optimize": "Оптимизировать",
+  "aiCoachGreeting": "Привет! Я ваш ИИ-тренер по продуктивности. Как я могу помочь вам достичь ваших целей сегодня?",
+  "feelingOverwhelmed": "Я чувствую себя перегруженным своими задачами",
+  "aiCoachResponse": "Я понимаю. Давайте разберем все вместе. Какая самая важная задача, которую вам нужно выполнить сегодня?",
+  "aiCoachGenericResponse": "Отличный вопрос! Позвольте мне помочь вам с этим...",
+  "stayFocused": "Оставайтесь сосредоточенными",
+  "breakMode": "Перерыв",
+  "aiConversation": "ИИ-разговор",
+  "whatShouldIDoNow": "Что мне делать сейчас?",
+  "afterBreakMessage": "После этого сделайте 5-минутный перерыв, затем займитесь \"Проверкой электронной почты\" - это быстро и даст вам импульс.",
+  "intentionHint": "например: Закончить написание введения, Просмотреть 3 главы, Завершить макет дизайна...",
+  "exampleIntentionText": "Закончить написание введения\nПросмотреть 3 главы\nЗавершить макет дизайна",
+  "focus": "Фокус",
+  "aiCoach": "ИИ-тренер",
+  "online": "В сети",
+  "forgotPasswordTitle": "Забыли пароль",
+  "noCompletedTasksYet": "Пока нет выполненных задач",
+  "noDate": "Нет даты",
+  "yesterday": "Вчера",
+  "weeklyReport": "Еженедельный отчет",
+  "tasksDone": "Выполненные задачи",
+  "progress": "Прогресс",
+  "whatsNext": "Что дальше?",
+  "next25Min": "Следующие 25 мин",
+  "afterBreak": "После перерыва",
+  "high": "Высокий",
+  "medium": "Средний",
+  "low": "Низкий",
+  "priorityLow": "Низкий",
+  "priorityMedium": "Средний",
+  "priorityHigh": "Высокий",
+  "todaysProgress": "Прогресс за сегодня",
+  "tasksCompleted": "{completed} из {total} задач выполнено",
+  "@tasksCompleted": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }
 

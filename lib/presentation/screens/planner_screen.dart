@@ -2,13 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/planner_store.dart';
 import '../../domain/stores/auth_store.dart';
+import '../../domain/stores/task_store.dart';
+import '../../domain/stores/subscription_store.dart';
 import '../../core/injection/injection.dart';
+import '../../core/services/ai_planning_service.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
 import '../widgets/planner/planner_header.dart';
 import '../widgets/planner/calendar_strip.dart';
 import '../widgets/planner/ai_insight_card.dart';
 import '../widgets/planner/schedule_section.dart';
+import '../widgets/planner/unplanned_tasks_banner.dart';
+import '../widgets/planner/unplanned_tasks_section.dart';
+import '../widgets/planner/drag_scroll_listener.dart';
 import '../widgets/auth/login_modal.dart';
 
 class PlannerScreen extends StatefulWidget {
@@ -22,6 +29,10 @@ class PlannerScreen extends StatefulWidget {
 
 class _PlannerScreenState extends State<PlannerScreen> {
   final _authStore = getIt<AuthStore>();
+  final _taskStore = getIt<TaskStore>();
+  final _subscriptionStore = getIt<SubscriptionStore>();
+  final _aiPlanningService = getIt<AiPlanningService>();
+  final _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -29,6 +40,12 @@ class _PlannerScreenState extends State<PlannerScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkAuthentication();
     });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   void _checkAuthentication() {
@@ -69,7 +86,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
                           ),
                           SizedBox(height: Responsive.spacing(context, 16)),
                           Text(
-                            'Please login to access Planner',
+                            context.l10n.pleaseLoginToAccessPlanner,
                             style: TextStyle(
                               fontSize: Responsive.fontSize(context, 18),
                               color: AppColors.textSecondary,
@@ -78,7 +95,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
                           ),
                           SizedBox(height: Responsive.spacing(context, 8)),
                           Text(
-                            'Login to view and optimize your schedule',
+                            context.l10n.loginToViewSchedule,
                             style: TextStyle(
                               fontSize: Responsive.fontSize(context, 14),
                               color: AppColors.textSecondary,
@@ -103,18 +120,49 @@ class _PlannerScreenState extends State<PlannerScreen> {
                 CalendarStrip(plannerStore: widget.plannerStore, dates: dates),
                 SizedBox(height: Responsive.spacing(context, 24)),
                 Expanded(
-                  child: SingleChildScrollView(
-                    padding: Responsive.horizontalPadding(context),
-                    child: Column(
+                  child: DragScrollListener(
+                    scrollController: _scrollController,
+                    scrollThreshold: 80.0,
+                    scrollSpeed: 15.0,
+                    child: SingleChildScrollView(
+                      controller: _scrollController,
+                      padding: Responsive.horizontalPadding(context),
+                      child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Observer(
+                          builder: (_) {
+                            final unplannedTasks = widget.plannerStore.unplannedTasks;
+                            return Column(
+                              children: [
+                                if (unplannedTasks.isNotEmpty)
+                                  UnplannedTasksBanner(
+                                    unplannedTasks: unplannedTasks,
+                                    taskStore: _taskStore,
+                                    aiPlanningService: _aiPlanningService,
+                                    subscriptionStore: _subscriptionStore,
+                                    onPlanningComplete: () {
+                                      setState(() {});
+                                    },
+                                  ),
+                                if (unplannedTasks.isNotEmpty)
+                                  UnplannedTasksSection(
+                                    tasks: unplannedTasks,
+                                    taskStore: _taskStore,
+                                  ),
+                              ],
+                            );
+                          },
+                        ),
                         const AiInsightCard(),
                         Observer(
                           builder: (_) => Column(
                             children: widget.plannerStore.schedule
                                 .map(
-                                  (section) =>
-                                      ScheduleSection(section: section),
+                                  (section) => ScheduleSection(
+                                    section: section,
+                                    taskStore: _taskStore,
+                                  ),
                                 )
                                 .toList(),
                           ),
@@ -122,6 +170,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
                         SizedBox(height: Responsive.spacing(context, 100)),
                       ],
                     ),
+                  ),
                   ),
                 ),
               ],

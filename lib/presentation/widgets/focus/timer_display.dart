@@ -3,6 +3,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/focus_store.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 
 class TimerDisplay extends StatelessWidget {
@@ -61,8 +62,8 @@ class TimerDisplay extends StatelessWidget {
                   SizedBox(height: Responsive.spacing(context, 8)),
                   Text(
                     focusStore.mode == "focus"
-                        ? "Stay Focused"
-                        : "Take a Break",
+                        ? context.l10n.stayFocused
+                        : context.l10n.takeABreak,
                     style: context.responsiveTextStyle(
                       fontSize: 16,
                       color: AppColors.textSecondary,

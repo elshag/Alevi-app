@@ -369,4 +369,195 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get basedOnSchedule =>
       'Según tu horario, concéntrate en \"Completar propuesta del proyecto\" durante los próximos 25 minutos. Es tu tarea de mayor prioridad.';
+
+  @override
+  String get noPlannedTasksYet =>
+      'Aún no hay tareas planificadas. ¡Ve al Planificador para organizar tu día!';
+
+  @override
+  String get morning => 'Mañana';
+
+  @override
+  String get afternoon => 'Tarde';
+
+  @override
+  String get evening => 'Noche';
+
+  @override
+  String get dropTaskHere => 'Suelta la tarea aquí';
+
+  @override
+  String get dragTasksHere => 'Arrastra las tareas aquí';
+
+  @override
+  String get unplannedTasks => 'Tareas no planificadas';
+
+  @override
+  String get minutes => 'min';
+
+  @override
+  String get aiInsight => 'Perspectiva de IA';
+
+  @override
+  String get aiInsightMessage =>
+      'Tus horas más productivas son entre 1-3 PM. He programado tu sesión de trabajo profundo durante este tiempo.';
+
+  @override
+  String get timeEstimateOptional => 'Opcional - ej: 30, 60, 120';
+
+  @override
+  String get pleaseLoginToAddTasks =>
+      'Por favor, inicia sesión para agregar tareas y acceder a todas las funciones.';
+
+  @override
+  String get askMeAnything => 'Pregúntame cualquier cosa...';
+
+  @override
+  String get relaxFor5Minutes =>
+      'Relájate durante 5 minutos, luego vuelve al trabajo';
+
+  @override
+  String youHaveUnplannedTasks(int count, String plural) {
+    return 'Tienes $count tarea no planificada$plural';
+  }
+
+  @override
+  String get mindpilotCanHelpPlan =>
+      'Mindpilot puede ayudarte a planificar tu día — o puedes hacerlo manualmente.';
+
+  @override
+  String get aiPlanMyDay => 'IA planifica mi día';
+
+  @override
+  String get planManually => 'Planificar manualmente';
+
+  @override
+  String plannedTasksSuccessfully(int count) {
+    return '¡$count tarea(s) planificada(s) con éxito!';
+  }
+
+  @override
+  String failedToPlanTasks(String error) {
+    return 'Error al planificar tareas: $error';
+  }
+
+  @override
+  String get dragTasksToTimeBlocks =>
+      'Arrastra las tareas a los bloques de tiempo para planificar manualmente';
+
+  @override
+  String get aiSmartPlanner => 'Planificador Inteligente de IA';
+
+  @override
+  String get yourDay => 'Tu día';
+
+  @override
+  String get optimize => 'Optimizar';
+
+  @override
+  String get aiCoachGreeting =>
+      '¡Hola! Soy tu entrenador de productividad con IA. ¿Cómo puedo ayudarte a lograr tus objetivos hoy?';
+
+  @override
+  String get feelingOverwhelmed => 'Me siento abrumado con mis tareas';
+
+  @override
+  String get aiCoachResponse =>
+      'Entiendo. Analicemos las cosas juntos. ¿Cuál es la tarea más importante que necesitas completar hoy?';
+
+  @override
+  String get aiCoachGenericResponse =>
+      '¡Esa es una gran pregunta! Déjame ayudarte con eso...';
+
+  @override
+  String get stayFocused => 'Mantén el enfoque';
+
+  @override
+  String get takeABreak => 'Take a Break';
+
+  @override
+  String get priorityLow => 'Baja';
+
+  @override
+  String get priorityMedium => 'Media';
+
+  @override
+  String get priorityHigh => 'Alta';
+
+  @override
+  String get todaysProgress => 'Progreso de hoy';
+
+  @override
+  String tasksCompleted(int completed, int total) {
+    return '$completed de $total tareas completadas';
+  }
+
+  @override
+  String get aiConversation => 'Conversación con IA';
+
+  @override
+  String get whatShouldIDoNow => '¿Qué debo hacer ahora?';
+
+  @override
+  String get afterBreakMessage =>
+      'Después de eso, toma un descanso de 5 minutos, luego aborda \"Revisar correos\" - es rápido y te dará impulso.';
+
+  @override
+  String get intentionHint =>
+      'ej: Terminar de escribir la introducción, Revisar 3 capítulos, Completar el mockup del diseño...';
+
+  @override
+  String get exampleIntentionText =>
+      'Terminar de escribir la introducción\nRevisar 3 capítulos\nCompletar el mockup del diseño';
+
+  @override
+  String get focus => 'Enfoque';
+
+  @override
+  String get breakMode => 'Descanso';
+
+  @override
+  String get aiCoach => 'Entrenador de IA';
+
+  @override
+  String get online => 'En línea';
+
+  @override
+  String get forgotPasswordTitle => 'Olvidaste tu contraseña';
+
+  @override
+  String get noCompletedTasksYet => 'Aún no hay tareas completadas';
+
+  @override
+  String get noDate => 'Sin fecha';
+
+  @override
+  String get yesterday => 'Ayer';
+
+  @override
+  String get weeklyReport => 'Informe semanal';
+
+  @override
+  String get tasksDone => 'Tareas realizadas';
+
+  @override
+  String get progress => 'Progreso';
+
+  @override
+  String get whatsNext => '¿Qué sigue?';
+
+  @override
+  String get next25Min => 'Próximos 25 min';
+
+  @override
+  String get afterBreak => 'Después del descanso';
+
+  @override
+  String get high => 'Alta';
+
+  @override
+  String get medium => 'Media';
+
+  @override
+  String get low => 'Baja';
 }
