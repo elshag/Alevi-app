@@ -9,7 +9,7 @@ class AppLocalizationsHy extends AppLocalizations {
   AppLocalizationsHy([String locale = 'hy']) : super(locale);
 
   @override
-  String get appTitle => 'MindPilot';
+  String get appTitle => 'Alevi';
 
   @override
   String get home => 'Գլխավոր';
@@ -261,7 +261,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get focusFor25Minutes => 'Կենտրոնացեք 25 րոպե, ապա 5 րոպե հանգստացեք';
 
   @override
-  String get welcomeToMindPilot => 'Բարի գալուստ MindPilot';
+  String get welcomeToMindPilot => 'Բարի գալուստ Alevi';
 
   @override
   String get welcomeDescription =>

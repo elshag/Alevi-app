@@ -124,53 +124,59 @@ class _PlannerScreenState extends State<PlannerScreen> {
                     scrollController: _scrollController,
                     scrollThreshold: 80.0,
                     scrollSpeed: 15.0,
-                    child: SingleChildScrollView(
+                    child: CustomScrollView(
                       controller: _scrollController,
-                      padding: Responsive.horizontalPadding(context),
-                      child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Observer(
-                          builder: (_) {
-                            final unplannedTasks = widget.plannerStore.unplannedTasks;
-                            return Column(
-                              children: [
-                                if (unplannedTasks.isNotEmpty)
-                                  UnplannedTasksBanner(
-                                    unplannedTasks: unplannedTasks,
-                                    taskStore: _taskStore,
-                                    aiPlanningService: _aiPlanningService,
-                                    subscriptionStore: _subscriptionStore,
-                                    onPlanningComplete: () {
-                                      setState(() {});
-                                    },
-                                  ),
-                                if (unplannedTasks.isNotEmpty)
-                                  UnplannedTasksSection(
-                                    tasks: unplannedTasks,
-                                    taskStore: _taskStore,
-                                  ),
-                              ],
-                            );
-                          },
-                        ),
-                        const AiInsightCard(),
-                        Observer(
-                          builder: (_) => Column(
-                            children: widget.plannerStore.schedule
-                                .map(
-                                  (section) => ScheduleSection(
-                                    section: section,
-                                    taskStore: _taskStore,
-                                  ),
-                                )
-                                .toList(),
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      slivers: [
+                        SliverPadding(
+                          padding: Responsive.horizontalPadding(context),
+                          sliver: SliverList(
+                            delegate: SliverChildListDelegate([
+                              Observer(
+                                builder: (_) {
+                                  final unplannedTasks = widget.plannerStore.unplannedTasks;
+                                  return Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      if (unplannedTasks.isNotEmpty)
+                                        UnplannedTasksBanner(
+                                          unplannedTasks: unplannedTasks,
+                                          taskStore: _taskStore,
+                                          aiPlanningService: _aiPlanningService,
+                                          subscriptionStore: _subscriptionStore,
+                                          onPlanningComplete: () {
+                                            setState(() {});
+                                          },
+                                        ),
+                                      if (unplannedTasks.isNotEmpty)
+                                        UnplannedTasksSection(
+                                          tasks: unplannedTasks,
+                                          taskStore: _taskStore,
+                                        ),
+                                    ],
+                                  );
+                                },
+                              ),
+                              const AiInsightCard(),
+                              Observer(
+                                builder: (_) => Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: widget.plannerStore.schedule
+                                      .map(
+                                        (section) => ScheduleSection(
+                                          section: section,
+                                          taskStore: _taskStore,
+                                        ),
+                                      )
+                                      .toList(),
+                                ),
+                              ),
+                              SizedBox(height: Responsive.spacing(context, 100)),
+                            ]),
                           ),
                         ),
-                        SizedBox(height: Responsive.spacing(context, 100)),
                       ],
                     ),
-                  ),
                   ),
                 ),
               ],

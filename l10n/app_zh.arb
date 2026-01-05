@@ -1,6 +1,6 @@
 {
   "@@locale": "zh",
-  "appTitle": "MindPilot",
+  "appTitle": "Alevi",
   "home": "首页",
   "planner": "计划器",
   "coach": "教练",
@@ -87,7 +87,7 @@
   "complete": "完成",
   "timeAboutToExpire": "⏰ 您的时间即将到期！还剩10秒...",
   "focusFor25Minutes": "专注25分钟，然后休息5分钟",
-  "welcomeToMindPilot": "欢迎使用 MindPilot",
+  "welcomeToAlevi": "欢迎使用 Alevi",
   "welcomeDescription": "您的个人生产力伙伴，帮助您保持专注、有条理并实现目标。",
   "focusAchieve": "专注与成就",
   "focusAchieveDescription": "使用我们的专注计时器消除干扰，以深度专注完成最重要的任务。",
@@ -146,7 +146,7 @@
       }
     }
   },
-  "mindpilotCanHelpPlan": "Mindpilot可以帮助您规划您的一天 — 或者您可以手动完成。",
+  "aleviCanHelpPlan": "Alevi可以帮助您规划您的一天 — 或者您可以手动完成。",
   "aiPlanMyDay": "AI规划我的一天",
   "planManually": "手动规划",
   "plannedTasksSuccessfully": "成功规划了{count}个任务！",
@@ -210,6 +210,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "minimumEstimationRequired": "最小估算为10分钟",
+  "estimateRequired": "需要估算",
+  "estimateRequiredMessage": "在开始此任务之前，您需要估算它",
+  "selectEstimate": "选择估算",
+  "customEstimate": "自定义",
+  "minutes": "分钟",
+  "hours": "小时",
+  "setEstimate": "设置估算"
 }
 

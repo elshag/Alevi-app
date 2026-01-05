@@ -9,7 +9,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get appTitle => 'MindPilot';
+  String get appTitle => 'Alevi';
 
   @override
   String get home => 'ホーム';
@@ -252,7 +252,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get focusFor25Minutes => '25分間集中し、その後5分間休憩してください';
 
   @override
-  String get welcomeToMindPilot => 'MindPilotへようこそ';
+  String get welcomeToAlevi => 'Aleviへようこそ';
 
   @override
   String get welcomeDescription => '集中力を持続し、整理整頓し、目標を達成するための個人用生産性コンパニオン。';
@@ -405,8 +405,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get mindpilotCanHelpPlan =>
-      'Mindpilotが1日の計画を手伝うことができます — または手動で行うこともできます。';
+  String get aleviCanHelpPlan => 'Aleviが1日の計画を手伝うことができます — または手動で行うこともできます。';
 
   @override
   String get aiPlanMyDay => 'AIが1日を計画';
@@ -538,4 +537,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get low => '低';
+
+  @override
+  String get minimumEstimationRequired => '最小見積もりは10分です';
+
+  @override
+  String get estimateRequired => '見積もりが必要です';
+
+  @override
+  String get estimateRequiredMessage => 'このタスクを開始する前に見積もりが必要です';
+
+  @override
+  String get selectEstimate => '見積もりを選択';
+
+  @override
+  String get customEstimate => 'カスタム';
+
+  @override
+  String get hours => '時間';
+
+  @override
+  String get setEstimate => '見積もりを設定';
 }

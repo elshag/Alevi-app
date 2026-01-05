@@ -73,7 +73,7 @@ class UnplannedTasksBanner extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 8)),
           Text(
-            context.l10n.mindpilotCanHelpPlan,
+            context.l10n.aleviCanHelpPlan,
             style: context.responsiveTextStyle(
               fontSize: 14,
               color: AppColors.textSecondary,
@@ -213,12 +213,17 @@ class _PlanningButton extends StatelessWidget {
               size: Responsive.iconSize(context, 18),
             ),
             SizedBox(width: Responsive.spacing(context, 8)),
-            Text(
-              label,
-              style: context.responsiveTextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: isPrimary ? Colors.white : AppColors.textPrimary,
+            Flexible(
+              child: Text(
+                label,
+                style: context.responsiveTextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: isPrimary ? Colors.white : AppColors.textPrimary,
+                ),
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                maxLines: 1,
               ),
             ),
           ],

@@ -44,23 +44,31 @@ class WeeklyReportPreview extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 16)),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              _StatItem(
-                label: context.l10n.focusTime,
-                value: '12.5h',
-                icon: CustomIcons.timer,
+              Expanded(
+                child: _StatItem(
+                  label: context.l10n.focusTime,
+                  value: '12.5h',
+                  icon: CustomIcons.timer,
+                ),
               ),
-              _StatItem(
-                label: context.l10n.tasksDone,
-                value: '28',
-                icon: CustomIcons.checkCircle,
+              SizedBox(width: Responsive.spacing(context, 4)),
+              Expanded(
+                child: _StatItem(
+                  label: context.l10n.tasksDone,
+                  value: '28',
+                  icon: CustomIcons.checkCircle,
+                ),
               ),
-              _StatItem(
-                label: context.l10n.progress,
-                value: '+23%',
-                icon: CustomIcons.trendingUp,
-                isPositive: true,
+              SizedBox(width: Responsive.spacing(context, 4)),
+              Expanded(
+                child: _StatItem(
+                  label: context.l10n.progress,
+                  value: '+23%',
+                  icon: CustomIcons.trendingUp,
+                  isPositive: true,
+                ),
               ),
             ],
           ),
@@ -131,28 +139,34 @@ class _StatItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Icon(
           icon,
           color: isPositive ? AppColors.priorityLow : AppColors.primary,
-          size: Responsive.iconSize(context, 24),
+          size: Responsive.iconSize(context, 20),
         ),
-        SizedBox(height: Responsive.spacing(context, 8)),
+        SizedBox(height: Responsive.spacing(context, 6)),
         Text(
           value,
           style: TextStyle(
-            fontSize: Responsive.fontSize(context, 18),
+            fontSize: Responsive.fontSize(context, 16),
             fontWeight: FontWeight.w700,
             color: isPositive ? AppColors.priorityLow : AppColors.textPrimary,
           ),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
-        SizedBox(height: Responsive.spacing(context, 4)),
+        SizedBox(height: Responsive.spacing(context, 2)),
         Text(
           label,
           style: TextStyle(
-            fontSize: Responsive.fontSize(context, 11),
+            fontSize: Responsive.fontSize(context, 10),
             color: AppColors.textSecondary,
           ),
+          textAlign: TextAlign.center,
+          overflow: TextOverflow.ellipsis,
+          maxLines: 2,
         ),
       ],
     );

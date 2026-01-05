@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'MindPilot';
+  String get appTitle => 'Alevi';
 
   @override
   String get home => '首页';
@@ -251,7 +251,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get focusFor25Minutes => '专注25分钟，然后休息5分钟';
 
   @override
-  String get welcomeToMindPilot => '欢迎使用 MindPilot';
+  String get welcomeToAlevi => '欢迎使用 Alevi';
 
   @override
   String get welcomeDescription => '您的个人生产力伙伴，帮助您保持专注、有条理并实现目标。';
@@ -400,7 +400,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mindpilotCanHelpPlan => 'Mindpilot可以帮助您规划您的一天 — 或者您可以手动完成。';
+  String get aleviCanHelpPlan => 'Alevi可以帮助您规划您的一天 — 或者您可以手动完成。';
 
   @override
   String get aiPlanMyDay => 'AI规划我的一天';
@@ -530,4 +530,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get low => '低';
+
+  @override
+  String get minimumEstimationRequired => '最小估算为10分钟';
+
+  @override
+  String get estimateRequired => '需要估算';
+
+  @override
+  String get estimateRequiredMessage => '在开始此任务之前，您需要估算它';
+
+  @override
+  String get selectEstimate => '选择估算';
+
+  @override
+  String get customEstimate => '自定义';
+
+  @override
+  String get hours => '小时';
+
+  @override
+  String get setEstimate => '设置估算';
 }

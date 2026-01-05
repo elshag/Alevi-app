@@ -9,7 +9,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'MindPilot';
+  String get appTitle => 'Alevi';
 
   @override
   String get home => 'Inicio';
@@ -263,7 +263,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Concéntrate durante 25 minutos, luego toma un descanso de 5 minutos';
 
   @override
-  String get welcomeToMindPilot => 'Bienvenido a MindPilot';
+  String get welcomeToAlevi => 'Bienvenido a Alevi';
 
   @override
   String get welcomeDescription =>
@@ -393,7 +393,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get unplannedTasks => 'Tareas no planificadas';
 
   @override
-  String get minutes => 'min';
+  String get minutes => 'minutos';
 
   @override
   String get aiInsight => 'Perspectiva de IA';
@@ -422,8 +422,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get mindpilotCanHelpPlan =>
-      'Mindpilot puede ayudarte a planificar tu día — o puedes hacerlo manualmente.';
+  String get aleviCanHelpPlan =>
+      'Alevi puede ayudarte a planificar tu día — o puedes hacerlo manualmente.';
 
   @override
   String get aiPlanMyDay => 'IA planifica mi día';
@@ -560,4 +560,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get low => 'Baja';
+
+  @override
+  String get minimumEstimationRequired =>
+      'La estimación mínima es de 10 minutos';
+
+  @override
+  String get estimateRequired => 'Estimación requerida';
+
+  @override
+  String get estimateRequiredMessage =>
+      'Necesitas estimar esta tarea antes de comenzarla';
+
+  @override
+  String get selectEstimate => 'Seleccionar estimación';
+
+  @override
+  String get customEstimate => 'Personalizado';
+
+  @override
+  String get hours => 'horas';
+
+  @override
+  String get setEstimate => 'Establecer estimación';
 }

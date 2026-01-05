@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'MindPilot';
+  String get appTitle => 'Alevi';
 
   @override
   String get home => 'الرئيسية';
@@ -257,7 +257,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'ركز لمدة 25 دقيقة، ثم خذ استراحة لمدة 5 دقائق';
 
   @override
-  String get welcomeToMindPilot => 'مرحباً بك في MindPilot';
+  String get welcomeToAlevi => 'مرحباً بك في Alevi';
 
   @override
   String get welcomeDescription =>
@@ -386,7 +386,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unplannedTasks => 'المهام غير المخططة';
 
   @override
-  String get minutes => 'دقيقة';
+  String get minutes => 'دقائق';
 
   @override
   String get aiInsight => 'رؤية الذكاء الاصطناعي';
@@ -414,8 +414,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get mindpilotCanHelpPlan =>
-      'يمكن لـ Mindpilot مساعدتك في تخطيط يومك — أو يمكنك القيام بذلك يدوياً.';
+  String get aleviCanHelpPlan =>
+      'يمكن لـ Alevi مساعدتك في تخطيط يومك — أو يمكنك القيام بذلك يدوياً.';
 
   @override
   String get aiPlanMyDay => 'دع الذكاء الاصطناعي يخطط ليومي';
@@ -551,4 +551,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get low => 'منخفض';
+
+  @override
+  String get minimumEstimationRequired => 'الحد الأدنى للتقدير هو 10 دقائق';
+
+  @override
+  String get estimateRequired => 'التقدير مطلوب';
+
+  @override
+  String get estimateRequiredMessage =>
+      'تحتاج إلى تقدير هذه المهمة قبل البدء بها';
+
+  @override
+  String get selectEstimate => 'اختر التقدير';
+
+  @override
+  String get customEstimate => 'مخصص';
+
+  @override
+  String get hours => 'ساعات';
+
+  @override
+  String get setEstimate => 'تعيين التقدير';
 }

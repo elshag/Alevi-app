@@ -117,15 +117,19 @@ abstract class _TaskStore with Store {
   }
 
   @action
-  Future<void> startTask(String id) async {
+  Future<bool> startTask(String id) async {
     final auth = _authStore.auth;
-    if (auth == null) return;
+    if (auth == null) return false;
     final userId = auth.user.id;
 
     final index = tasks.indexWhere((t) => t.id == id);
     if (index != -1) {
       final task = tasks[index];
       if (task.status != TaskStatus.inProgress && task.status != TaskStatus.completed) {
+        if (task.estimate == null || task.estimate! < 10) {
+          return false;
+        }
+
         final startTime = DateTime.now();
         debugPrint('═══════════════════════════════════════════════════════════');
         debugPrint('Starting task: "${task.title}" at $startTime');
@@ -139,19 +143,21 @@ abstract class _TaskStore with Store {
         );
         try {
           await _taskFirestoreService.updateTask(userId, updatedTask);
-          // Schedule notifications only if task has estimate
           if (updatedTask.estimate != null) {
             await _taskTimerService.scheduleNotificationForTask(updatedTask);
             debugPrint('Task started and notifications scheduled successfully');
           } else {
             debugPrint('Task started without estimate - no notifications scheduled');
           }
+          return true;
         } catch (e) {
           debugPrint('Error starting task: $e');
           errorMessage = 'Failed to start task';
+          return false;
         }
       }
     }
+    return false;
   }
 
   @action

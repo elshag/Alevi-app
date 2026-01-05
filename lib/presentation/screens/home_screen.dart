@@ -15,6 +15,7 @@ import '../widgets/home/progress_card.dart';
 import '../widgets/home/task_item.dart';
 import '../widgets/home/quick_action_card.dart';
 import '../widgets/auth/login_modal.dart';
+import '../widgets/task/task_estimate_modal.dart';
 import '../widgets/custom_icons.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -199,11 +200,29 @@ class _TasksSection extends StatelessWidget {
               }
               return Column(
                 children: tasksToShow
+                    .asMap()
+                    .entries
                     .map(
-                      (task) => TaskItem(
-                        task: task,
-                        onTap: () => taskStore.toggleTask(task.id),
-                        onStart: () => taskStore.startTask(task.id),
+                      (entry) => TaskItem(
+                        task: entry.value,
+                        onTap: () => taskStore.toggleTask(entry.value.id),
+                        onStart: () async {
+                          final success = await taskStore.startTask(entry.value.id);
+                          if (!success && context.mounted) {
+                            showModalBottomSheet(
+                              context: context,
+                              isScrollControlled: true,
+                              backgroundColor: Colors.transparent,
+                              builder: (modalContext) => TaskEstimateModal(
+                                onEstimateSelected: (estimate) async {
+                                  await taskStore.updateTaskEstimate(entry.value.id, estimate);
+                                  await taskStore.startTask(entry.value.id);
+                                },
+                              ),
+                            );
+                          }
+                        },
+                        index: entry.key,
                       ),
                     )
                     .toList(),

@@ -1,6 +1,6 @@
 {
   "@@locale": "ja",
-  "appTitle": "MindPilot",
+  "appTitle": "Alevi",
   "home": "ホーム",
   "planner": "プランナー",
   "coach": "コーチ",
@@ -87,7 +87,7 @@
   "complete": "完了",
   "timeAboutToExpire": "⏰ 時間がまもなく終了します！残り10秒...",
   "focusFor25Minutes": "25分間集中し、その後5分間休憩してください",
-  "welcomeToMindPilot": "MindPilotへようこそ",
+  "welcomeToAlevi": "Aleviへようこそ",
   "welcomeDescription": "集中力を持続し、整理整頓し、目標を達成するための個人用生産性コンパニオン。",
   "focusAchieve": "集中と達成",
   "focusAchieveDescription": "フォーカスタイマーを使用して、気を散らすものを排除し、最も重要なタスクを深い集中力で完了します。",
@@ -146,7 +146,7 @@
       }
     }
   },
-  "mindpilotCanHelpPlan": "Mindpilotが1日の計画を手伝うことができます — または手動で行うこともできます。",
+  "aleviCanHelpPlan": "Aleviが1日の計画を手伝うことができます — または手動で行うこともできます。",
   "aiPlanMyDay": "AIが1日を計画",
   "planManually": "手動で計画",
   "plannedTasksSuccessfully": "{count}つのタスクを正常に計画しました！",
@@ -210,6 +210,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "minimumEstimationRequired": "最小見積もりは10分です",
+  "estimateRequired": "見積もりが必要です",
+  "estimateRequiredMessage": "このタスクを開始する前に見積もりが必要です",
+  "selectEstimate": "見積もりを選択",
+  "customEstimate": "カスタム",
+  "minutes": "分",
+  "hours": "時間",
+  "setEstimate": "見積もりを設定"
 }
 

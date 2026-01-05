@@ -44,40 +44,38 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyA3-5qlS8ewvhm0L2XUU3MCJpE2PzVF_Ss',
-    appId: '1:677720976970:web:69e94339c7404b82c440b3',
-    messagingSenderId: '677720976970',
-    projectId: 'mindpilot-dcfae',
-    authDomain: 'mindpilot-dcfae.firebaseapp.com',
-    storageBucket: 'mindpilot-dcfae.firebasestorage.app',
-    measurementId: 'G-Q64PV21Y7Z',
+    apiKey: 'AIzaSyBlrRbYPRdLHE-hw4dvWiqJG7S35Rr8icg',
+    appId: '1:94595859096:web:YOUR_WEB_APP_ID',
+    messagingSenderId: '94595859096',
+    projectId: 'alevi-f7d60',
+    authDomain: 'alevi-f7d60.firebaseapp.com',
+    storageBucket: 'alevi-f7d60.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAtjhH5KRGDnw56do1H_mLUoWZNA51jsaE',
-    appId: '1:677720976970:android:273a6928a43639a6c440b3',
-    messagingSenderId: '677720976970',
-    projectId: 'mindpilot-dcfae',
-    storageBucket: 'mindpilot-dcfae.firebasestorage.app',
+    apiKey: 'AIzaSyBlrRbYPRdLHE-hw4dvWiqJG7S35Rr8icg',
+    appId: '1:94595859096:android:4c8f5f800c51fd653986ed',
+    messagingSenderId: '94595859096',
+    projectId: 'alevi-f7d60',
+    storageBucket: 'alevi-f7d60.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDYoTEF1Ez77rPGTqeNMCLHPo7tkwdZqK4',
-    appId: '1:677720976970:ios:657a28435ff21930c440b3',
-    messagingSenderId: '677720976970',
-    projectId: 'mindpilot-dcfae',
-    storageBucket: 'mindpilot-dcfae.firebasestorage.app',
-    iosBundleId: 'com.mindpilot.mindpilot',
+    apiKey: 'AIzaSyCdYZdY7qZxDfCPL8Qei7g9puK0XPY6ql4',
+    appId: '1:94595859096:ios:024bb98a0bb3b2083986ed',
+    messagingSenderId: '94595859096',
+    projectId: 'alevi-f7d60',
+    storageBucket: 'alevi-f7d60.firebasestorage.app',
+    iosBundleId: 'com.alevi.alevi',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyA3-5qlS8ewvhm0L2XUU3MCJpE2PzVF_Ss',
-    appId: '1:677720976970:web:dd8c04f16b1c81c4c440b3',
-    messagingSenderId: '677720976970',
-    projectId: 'mindpilot-dcfae',
-    authDomain: 'mindpilot-dcfae.firebaseapp.com',
-    storageBucket: 'mindpilot-dcfae.firebasestorage.app',
-    measurementId: 'G-J8GPF2DB5S',
+    apiKey: 'AIzaSyBlrRbYPRdLHE-hw4dvWiqJG7S35Rr8icg',
+    appId: '1:94595859096:web:YOUR_WINDOWS_APP_ID',
+    messagingSenderId: '94595859096',
+    projectId: 'alevi-f7d60',
+    authDomain: 'alevi-f7d60.firebaseapp.com',
+    storageBucket: 'alevi-f7d60.firebasestorage.app',
   );
-
 }
+

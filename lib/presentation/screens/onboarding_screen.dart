@@ -135,7 +135,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 physics: const BouncingScrollPhysics(),
                 children: [
                   _OnboardingPage(
-                    title: 'Welcome to MindPilot',
+                    title: 'Welcome to Alevi',
                     description:
                         'Your personal productivity companion that helps you stay focused, organized, and achieve your goals.',
                     icon: Icons.rocket_launch,

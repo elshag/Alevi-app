@@ -113,7 +113,7 @@ abstract class AppLocalizations {
   /// Application title
   ///
   /// In en, this message translates to:
-  /// **'MindPilot'**
+  /// **'Alevi'**
   String get appTitle;
 
   /// No description provided for @home.
@@ -593,7 +593,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeToMindPilot.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to MindPilot'**
+  /// **'Welcome to Alevi'**
   String get welcomeToMindPilot;
 
   /// No description provided for @welcomeDescription.

@@ -11,17 +11,23 @@ class VisualPreviewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        return SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const AiConversationPreview(),
-              SizedBox(height: Responsive.spacing(context, 12)),
-              const WhatsNextPreview(),
-              SizedBox(height: Responsive.spacing(context, 12)),
-              const WeeklyReportPreview(),
-            ],
-          ),
+        return Row(
+          children: [
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const AiConversationPreview(),
+                  SizedBox(height: Responsive.spacing(context, 8)),
+                  const WhatsNextPreview(),
+                ],
+              ),
+            ),
+            SizedBox(width: Responsive.spacing(context, 8)),
+            Expanded(
+              child: const WeeklyReportPreview(),
+            ),
+          ],
         );
       },
     );

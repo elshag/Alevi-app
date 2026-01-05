@@ -86,7 +86,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Observer(
       builder: (_) => MaterialApp.router(
-        title: 'MindPilot',
+        title: 'Alevi',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.theme,
         routerConfig: router,

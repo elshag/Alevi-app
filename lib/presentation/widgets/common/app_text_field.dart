@@ -61,6 +61,7 @@ class _AppTextFieldState extends State<AppTextField> {
         ),
       ),
       child: TextField(
+         onTapOutside: (_) => FocusScope.of(context).unfocus(),
         controller: widget.controller,
         maxLines: widget.maxLines,
         enabled: widget.enabled,

@@ -1,6 +1,6 @@
 {
   "@@locale": "hy",
-  "appTitle": "MindPilot",
+  "appTitle": "Alevi",
   "home": "Գլխավոր",
   "planner": "Պլանավորող",
   "coach": "Դաստիարակ",
@@ -87,7 +87,7 @@
   "complete": "Ավարտել",
   "timeAboutToExpire": "⏰ Ձեր ժամանակը շուտով կավարտվի: Մնացել է 10 վայրկյան...",
   "focusFor25Minutes": "Կենտրոնացեք 25 րոպե, ապա 5 րոպե հանգստացեք",
-  "welcomeToMindPilot": "Բարի գալուստ MindPilot",
+  "welcomeToAlevi": "Բարի գալուստ Alevi",
   "welcomeDescription": "Ձեր անձնական արտադրողականության ուղեկիցը, որը օգնում է մնալ կենտրոնացված, կազմակերպված և հասնել ձեր նպատակներին:",
   "focusAchieve": "Կենտրոնացում և նվաճում",
   "focusAchieveDescription": "Օգտագործեք մեր կենտրոնացման ժամանակաչափը՝ ցրվածությունը վերացնելու և ամենակարևոր առաջադրանքները խորը կենտրոնացմամբ ավարտելու համար:",
@@ -146,7 +146,7 @@
       }
     }
   },
-  "mindpilotCanHelpPlan": "Mindpilot-ը կարող է օգնել ձեզ պլանավորել ձեր օրը — կամ դուք կարող եք դա անել ձեռքով:",
+  "aleviCanHelpPlan": "Alevi-ը կարող է օգնել ձեզ պլանավորել ձեր օրը — կամ դուք կարող եք դա անել ձեռքով:",
   "aiPlanMyDay": "AI-ն կպլանավորի իմ օրը",
   "planManually": "Պլանավորել ձեռքով",
   "plannedTasksSuccessfully": "Հաջողությամբ պլանավորվել է {count} առաջադրանք:",
@@ -210,6 +210,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "minimumEstimationRequired": "Նվազագույն գնահատականը 10 րոպե է",
+  "estimateRequired": "Պահանջվում է գնահատական",
+  "estimateRequiredMessage": "Դուք պետք է գնահատեք այս առաջադրանքը նախքան այն սկսելը",
+  "selectEstimate": "Ընտրել գնահատական",
+  "customEstimate": "Պատվերով",
+  "minutes": "րոպե",
+  "hours": "ժամ",
+  "setEstimate": "Սահմանել գնահատական"
 }
 

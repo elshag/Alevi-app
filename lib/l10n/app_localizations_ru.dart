@@ -9,7 +9,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'MindPilot';
+  String get appTitle => 'Alevi';
 
   @override
   String get home => 'Главная';
@@ -261,7 +261,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сфокусируйтесь на 25 минут, затем сделайте 5-минутный перерыв';
 
   @override
-  String get welcomeToMindPilot => 'Добро пожаловать в MindPilot';
+  String get welcomeToAlevi => 'Добро пожаловать в Alevi';
 
   @override
   String get welcomeDescription =>
@@ -391,7 +391,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get unplannedTasks => 'Незапланированные задачи';
 
   @override
-  String get minutes => 'мин';
+  String get minutes => 'минуты';
 
   @override
   String get aiInsight => 'ИИ-инсайт';
@@ -420,8 +420,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get mindpilotCanHelpPlan =>
-      'Mindpilot может помочь вам спланировать день — или вы можете сделать это вручную.';
+  String get aleviCanHelpPlan =>
+      'Alevi может помочь вам спланировать день — или вы можете сделать это вручную.';
 
   @override
   String get aiPlanMyDay => 'ИИ спланирует мой день';
@@ -559,4 +559,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get low => 'Низкий';
+
+  @override
+  String get minimumEstimationRequired =>
+      'Минимальная оценка составляет 10 минут';
+
+  @override
+  String get estimateRequired => 'Требуется оценка';
+
+  @override
+  String get estimateRequiredMessage =>
+      'Вам нужно оценить эту задачу перед её началом';
+
+  @override
+  String get selectEstimate => 'Выбрать оценку';
+
+  @override
+  String get customEstimate => 'Пользовательская';
+
+  @override
+  String get hours => 'часы';
+
+  @override
+  String get setEstimate => 'Установить оценку';
 }

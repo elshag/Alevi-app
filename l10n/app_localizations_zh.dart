@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'MindPilot';
+  String get appTitle => 'Alevi';
 
   @override
   String get home => '首页';
@@ -251,7 +251,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get focusFor25Minutes => '专注25分钟，然后休息5分钟';
 
   @override
-  String get welcomeToMindPilot => '欢迎使用 MindPilot';
+  String get welcomeToMindPilot => '欢迎使用 Alevi';
 
   @override
   String get welcomeDescription => '您的个人生产力伙伴，帮助您保持专注、有条理并实现目标。';

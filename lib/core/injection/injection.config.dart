@@ -9,32 +9,29 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:alevi/core/modules/dio_module.dart' as _i275;
+import 'package:alevi/core/services/ai_planning_service.dart' as _i593;
+import 'package:alevi/core/services/coaching_message_service.dart' as _i820;
+import 'package:alevi/core/services/focus_statistics_service.dart' as _i146;
+import 'package:alevi/core/services/language_service.dart' as _i764;
+import 'package:alevi/core/services/navigation_service.dart' as _i978;
+import 'package:alevi/core/services/onboarding_service.dart' as _i392;
+import 'package:alevi/core/services/paywall_service.dart' as _i350;
+import 'package:alevi/core/services/push_notification_service.dart' as _i284;
+import 'package:alevi/core/services/task_timer_service.dart' as _i516;
+import 'package:alevi/data/datasources/api_service.dart' as _i57;
+import 'package:alevi/data/datasources/focus_firestore_service.dart' as _i53;
+import 'package:alevi/data/datasources/task_firestore_service.dart' as _i303;
+import 'package:alevi/domain/stores/auth_store.dart' as _i505;
+import 'package:alevi/domain/stores/coach_store.dart' as _i258;
+import 'package:alevi/domain/stores/focus_store.dart' as _i84;
+import 'package:alevi/domain/stores/language_store.dart' as _i238;
+import 'package:alevi/domain/stores/planner_store.dart' as _i925;
+import 'package:alevi/domain/stores/subscription_store.dart' as _i974;
+import 'package:alevi/domain/stores/task_store.dart' as _i226;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:mindpilot/core/modules/dio_module.dart' as _i168;
-import 'package:mindpilot/core/services/ai_planning_service.dart' as _i1044;
-import 'package:mindpilot/core/services/coaching_message_service.dart' as _i740;
-import 'package:mindpilot/core/services/focus_statistics_service.dart' as _i212;
-import 'package:mindpilot/core/services/language_service.dart' as _i457;
-import 'package:mindpilot/core/services/navigation_service.dart' as _i796;
-import 'package:mindpilot/core/services/onboarding_service.dart' as _i68;
-import 'package:mindpilot/core/services/paywall_service.dart' as _i584;
-import 'package:mindpilot/core/services/push_notification_service.dart'
-    as _i683;
-import 'package:mindpilot/core/services/task_timer_service.dart' as _i160;
-import 'package:mindpilot/data/datasources/api_service.dart' as _i1039;
-import 'package:mindpilot/data/datasources/focus_firestore_service.dart'
-    as _i447;
-import 'package:mindpilot/data/datasources/task_firestore_service.dart'
-    as _i341;
-import 'package:mindpilot/domain/stores/auth_store.dart' as _i877;
-import 'package:mindpilot/domain/stores/coach_store.dart' as _i234;
-import 'package:mindpilot/domain/stores/focus_store.dart' as _i802;
-import 'package:mindpilot/domain/stores/language_store.dart' as _i919;
-import 'package:mindpilot/domain/stores/planner_store.dart' as _i77;
-import 'package:mindpilot/domain/stores/subscription_store.dart' as _i758;
-import 'package:mindpilot/domain/stores/task_store.dart' as _i560;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -44,67 +41,67 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
-    gh.singleton<_i796.NavigationService>(() => _i796.NavigationService());
-    gh.singleton<_i740.CoachingMessageService>(
-      () => _i740.CoachingMessageService(),
+    gh.singleton<_i978.NavigationService>(() => _i978.NavigationService());
+    gh.singleton<_i820.CoachingMessageService>(
+      () => _i820.CoachingMessageService(),
     );
-    gh.singleton<_i457.LanguageService>(() => _i457.LanguageService());
-    gh.singleton<_i68.OnboardingService>(() => _i68.OnboardingService());
-    gh.singleton<_i341.TaskFirestoreService>(
-      () => _i341.TaskFirestoreService(),
+    gh.singleton<_i764.LanguageService>(() => _i764.LanguageService());
+    gh.singleton<_i392.OnboardingService>(() => _i392.OnboardingService());
+    gh.singleton<_i303.TaskFirestoreService>(
+      () => _i303.TaskFirestoreService(),
     );
-    gh.singleton<_i447.FocusFirestoreService>(
-      () => _i447.FocusFirestoreService(),
+    gh.singleton<_i53.FocusFirestoreService>(
+      () => _i53.FocusFirestoreService(),
     );
-    gh.singleton<_i234.CoachStore>(() => _i234.CoachStore());
-    gh.singleton<_i877.AuthStore>(() => _i877.AuthStore());
-    gh.singleton<_i758.SubscriptionStore>(() => _i758.SubscriptionStore());
+    gh.singleton<_i258.CoachStore>(() => _i258.CoachStore());
+    gh.singleton<_i505.AuthStore>(() => _i505.AuthStore());
+    gh.singleton<_i974.SubscriptionStore>(() => _i974.SubscriptionStore());
     gh.lazySingleton<_i361.Dio>(() => dioModule.dio());
-    gh.lazySingleton<_i1039.ApiService>(
+    gh.singleton<_i284.PushNotificationService>(
+      () => _i284.PushNotificationService(gh<_i820.CoachingMessageService>()),
+    );
+    gh.singleton<_i146.FocusStatisticsService>(
+      () => _i146.FocusStatisticsService(
+        gh<_i53.FocusFirestoreService>(),
+        gh<_i505.AuthStore>(),
+      ),
+    );
+    gh.singleton<_i84.FocusStore>(
+      () => _i84.FocusStore(
+        gh<_i53.FocusFirestoreService>(),
+        gh<_i505.AuthStore>(),
+      ),
+    );
+    gh.singleton<_i593.AiPlanningService>(
+      () => _i593.AiPlanningService(gh<_i974.SubscriptionStore>()),
+    );
+    gh.lazySingleton<_i57.ApiService>(
       () => dioModule.apiService(gh<_i361.Dio>()),
     );
-    gh.singleton<_i683.PushNotificationService>(
-      () => _i683.PushNotificationService(gh<_i740.CoachingMessageService>()),
+    gh.singleton<_i516.TaskTimerService>(
+      () => _i516.TaskTimerService(gh<_i284.PushNotificationService>()),
     );
-    gh.singleton<_i1044.AiPlanningService>(
-      () => _i1044.AiPlanningService(gh<_i758.SubscriptionStore>()),
-    );
-    gh.singleton<_i212.FocusStatisticsService>(
-      () => _i212.FocusStatisticsService(
-        gh<_i447.FocusFirestoreService>(),
-        gh<_i877.AuthStore>(),
+    gh.singleton<_i226.TaskStore>(
+      () => _i226.TaskStore(
+        gh<_i303.TaskFirestoreService>(),
+        gh<_i505.AuthStore>(),
+        gh<_i516.TaskTimerService>(),
       ),
     );
-    gh.singleton<_i802.FocusStore>(
-      () => _i802.FocusStore(
-        gh<_i447.FocusFirestoreService>(),
-        gh<_i877.AuthStore>(),
+    gh.singleton<_i350.PaywallService>(
+      () => _i350.PaywallService(
+        gh<_i978.NavigationService>(),
+        gh<_i974.SubscriptionStore>(),
       ),
     );
-    gh.singleton<_i919.LanguageStore>(
-      () => _i919.LanguageStore(gh<_i457.LanguageService>()),
+    gh.singleton<_i238.LanguageStore>(
+      () => _i238.LanguageStore(gh<_i764.LanguageService>()),
     );
-    gh.singleton<_i584.PaywallService>(
-      () => _i584.PaywallService(
-        gh<_i796.NavigationService>(),
-        gh<_i758.SubscriptionStore>(),
-      ),
-    );
-    gh.singleton<_i160.TaskTimerService>(
-      () => _i160.TaskTimerService(gh<_i683.PushNotificationService>()),
-    );
-    gh.singleton<_i560.TaskStore>(
-      () => _i560.TaskStore(
-        gh<_i341.TaskFirestoreService>(),
-        gh<_i877.AuthStore>(),
-        gh<_i160.TaskTimerService>(),
-      ),
-    );
-    gh.singleton<_i77.PlannerStore>(
-      () => _i77.PlannerStore(gh<_i560.TaskStore>()),
+    gh.singleton<_i925.PlannerStore>(
+      () => _i925.PlannerStore(gh<_i226.TaskStore>()),
     );
     return this;
   }
 }
 
-class _$DioModule extends _i168.DioModule {}
+class _$DioModule extends _i275.DioModule {}

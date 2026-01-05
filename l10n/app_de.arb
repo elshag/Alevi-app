@@ -1,6 +1,6 @@
 {
   "@@locale": "de",
-  "appTitle": "MindPilot",
+  "appTitle": "Alevi",
   "home": "Startseite",
   "planner": "Planer",
   "coach": "Coach",
@@ -87,7 +87,7 @@
   "complete": "Abgeschlossen",
   "timeAboutToExpire": "⏰ Ihre Zeit läuft gleich ab! Noch 10 Sekunden...",
   "focusFor25Minutes": "Konzentrieren Sie sich 25 Minuten lang, dann machen Sie eine 5-minütige Pause",
-  "welcomeToMindPilot": "Willkommen bei MindPilot",
+  "welcomeToAlevi": "Willkommen bei Alevi",
   "welcomeDescription": "Ihr persönlicher Produktivitätsbegleiter, der Ihnen hilft, fokussiert, organisiert zu bleiben und Ihre Ziele zu erreichen.",
   "focusAchieve": "Fokus & Erfolg",
   "focusAchieveDescription": "Verwenden Sie unseren Fokustimer, um Ablenkungen zu eliminieren und Ihre wichtigsten Aufgaben mit tiefer Konzentration zu erledigen.",
@@ -146,7 +146,7 @@
       }
     }
   },
-  "mindpilotCanHelpPlan": "Mindpilot kann Ihnen helfen, Ihren Tag zu planen — oder Sie können es manuell tun.",
+  "aleviCanHelpPlan": "Alevi kann Ihnen helfen, Ihren Tag zu planen — oder Sie können es manuell tun.",
   "aiPlanMyDay": "KI plant meinen Tag",
   "planManually": "Manuell planen",
   "plannedTasksSuccessfully": "{count} Aufgabe(n) erfolgreich geplant!",
@@ -210,6 +210,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "minimumEstimationRequired": "Mindestschätzung beträgt 10 Minuten",
+  "estimateRequired": "Schätzung erforderlich",
+  "estimateRequiredMessage": "Sie müssen diese Aufgabe schätzen, bevor Sie sie starten",
+  "selectEstimate": "Schätzung auswählen",
+  "customEstimate": "Benutzerdefiniert",
+  "minutes": "Minuten",
+  "hours": "Stunden",
+  "setEstimate": "Schätzung festlegen"
 }
 

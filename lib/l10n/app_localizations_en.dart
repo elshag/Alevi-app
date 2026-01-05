@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'MindPilot';
+  String get appTitle => 'Alevi';
 
   @override
   String get home => 'Home';
@@ -258,7 +258,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Focus for 25 minutes, then take a 5-minute break';
 
   @override
-  String get welcomeToMindPilot => 'Welcome to MindPilot';
+  String get welcomeToAlevi => 'Welcome to Alevi';
 
   @override
   String get welcomeDescription =>
@@ -386,7 +386,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unplannedTasks => 'Unplanned Tasks';
 
   @override
-  String get minutes => 'min';
+  String get minutes => 'minutes';
 
   @override
   String get aiInsight => 'AI Insight';
@@ -414,8 +414,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mindpilotCanHelpPlan =>
-      'Mindpilot can help you plan your day — or you can do it manually.';
+  String get aleviCanHelpPlan =>
+      'Alevi can help you plan your day — or you can do it manually.';
 
   @override
   String get aiPlanMyDay => 'AI Plan My Day';
@@ -552,4 +552,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get low => 'Low';
+
+  @override
+  String get minimumEstimationRequired => 'Minimum estimation is 10 minutes';
+
+  @override
+  String get estimateRequired => 'Estimate Required';
+
+  @override
+  String get estimateRequiredMessage =>
+      'You need to estimate this task before starting it';
+
+  @override
+  String get selectEstimate => 'Select Estimate';
+
+  @override
+  String get customEstimate => 'Custom';
+
+  @override
+  String get hours => 'hours';
+
+  @override
+  String get setEstimate => 'Set Estimate';
 }

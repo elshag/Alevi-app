@@ -1,6 +1,6 @@
 {
   "@@locale": "ru",
-  "appTitle": "MindPilot",
+  "appTitle": "Alevi",
   "home": "Главная",
   "planner": "Планировщик",
   "coach": "Тренер",
@@ -87,7 +87,7 @@
   "complete": "Завершить",
   "timeAboutToExpire": "⏰ Ваше время скоро истечет! Осталось 10 секунд...",
   "focusFor25Minutes": "Сфокусируйтесь на 25 минут, затем сделайте 5-минутный перерыв",
-  "welcomeToMindPilot": "Добро пожаловать в MindPilot",
+  "welcomeToAlevi": "Добро пожаловать в Alevi",
   "welcomeDescription": "Ваш личный помощник по продуктивности, который помогает оставаться сосредоточенным, организованным и достигать целей.",
   "focusAchieve": "Фокус и достижения",
   "focusAchieveDescription": "Используйте наш таймер фокуса, чтобы устранить отвлечения и выполнить самые важные задачи с глубокой концентрацией.",
@@ -146,7 +146,7 @@
       }
     }
   },
-  "mindpilotCanHelpPlan": "Mindpilot может помочь вам спланировать день — или вы можете сделать это вручную.",
+  "aleviCanHelpPlan": "Alevi может помочь вам спланировать день — или вы можете сделать это вручную.",
   "aiPlanMyDay": "ИИ спланирует мой день",
   "planManually": "Планировать вручную",
   "plannedTasksSuccessfully": "Успешно запланировано {count} задач!",
@@ -210,6 +210,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "minimumEstimationRequired": "Минимальная оценка составляет 10 минут",
+  "estimateRequired": "Требуется оценка",
+  "estimateRequiredMessage": "Вам нужно оценить эту задачу перед её началом",
+  "selectEstimate": "Выбрать оценку",
+  "customEstimate": "Пользовательская",
+  "minutes": "минуты",
+  "hours": "часы",
+  "setEstimate": "Установить оценку"
 }
 

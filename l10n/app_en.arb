@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "MindPilot",
+  "appTitle": "Alevi",
   "@appTitle": {
     "description": "Application title"
   },
@@ -91,7 +91,7 @@
   "complete": "Complete",
   "timeAboutToExpire": "⏰ Your time is about to expire! 10 seconds remaining...",
   "focusFor25Minutes": "Focus for 25 minutes, then take a 5-minute break",
-  "welcomeToMindPilot": "Welcome to MindPilot",
+  "welcomeToAlevi": "Welcome to Alevi",
   "welcomeDescription": "Your personal productivity companion that helps you stay focused, organized, and achieve your goals.",
   "focusAchieve": "Focus & Achieve",
   "focusAchieveDescription": "Use our focus timer to eliminate distractions and complete your most important tasks with deep concentration.",
@@ -151,7 +151,7 @@
       }
     }
   },
-  "mindpilotCanHelpPlan": "Mindpilot can help you plan your day — or you can do it manually.",
+  "aleviCanHelpPlan": "Alevi can help you plan your day — or you can do it manually.",
   "aiPlanMyDay": "AI Plan My Day",
   "planManually": "Plan Manually",
   "plannedTasksSuccessfully": "Planned {count} task(s) successfully!",
@@ -219,6 +219,14 @@
   "afterBreak": "After break",
   "high": "High",
   "medium": "Medium",
-  "low": "Low"
+  "low": "Low",
+  "minimumEstimationRequired": "Minimum estimation is 10 minutes",
+  "estimateRequired": "Estimate Required",
+  "estimateRequiredMessage": "You need to estimate this task before starting it",
+  "selectEstimate": "Select Estimate",
+  "customEstimate": "Custom",
+  "minutes": "minutes",
+  "hours": "hours",
+  "setEstimate": "Set Estimate"
 }
 

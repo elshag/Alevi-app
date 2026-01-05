@@ -1,26 +1,43 @@
 {
   "project_info": {
-    "project_number": "677720976970",
-    "project_id": "mindpilot-dcfae",
-    "storage_bucket": "mindpilot-dcfae.firebasestorage.app"
+    "project_number": "94595859096",
+    "project_id": "alevi-f7d60",
+    "storage_bucket": "alevi-f7d60.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:677720976970:android:273a6928a43639a6c440b3",
+        "mobilesdk_app_id": "1:94595859096:android:4c8f5f800c51fd653986ed",
         "android_client_info": {
-          "package_name": "com.mindpilot.mindpilot"
+          "package_name": "com.alevi.alevi"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "94595859096-h0jmsq3tbmrnejrru3ks0o4h8phgeukr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyAtjhH5KRGDnw56do1H_mLUoWZNA51jsaE"
+          "current_key": "AIzaSyBlrRbYPRdLHE-hw4dvWiqJG7S35Rr8icg"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "94595859096-h0jmsq3tbmrnejrru3ks0o4h8phgeukr.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "94595859096-9e20vcok2eegtjado3ivc6t87svd2dur.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.alevi.alevi"
+              }
+            }
+          ]
         }
       }
     }

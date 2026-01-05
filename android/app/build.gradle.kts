@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.mindpilot.mindpilot"
+    namespace = "com.alevi.alevi"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.mindpilot.mindpilot"
+        applicationId = "com.alevi.alevi"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

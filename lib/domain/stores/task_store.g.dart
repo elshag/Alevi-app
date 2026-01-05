@@ -139,7 +139,7 @@ mixin _$TaskStore on _TaskStore, Store {
   );
 
   @override
-  Future<void> startTask(String id) {
+  Future<bool> startTask(String id) {
     return _$startTaskAsyncAction.run(() => super.startTask(id));
   }
 

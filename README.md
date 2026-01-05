@@ -1,4 +1,4 @@
-# MindPilot - Flutter App
+# Alevi - Flutter App
 
 A productivity task management app built with Flutter, following Clean Architecture principles and using MobX for state management.
 

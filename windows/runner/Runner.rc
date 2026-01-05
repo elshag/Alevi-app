@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.mindpilot" "\0"
-            VALUE "FileDescription", "mindpilot" "\0"
+            VALUE "CompanyName", "com.alevi" "\0"
+            VALUE "FileDescription", "alevi" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "mindpilot" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2025 com.mindpilot. All rights reserved." "\0"
-            VALUE "OriginalFilename", "mindpilot.exe" "\0"
-            VALUE "ProductName", "mindpilot" "\0"
+            VALUE "InternalName", "alevi" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2025 com.alevi. All rights reserved." "\0"
+            VALUE "OriginalFilename", "alevi.exe" "\0"
+            VALUE "ProductName", "alevi" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

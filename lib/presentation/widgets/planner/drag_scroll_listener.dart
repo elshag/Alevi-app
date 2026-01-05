@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'dart:async';
+import 'package:flutter/material.dart';
 
 class DragScrollListener extends StatefulWidget {
   final Widget child;
@@ -11,8 +11,8 @@ class DragScrollListener extends StatefulWidget {
     super.key,
     required this.child,
     required this.scrollController,
-    this.scrollThreshold = 100.0,
-    this.scrollSpeed = 10.0,
+    this.scrollThreshold = 80.0,
+    this.scrollSpeed = 15.0,
   });
 
   @override
@@ -22,6 +22,7 @@ class DragScrollListener extends StatefulWidget {
 class _DragScrollListenerState extends State<DragScrollListener> {
   Timer? _scrollTimer;
   bool _isDragging = false;
+  bool _pointerDown = false;
 
   @override
   void dispose() {
@@ -29,96 +30,82 @@ class _DragScrollListenerState extends State<DragScrollListener> {
     super.dispose();
   }
 
-  void _startAutoScroll() {
-    if (_scrollTimer?.isActive ?? false) return;
-    
-    _scrollTimer = Timer.periodic(const Duration(milliseconds: 16), (timer) {
-      if (!widget.scrollController.hasClients || !_isDragging) {
-        timer.cancel();
-        return;
-      }
+  void _handlePointerMove(PointerEvent event) {
+    if (!_isDragging || !widget.scrollController.hasClients) {
+      return;
+    }
 
-      final position = widget.scrollController.position;
-      final scrollOffset = position.pixels;
-      final maxScroll = position.maxScrollExtent;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final dragY = event.position.dy;
+    final scrollPosition = widget.scrollController.position;
 
-      // Auto-scroll down if we can
-      if (scrollOffset < maxScroll) {
-        final newOffset = (scrollOffset + widget.scrollSpeed).clamp(0.0, maxScroll);
-        widget.scrollController.jumpTo(newOffset);
-      }
-    });
+    final distanceFromTop = dragY;
+    final distanceFromBottom = screenHeight - dragY;
+
+    double? scrollDelta;
+
+    if (distanceFromTop < widget.scrollThreshold && scrollPosition.pixels > 0) {
+      final speed = (widget.scrollThreshold - distanceFromTop) / widget.scrollThreshold;
+      scrollDelta = -widget.scrollSpeed * speed;
+    } else if (distanceFromBottom < widget.scrollThreshold &&
+        scrollPosition.pixels < scrollPosition.maxScrollExtent) {
+      final speed = (widget.scrollThreshold - distanceFromBottom) / widget.scrollThreshold;
+      scrollDelta = widget.scrollSpeed * speed;
+    }
+
+    if (scrollDelta != null && scrollDelta != 0) {
+      _scrollTimer?.cancel();
+      _scrollTimer = Timer.periodic(const Duration(milliseconds: 16), (timer) {
+        if (!widget.scrollController.hasClients || !_isDragging) {
+          timer.cancel();
+          return;
+        }
+
+        final newPosition = (widget.scrollController.position.pixels + scrollDelta!)
+            .clamp(0.0, widget.scrollController.position.maxScrollExtent);
+
+        if (newPosition != widget.scrollController.position.pixels) {
+          widget.scrollController.jumpTo(newPosition);
+        } else {
+          timer.cancel();
+        }
+      });
+    } else {
+      _scrollTimer?.cancel();
+    }
+
   }
 
-  void _stopAutoScroll() {
+  void _stopDragging() {
     _scrollTimer?.cancel();
-    _scrollTimer = null;
+    _isDragging = false;
+    _pointerDown = false;
   }
 
   @override
   Widget build(BuildContext context) {
-    return NotificationListener<ScrollNotification>(
-      onNotification: (notification) {
-        // Listen for drag start/end
-        if (notification is ScrollStartNotification) {
-          _isDragging = true;
-          _startAutoScroll();
-        } else if (notification is ScrollEndNotification) {
-          _isDragging = false;
-          _stopAutoScroll();
-        }
-        return false;
-      },
-      child: Listener(
-        onPointerMove: (event) {
-          if (!widget.scrollController.hasClients) return;
-
-          final position = widget.scrollController.position;
-          final viewportHeight = position.viewportDimension;
-          final scrollOffset = position.pixels;
-          final maxScroll = position.maxScrollExtent;
-
-          final renderBox = context.findRenderObject() as RenderBox?;
-          if (renderBox == null) return;
-
-          final localPosition = renderBox.globalToLocal(event.position);
-          final pointerY = localPosition.dy;
-
-          final nearTop = pointerY < widget.scrollThreshold && pointerY >= 0;
-          final nearBottom = pointerY > viewportHeight - widget.scrollThreshold && pointerY <= viewportHeight;
-
-          if (nearTop && scrollOffset > 0) {
-            // Scroll up
-            if (!(_scrollTimer?.isActive ?? false)) {
-              _isDragging = true;
-              _startAutoScroll();
-            }
-            final newOffset = (scrollOffset - widget.scrollSpeed * 2).clamp(0.0, maxScroll);
-            widget.scrollController.jumpTo(newOffset);
-          } else if (nearBottom && scrollOffset < maxScroll) {
-            // Scroll down
-            if (!(_scrollTimer?.isActive ?? false)) {
-              _isDragging = true;
-              _startAutoScroll();
-            }
-            final newOffset = (scrollOffset + widget.scrollSpeed * 2).clamp(0.0, maxScroll);
-            widget.scrollController.jumpTo(newOffset);
-          } else {
-            _stopAutoScroll();
-            _isDragging = false;
+    return Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerMove: (event) {
+        // Track pointer movement when dragging (buttons pressed or pointer was down)
+        if (event.buttons != 0 || _pointerDown) {
+          if (!_isDragging) {
+            _isDragging = true;
           }
-        },
-        onPointerUp: (_) {
-          _stopAutoScroll();
-          _isDragging = false;
-        },
-        onPointerCancel: (_) {
-          _stopAutoScroll();
-          _isDragging = false;
-        },
-        child: widget.child,
-      ),
+          _handlePointerMove(event);
+        }
+      },
+      onPointerUp: (_) {
+        _stopDragging();
+      },
+      onPointerCancel: (_) {
+        _stopDragging();
+      },
+      onPointerDown: (_) {
+        // Pointer down - track this for touch devices
+        _pointerDown = true;
+      },
+      child: widget.child,
     );
   }
 }
-

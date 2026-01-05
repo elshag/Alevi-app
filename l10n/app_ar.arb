@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "appTitle": "MindPilot",
+  "appTitle": "Alevi",
   "home": "الرئيسية",
   "planner": "المخطط",
   "coach": "المدرب",
@@ -87,7 +87,7 @@
   "complete": "إكمال",
   "timeAboutToExpire": "⏰ وقتك على وشك الانتهاء! متبقي 10 ثوانٍ...",
   "focusFor25Minutes": "ركز لمدة 25 دقيقة، ثم خذ استراحة لمدة 5 دقائق",
-  "welcomeToMindPilot": "مرحباً بك في MindPilot",
+  "welcomeToAlevi": "مرحباً بك في Alevi",
   "welcomeDescription": "رفيقك الشخصي للإنتاجية الذي يساعدك على البقاء مركزاً ومنظماً وتحقيق أهدافك.",
   "focusAchieve": "التركيز والإنجاز",
   "focusAchieveDescription": "استخدم مؤقت التركيز لدينا للقضاء على المشتتات وإكمال مهامك الأكثر أهمية بتركيز عميق.",
@@ -146,7 +146,7 @@
       }
     }
   },
-  "mindpilotCanHelpPlan": "يمكن لـ Mindpilot مساعدتك في تخطيط يومك — أو يمكنك القيام بذلك يدوياً.",
+  "aleviCanHelpPlan": "يمكن لـ Alevi مساعدتك في تخطيط يومك — أو يمكنك القيام بذلك يدوياً.",
   "aiPlanMyDay": "دع الذكاء الاصطناعي يخطط ليومي",
   "planManually": "التخطيط يدوياً",
   "plannedTasksSuccessfully": "تم تخطيط {count} مهمة بنجاح!",
@@ -210,6 +210,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "minimumEstimationRequired": "الحد الأدنى للتقدير هو 10 دقائق",
+  "estimateRequired": "التقدير مطلوب",
+  "estimateRequiredMessage": "تحتاج إلى تقدير هذه المهمة قبل البدء بها",
+  "selectEstimate": "اختر التقدير",
+  "customEstimate": "مخصص",
+  "minutes": "دقائق",
+  "hours": "ساعات",
+  "setEstimate": "تعيين التقدير"
 }
 

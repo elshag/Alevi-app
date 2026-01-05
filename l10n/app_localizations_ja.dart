@@ -9,7 +9,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get appTitle => 'MindPilot';
+  String get appTitle => 'Alevi';
 
   @override
   String get home => 'ホーム';
@@ -252,7 +252,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get focusFor25Minutes => '25分間集中し、その後5分間休憩してください';
 
   @override
-  String get welcomeToMindPilot => 'MindPilotへようこそ';
+  String get welcomeToMindPilot => 'Aleviへようこそ';
 
   @override
   String get welcomeDescription => '集中力を持続し、整理整頓し、目標を達成するための個人用生産性コンパニオン。';

@@ -46,6 +46,15 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     final timeEstimateText = _timeEstimateController.text.trim();
     if (timeEstimateText.isNotEmpty) {
       estimate = int.tryParse(timeEstimateText);
+      if (estimate != null && estimate < 10) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.minimumEstimationRequired),
+            backgroundColor: AppColors.priorityHigh,
+          ),
+        );
+        return;
+      }
       if (estimate != null && estimate <= 0) estimate = null;
     }
 
@@ -58,7 +67,6 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       status: TaskStatus.todo,
       priority: _priority,
       estimate: estimate,
-      // All other fields default to null/empty as per requirements
     );
 
     await widget.taskStore.addTask(newTask);

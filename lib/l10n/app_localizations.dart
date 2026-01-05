@@ -113,7 +113,7 @@ abstract class AppLocalizations {
   /// Application title
   ///
   /// In en, this message translates to:
-  /// **'MindPilot'**
+  /// **'Alevi'**
   String get appTitle;
 
   /// No description provided for @home.
@@ -590,11 +590,11 @@ abstract class AppLocalizations {
   /// **'Focus for 25 minutes, then take a 5-minute break'**
   String get focusFor25Minutes;
 
-  /// No description provided for @welcomeToMindPilot.
+  /// No description provided for @welcomeToAlevi.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to MindPilot'**
-  String get welcomeToMindPilot;
+  /// **'Welcome to Alevi'**
+  String get welcomeToAlevi;
 
   /// No description provided for @welcomeDescription.
   ///
@@ -839,7 +839,7 @@ abstract class AppLocalizations {
   /// No description provided for @minutes.
   ///
   /// In en, this message translates to:
-  /// **'min'**
+  /// **'minutes'**
   String get minutes;
 
   /// No description provided for @aiInsight.
@@ -884,11 +884,11 @@ abstract class AppLocalizations {
   /// **'You have {count} unplanned task{plural}'**
   String youHaveUnplannedTasks(int count, String plural);
 
-  /// No description provided for @mindpilotCanHelpPlan.
+  /// No description provided for @aleviCanHelpPlan.
   ///
   /// In en, this message translates to:
-  /// **'Mindpilot can help you plan your day — or you can do it manually.'**
-  String get mindpilotCanHelpPlan;
+  /// **'Alevi can help you plan your day — or you can do it manually.'**
+  String get aleviCanHelpPlan;
 
   /// No description provided for @aiPlanMyDay.
   ///
@@ -1135,6 +1135,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Low'**
   String get low;
+
+  /// No description provided for @minimumEstimationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum estimation is 10 minutes'**
+  String get minimumEstimationRequired;
+
+  /// No description provided for @estimateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate Required'**
+  String get estimateRequired;
+
+  /// No description provided for @estimateRequiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to estimate this task before starting it'**
+  String get estimateRequiredMessage;
+
+  /// No description provided for @selectEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Estimate'**
+  String get selectEstimate;
+
+  /// No description provided for @customEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get customEstimate;
+
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get hours;
+
+  /// No description provided for @setEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Estimate'**
+  String get setEstimate;
 }
 
 class _AppLocalizationsDelegate

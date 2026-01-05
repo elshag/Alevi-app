@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindpilot/main.dart';
-import 'package:mindpilot/presentation/navigation/app_router.dart';
-import 'package:mindpilot/core/injection/injection.dart';
-import 'package:mindpilot/domain/stores/language_store.dart';
+import 'package:alevi/main.dart';
+import 'package:alevi/presentation/navigation/app_router.dart';
+import 'package:alevi/core/injection/injection.dart';
+import 'package:alevi/domain/stores/language_store.dart';
 
 void main() {
   testWidgets('App loads successfully', (WidgetTester tester) async {
