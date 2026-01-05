@@ -142,7 +142,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickActions => 'Быстрые действия';
 
   @override
-  String get yourTasks => 'Ваши задачи';
+  String get yourTasks => 'В процессе';
 
   @override
   String get completed => 'Выполнено';
@@ -391,7 +391,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get unplannedTasks => 'Незапланированные задачи';
 
   @override
-  String get minutes => 'минуты';
+  String get min => 'мин';
 
   @override
   String get aiInsight => 'ИИ-инсайт';
@@ -537,7 +537,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get weeklyReport => 'Еженедельный отчет';
 
   @override
-  String get tasksDone => 'Выполненные задачи';
+  String get tasksDone => 'Завершено';
 
   @override
   String get progress => 'Прогресс';
@@ -576,6 +576,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get customEstimate => 'Пользовательская';
+
+  @override
+  String get minutes => 'минуты';
 
   @override
   String get hours => 'часы';

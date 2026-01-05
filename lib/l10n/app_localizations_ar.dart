@@ -142,7 +142,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickActions => 'إجراءات سريعة';
 
   @override
-  String get yourTasks => 'مهامك';
+  String get yourTasks => 'قيد التنفيذ';
 
   @override
   String get completed => 'مكتمل';
@@ -386,7 +386,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unplannedTasks => 'المهام غير المخططة';
 
   @override
-  String get minutes => 'دقائق';
+  String get min => 'دقيقة';
 
   @override
   String get aiInsight => 'رؤية الذكاء الاصطناعي';
@@ -529,7 +529,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get weeklyReport => 'التقرير الأسبوعي';
 
   @override
-  String get tasksDone => 'المهام المنجزة';
+  String get tasksDone => 'منتهي';
 
   @override
   String get progress => 'التقدم';
@@ -567,6 +567,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get customEstimate => 'مخصص';
+
+  @override
+  String get minutes => 'دقائق';
 
   @override
   String get hours => 'ساعات';

@@ -142,7 +142,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickActions => 'Schnellaktionen';
 
   @override
-  String get yourTasks => 'Ihre Aufgaben';
+  String get yourTasks => 'Laufend';
 
   @override
   String get completed => 'Abgeschlossen';
@@ -397,7 +397,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get unplannedTasks => 'Ungeplante Aufgaben';
 
   @override
-  String get minutes => 'Minuten';
+  String get min => 'Min';
 
   @override
   String get aiInsight => 'KI-Einblick';
@@ -543,7 +543,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get weeklyReport => 'Wochenbericht';
 
   @override
-  String get tasksDone => 'Erledigte Aufgaben';
+  String get tasksDone => 'Abgeschlossen';
 
   @override
   String get progress => 'Fortschritt';
@@ -581,6 +581,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get customEstimate => 'Benutzerdefiniert';
+
+  @override
+  String get minutes => 'Minuten';
 
   @override
   String get hours => 'Stunden';

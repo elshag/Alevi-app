@@ -142,7 +142,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get quickActions => 'Արագ գործողություններ';
 
   @override
-  String get yourTasks => 'Ձեր առաջադրանքները';
+  String get yourTasks => 'Ընթացիկ';
 
   @override
   String get completed => 'Ավարտված';
@@ -395,7 +395,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get unplannedTasks => 'Չնախատեսված առաջադրանքներ';
 
   @override
-  String get minutes => 'րոպե';
+  String get min => 'ր';
 
   @override
   String get aiInsight => 'AI-ի պատկերացում';
@@ -540,7 +540,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get weeklyReport => 'Շաբաթական հաշվետվություն';
 
   @override
-  String get tasksDone => 'Կատարված առաջադրանքներ';
+  String get tasksDone => 'Ավարտված';
 
   @override
   String get progress => 'Առաջընթաց';
@@ -578,6 +578,9 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get customEstimate => 'Պատվերով';
+
+  @override
+  String get minutes => 'րոպե';
 
   @override
   String get hours => 'ժամ';

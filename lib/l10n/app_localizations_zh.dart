@@ -140,7 +140,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickActions => '快速操作';
 
   @override
-  String get yourTasks => '您的任务';
+  String get yourTasks => '进行中';
 
   @override
   String get completed => '已完成';
@@ -374,7 +374,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get unplannedTasks => '未计划的任务';
 
   @override
-  String get minutes => '分钟';
+  String get min => '分钟';
 
   @override
   String get aiInsight => 'AI洞察';
@@ -508,7 +508,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyReport => '周报';
 
   @override
-  String get tasksDone => '已完成的任务';
+  String get tasksDone => '已完成';
 
   @override
   String get progress => '进度';
@@ -545,6 +545,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get customEstimate => '自定义';
+
+  @override
+  String get minutes => '分钟';
 
   @override
   String get hours => '小时';

@@ -371,7 +371,7 @@ abstract class AppLocalizations {
   /// No description provided for @yourTasks.
   ///
   /// In en, this message translates to:
-  /// **'Your Tasks'**
+  /// **'Ongoing'**
   String get yourTasks;
 
   /// No description provided for @completed.
@@ -836,11 +836,11 @@ abstract class AppLocalizations {
   /// **'Unplanned Tasks'**
   String get unplannedTasks;
 
-  /// No description provided for @minutes.
+  /// No description provided for @min.
   ///
   /// In en, this message translates to:
-  /// **'minutes'**
-  String get minutes;
+  /// **'min'**
+  String get min;
 
   /// No description provided for @aiInsight.
   ///
@@ -1091,7 +1091,7 @@ abstract class AppLocalizations {
   /// No description provided for @tasksDone.
   ///
   /// In en, this message translates to:
-  /// **'Tasks Done'**
+  /// **'Finished'**
   String get tasksDone;
 
   /// No description provided for @progress.
@@ -1165,6 +1165,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom'**
   String get customEstimate;
+
+  /// No description provided for @minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes'**
+  String get minutes;
 
   /// No description provided for @hours.
   ///

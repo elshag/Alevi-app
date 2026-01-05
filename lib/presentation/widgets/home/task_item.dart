@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../../domain/entities/task.dart';
@@ -12,6 +14,7 @@ class TaskItem extends HookWidget {
   final Task task;
   final VoidCallback onTap;
   final VoidCallback? onStart;
+  final VoidCallback? onComplete;
   final int index;
 
   const TaskItem({
@@ -19,6 +22,7 @@ class TaskItem extends HookWidget {
     required this.task,
     required this.onTap,
     this.onStart,
+    this.onComplete,
     this.index = 0,
   });
 
@@ -30,6 +34,9 @@ class TaskItem extends HookWidget {
     final pressAnimationController = useAnimationController(
       duration: const Duration(milliseconds: 150),
     );
+    final waveAnimationController = useAnimationController(
+      duration: const Duration(seconds: 2),
+    )..repeat();
 
     final scaleAnimation = useMemoized(
       () => Tween<double>(begin: 0.9, end: 1.0).animate(
@@ -59,12 +66,73 @@ class TaskItem extends HookWidget {
       [pressAnimationController],
     );
 
+    final progress = useState<double>(0.0);
+    final hasCompleted = useRef<bool>(false);
+    final isInProgress = task.status == TaskStatus.inProgress && 
+                         task.startedAt != null && 
+                         task.totalTimeMinutes > 0;
+
+    useEffect(() {
+      if (!isInProgress) {
+        progress.value = 0.0; 
+        hasCompleted.value = false;
+        return null;
+      }
+
+      hasCompleted.value = false;
+
+      final now = DateTime.now();
+      final elapsed = now.difference(task.startedAt!).inMinutes;
+      final total = task.totalTimeMinutes;
+      final calculatedProgress = (elapsed / total).clamp(0.0, 1.0);
+      progress.value = calculatedProgress;
+
+      if (calculatedProgress >= 1.0 && onComplete != null && !hasCompleted.value) {
+        hasCompleted.value = true;
+      
+        onComplete!();
+        return null;
+      }
+
+      hasCompleted.value = false;
+
+      final timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        if (task.status != TaskStatus.inProgress || hasCompleted.value) {
+          timer.cancel();
+          return;
+        }
+        final now = DateTime.now();
+        final elapsed = now.difference(task.startedAt!).inMinutes;
+        final total = task.totalTimeMinutes;
+        final calculatedProgress = (elapsed / total).clamp(0.0, 1.0);
+        progress.value = calculatedProgress;
+
+        if (calculatedProgress >= 1.0 && onComplete != null && !hasCompleted.value) {
+          hasCompleted.value = true;
+          timer.cancel();
+          onComplete!();
+        }
+      });
+
+      return () => timer.cancel();
+    }, [isInProgress, task.id, task.status]);
+
     useEffect(() {
       Future.delayed(Duration(milliseconds: index * 50), () {
         enterAnimationController.forward();
       });
       return null;
     }, [index]);
+
+    useEffect(() {
+      if (isInProgress) {
+        waveAnimationController.repeat();
+      } else {
+        waveAnimationController.stop();
+        waveAnimationController.reset();
+      }
+      return null;
+    }, [isInProgress]);
 
     void handleTapDown(TapDownDetails details) {
       pressAnimationController.forward();
@@ -95,7 +163,7 @@ class TaskItem extends HookWidget {
           child: ScaleTransition(
             scale: pressScaleAnimation,
             child: AppCard(
-              padding: EdgeInsets.all(Responsive.spacing(context, 16)),
+              padding: EdgeInsets.zero,
               margin: EdgeInsets.only(bottom: Responsive.spacing(context, 12)),
               borderRadius: Responsive.borderRadius(context, 16),
               backgroundColor: statusInfo.backgroundColor,
@@ -107,163 +175,241 @@ class TaskItem extends HookWidget {
                   spreadRadius: 0,
                 ),
               ],
-              child: Row(
+              child: Stack(
                 children: [
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 300),
-                    transitionBuilder: (child, animation) {
-                      return ScaleTransition(
-                        scale: animation,
-                        child: child,
-                      );
-                    },
-                    child: Container(
-                      key: ValueKey(task.status),
-                      width: Responsive.iconSize(context, 48),
-                      height: Responsive.iconSize(context, 48),
-                      decoration: BoxDecoration(
-                        color: statusInfo.iconBackgroundColor,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        statusInfo.icon,
-                        color: statusInfo.iconColor,
-                        size: Responsive.iconSize(context, 24),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: Responsive.spacing(context, 12)),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  // Main content
+                  Padding(
+                    padding: EdgeInsets.all(Responsive.spacing(context, 16)),
+                    child: Row(
                       children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                task.title,
-                                style: context
-                                    .responsiveTextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w600,
-                                      color: task.completed
-                                          ? AppColors.textSecondary
-                                          : AppColors.textPrimary,
-                                      height: 1.4,
-                                    )
-                                    .copyWith(
-                                      decoration: task.completed
-                                          ? TextDecoration.lineThrough
-                                          : null,
-                                    ),
-                              ),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 300),
+                          transitionBuilder: (child, animation) {
+                            return ScaleTransition(
+                              scale: animation,
+                              child: child,
+                            );
+                          },
+                          child: Container(
+                            key: ValueKey(task.status),
+                            width: Responsive.iconSize(context, 48),
+                            height: Responsive.iconSize(context, 48),
+                            decoration: BoxDecoration(
+                              color: statusInfo.iconBackgroundColor,
+                              shape: BoxShape.circle,
                             ),
-                            if (task.priority == "high" &&
-                                !task.completed)
-                              Container(
-                                margin: EdgeInsets.only(
-                                  left: Responsive.spacing(context, 8),
-                                ),
-                                width: Responsive.spacing(context, 6),
-                                height: Responsive.spacing(context, 6),
-                                decoration: const BoxDecoration(
-                                  color: AppColors.priorityHigh,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                          ],
+                            child: Icon(
+                              statusInfo.icon,
+                              color: statusInfo.iconColor,
+                              size: Responsive.iconSize(context, 24),
+                            ),
+                          ),
                         ),
-                        if (task.status == TaskStatus.inProgress &&
-                            task.startedAt != null)
-                          Padding(
-                            padding: EdgeInsets.only(
-                              top: Responsive.spacing(context, 6),
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  CustomIcons.timer,
-                                  size: Responsive.iconSize(context, 14),
-                                  color: AppColors.primary,
-                                ),
-                                SizedBox(
-                                  width: Responsive.spacing(context, 4),
-                                ),
-                                Text(
-                                  '${task.totalTimeMinutes} min',
-                                  style: context.responsiveTextStyle(
-                                    fontSize: 12,
-                                    color: AppColors.primary,
-                                    fontWeight: FontWeight.w500,
+                        SizedBox(width: Responsive.spacing(context, 12)),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      task.title,
+                                      style: context
+                                          .responsiveTextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w600,
+                                            color: task.completed
+                                                ? AppColors.textSecondary
+                                                : AppColors.textPrimary,
+                                            height: 1.4,
+                                          )
+                                          .copyWith(
+                                            decoration: task.completed
+                                                ? TextDecoration.lineThrough
+                                                : null,
+                                          ),
+                                    ),
+                                  ),
+                                  if (task.priority == "high" &&
+                                      !task.completed)
+                                    Container(
+                                      margin: EdgeInsets.only(
+                                        left: Responsive.spacing(context, 8),
+                                      ),
+                                      width: Responsive.spacing(context, 6),
+                                      height: Responsive.spacing(context, 6),
+                                      decoration: const BoxDecoration(
+                                        color: AppColors.priorityHigh,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              if (task.status == TaskStatus.inProgress &&
+                                  task.startedAt != null)
+                                Padding(
+                                  padding: EdgeInsets.only(
+                                    top: Responsive.spacing(context, 6),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        CustomIcons.timer,
+                                        size: Responsive.iconSize(context, 14),
+                                        color: AppColors.primary,
+                                      ),
+                                      SizedBox(
+                                        width: Responsive.spacing(context, 4),
+                                      ),
+                                      Text(
+                                        '${task.totalTimeMinutes} min',
+                                        style: context.responsiveTextStyle(
+                                          fontSize: 12,
+                                          color: AppColors.primary,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              else if (task.estimate != null &&
+                                  !task.completed)
+                                Padding(
+                                  padding: EdgeInsets.only(
+                                    top: Responsive.spacing(context, 6),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        CustomIcons.clock,
+                                        size: Responsive.iconSize(context, 14),
+                                        color: AppColors.textSecondary,
+                                      ),
+                                      SizedBox(
+                                        width: Responsive.spacing(context, 4),
+                                      ),
+                                      Text(
+                                        '${task.estimate} min',
+                                        style: context.responsiveTextStyle(
+                                          fontSize: 12,
+                                          color: AppColors.textSecondary,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              ],
+                            ],
+                          ),
+                        ),
+                        if (canStart && onStart != null)
+                          GestureDetector(
+                            onTap: onStart,
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              padding: EdgeInsets.all(Responsive.spacing(context, 10)),
+                              decoration: BoxDecoration(
+                                color: AppColors.primary.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(
+                                  Responsive.borderRadius(context, 10),
+                                ),
+                              ),
+                              child: Icon(
+                                CustomIcons.play,
+                                color: AppColors.primary,
+                                size: Responsive.iconSize(context, 20),
+                              ),
                             ),
                           )
-                        else if (task.estimate != null &&
-                            !task.completed)
-                          Padding(
-                            padding: EdgeInsets.only(
-                              top: Responsive.spacing(context, 6),
+                        else if (task.status == TaskStatus.planned)
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: Responsive.spacing(context, 8),
+                              vertical: Responsive.spacing(context, 6),
                             ),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  CustomIcons.clock,
-                                  size: Responsive.iconSize(context, 14),
-                                  color: AppColors.textSecondary,
-                                ),
-                                SizedBox(
-                                  width: Responsive.spacing(context, 4),
-                                ),
-                                Text(
-                                  '${task.estimate} min',
-                                  style: context.responsiveTextStyle(
-                                    fontSize: 12,
-                                    color: AppColors.textSecondary,
-                                  ),
-                                ),
-                              ],
+                            decoration: BoxDecoration(
+                              color: AppColors.primary.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(
+                                Responsive.borderRadius(context, 8),
+                              ),
+                            ),
+                            child: Icon(
+                              CustomIcons.calendar,
+                              color: AppColors.primary,
+                              size: Responsive.iconSize(context, 16),
                             ),
                           ),
                       ],
                     ),
                   ),
-                  if (canStart && onStart != null)
-                    GestureDetector(
-                      onTap: onStart,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        padding: EdgeInsets.all(Responsive.spacing(context, 10)),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(
-                            Responsive.borderRadius(context, 10),
-                          ),
-                        ),
-                        child: Icon(
-                          CustomIcons.play,
-                          color: AppColors.primary,
-                          size: Responsive.iconSize(context, 20),
-                        ),
-                      ),
-                    )
-                  else if (task.status == TaskStatus.planned)
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: Responsive.spacing(context, 8),
-                        vertical: Responsive.spacing(context, 6),
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(
-                          Responsive.borderRadius(context, 8),
-                        ),
-                      ),
-                      child: Icon(
-                        CustomIcons.calendar,
-                        color: AppColors.primary,
-                        size: Responsive.iconSize(context, 16),
+                  // Progress bar for in-progress tasks
+                  if (isInProgress)
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      child: AnimatedBuilder(
+                        animation: progress,
+                        builder: (context, child) {
+                          return ClipRRect(
+                            borderRadius: BorderRadius.only(
+                              bottomLeft: Radius.circular(
+                                Responsive.borderRadius(context, 16),
+                              ),
+                              bottomRight: Radius.circular(
+                                Responsive.borderRadius(context, 16),
+                              ),
+                            ),
+                            child: Stack(
+                              children: [
+                                // Progress bar background
+                                Container(
+                                  height: 4,
+                                  color: AppColors.primary.withOpacity(0.1),
+                                ),
+                                // Progress bar fill with wave overlay
+                                FractionallySizedBox(
+                                  widthFactor: progress.value,
+                                  child: Stack(
+                                    children: [
+                                      Container(
+                                        height: 4,
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              AppColors.primary,
+                                              AppColors.primary.withOpacity(0.8),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      // Wave animation overlay
+                                      AnimatedBuilder(
+                                        animation: waveAnimationController,
+                                        builder: (context, child) {
+                                          return LayoutBuilder(
+                                            builder: (context, constraints) {
+                                              return CustomPaint(
+                                                size: Size(
+                                                  constraints.maxWidth,
+                                                  4,
+                                                ),
+                                                painter: _WavePainter(
+                                                  waveAnimationController.value,
+                                                  AppColors.primary.withOpacity(0.3),
+                                                ),
+                                              );
+                                            },
+                                          );
+                                        },
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
                     ),
                 ],
@@ -335,4 +481,44 @@ class _StatusInfo {
     required this.backgroundColor,
     required this.shadowColor,
   });
+}
+
+class _WavePainter extends CustomPainter {
+  final double animationValue;
+  final Color waveColor;
+
+  _WavePainter(this.animationValue, this.waveColor);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.width == 0) return;
+
+    final paint = Paint()
+      ..color = waveColor
+      ..style = PaintingStyle.fill;
+
+    final path = Path();
+    final waveHeight = 2.0;
+    final waveLength = size.width / 3;
+
+    path.moveTo(0, size.height / 2);
+
+    for (double x = 0; x <= size.width; x += 1) {
+      final y = size.height / 2 +
+          waveHeight *
+              math.sin((x / waveLength + animationValue * 2 * math.pi) * 2 * math.pi);
+      path.lineTo(x, y);
+    }
+
+    path.lineTo(size.width, size.height);
+    path.lineTo(0, size.height);
+    path.close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(_WavePainter oldDelegate) {
+    return oldDelegate.animationValue != animationValue;
+  }
 }

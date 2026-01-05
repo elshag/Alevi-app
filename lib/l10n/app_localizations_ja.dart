@@ -140,7 +140,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quickActions => 'クイックアクション';
 
   @override
-  String get yourTasks => 'あなたのタスク';
+  String get yourTasks => '進行中';
 
   @override
   String get completed => '完了';
@@ -378,7 +378,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get unplannedTasks => '未計画のタスク';
 
   @override
-  String get minutes => '分';
+  String get min => '分';
 
   @override
   String get aiInsight => 'AIインサイト';
@@ -515,7 +515,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weeklyReport => '週次レポート';
 
   @override
-  String get tasksDone => '完了したタスク';
+  String get tasksDone => '完了';
 
   @override
   String get progress => '進捗';
@@ -552,6 +552,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get customEstimate => 'カスタム';
+
+  @override
+  String get minutes => '分';
 
   @override
   String get hours => '時間';

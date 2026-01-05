@@ -101,17 +101,46 @@ abstract class _TaskStore with Store {
     final index = tasks.indexWhere((t) => t.id == id);
     if (index != -1) {
       final task = tasks[index];
+      
+      if (task.status == TaskStatus.completed) {
+        return;
+      }
+      
       final newStatus = task.status == TaskStatus.completed ? TaskStatus.todo : TaskStatus.completed;
       final updatedTask = task.copyWith(status: newStatus);
       try {
         await _taskFirestoreService.updateTask(userId, updatedTask);
-        // Cancel notification if task is completed
         if (updatedTask.status == TaskStatus.completed) {
           await _taskTimerService.cancelNotificationForTask(id);
         }
       } catch (e) {
         debugPrint('Error toggling task: $e');
         errorMessage = 'Failed to update task';
+      }
+    }
+  }
+
+  @action
+  Future<void> completeTask(String id) async {
+    final auth = _authStore.auth;
+    if (auth == null) return;
+    final userId = auth.user.id;
+
+    final index = tasks.indexWhere((t) => t.id == id);
+    if (index != -1) {
+      final task = tasks[index];
+      if (task.status == TaskStatus.completed) {
+        return;
+      }
+      
+      final updatedTask = task.copyWith(status: TaskStatus.completed);
+      try {
+        await _taskFirestoreService.updateTask(userId, updatedTask);
+        await _taskTimerService.cancelNotificationForTask(id);
+        debugPrint('Task "$id" automatically completed');
+      } catch (e) {
+        debugPrint('Error completing task: $e');
+        errorMessage = 'Failed to complete task';
       }
     }
   }

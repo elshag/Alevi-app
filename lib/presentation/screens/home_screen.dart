@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:intl/intl.dart';
 import '../../domain/stores/task_store.dart';
 import '../../domain/stores/auth_store.dart';
+import '../../domain/entities/task_status.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/utils/responsive.dart';
@@ -164,13 +166,15 @@ class _QuickActionsSection extends StatelessWidget {
   }
 }
 
-class _TasksSection extends StatelessWidget {
+class _TasksSection extends HookWidget {
   final TaskStore taskStore;
 
   const _TasksSection({required this.taskStore});
 
   @override
   Widget build(BuildContext context) {
+    final tabController = useTabController(initialLength: 2);
+
     return Padding(
       padding: Responsive.horizontalPadding(context),
       child: Column(
@@ -178,59 +182,164 @@ class _TasksSection extends StatelessWidget {
         children: [
           SectionTitle(title: context.l10n.yourTasks),
           SizedBox(height: Responsive.spacing(context, 16)),
-          Observer(
-            builder: (_) {
-              final tasksToShow = taskStore.tasksForHome;
-              if (tasksToShow.isEmpty) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: Responsive.spacing(context, 24),
-                  ),
-                  child: Center(
-                    child: Text(
-                      context.l10n.noPlannedTasksYet,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 14),
-                        color: AppColors.textSecondary,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                );
-              }
-              return Column(
-                children: tasksToShow
-                    .asMap()
-                    .entries
-                    .map(
-                      (entry) => TaskItem(
-                        task: entry.value,
-                        onTap: () => taskStore.toggleTask(entry.value.id),
-                        onStart: () async {
-                          final success = await taskStore.startTask(entry.value.id);
-                          if (!success && context.mounted) {
-                            showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              backgroundColor: Colors.transparent,
-                              builder: (modalContext) => TaskEstimateModal(
-                                onEstimateSelected: (estimate) async {
-                                  await taskStore.updateTaskEstimate(entry.value.id, estimate);
-                                  await taskStore.startTask(entry.value.id);
-                                },
-                              ),
-                            );
-                          }
-                        },
-                        index: entry.key,
-                      ),
-                    )
-                    .toList(),
-              );
-            },
+          TabBar(
+            controller: tabController,
+            labelColor:  AppColors.primary.withValues(alpha: 0.8),
+            dividerColor: Colors.transparent,
+            unselectedLabelColor: AppColors.textSecondary,
+            indicatorColor: AppColors.primary.withValues(alpha: 0.8),
+            indicatorSize: TabBarIndicatorSize.tab,
+            labelStyle: TextStyle(
+              fontSize: Responsive.fontSize(context, 15),
+              fontWeight: FontWeight.w600,
+            ),
+            unselectedLabelStyle: TextStyle(
+              fontSize: Responsive.fontSize(context, 15),
+              fontWeight: FontWeight.normal,
+            ),
+            tabs: [
+              Tab(text: context.l10n.yourTasks),
+              Tab(text: context.l10n.tasksDone),
+            ],
+          ),
+          SizedBox(height: Responsive.spacing(context, 16)),
+          SizedBox(
+            height: MediaQuery.of(context).size.height * 0.4,
+            child: TabBarView(
+              controller: tabController,
+              children: [
+                _ActiveTasksTab(taskStore: taskStore),
+                _CompletedTasksTab(taskStore: taskStore),
+              ],
+            ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ActiveTasksTab extends StatelessWidget {
+  final TaskStore taskStore;
+
+  const _ActiveTasksTab({required this.taskStore});
+
+  @override
+  Widget build(BuildContext context) {
+    return Observer(
+      builder: (_) {
+        final activeTasks = taskStore.tasks.where((task) =>
+          (task.status == TaskStatus.todo ||
+           task.status == TaskStatus.planned ||
+           task.status == TaskStatus.inProgress) &&
+          !task.isUnplanned
+        ).toList();
+
+        if (activeTasks.isEmpty) {
+          return Padding(
+            padding: EdgeInsets.symmetric(
+              vertical: Responsive.spacing(context, 24),
+            ),
+            child: Center(
+              child: Text(
+                context.l10n.noPlannedTasksYet,
+                style: TextStyle(
+                  fontSize: Responsive.fontSize(context, 14),
+                  color: AppColors.textSecondary,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          );
+        }
+
+        return ListView(
+          shrinkWrap: true,
+          padding: EdgeInsets.zero,
+          physics: const NeverScrollableScrollPhysics(),
+          children: activeTasks
+              .asMap()
+              .entries
+              .map(
+                (entry) => TaskItem(
+                  task: entry.value,
+                  onTap: () => taskStore.toggleTask(entry.value.id),
+                  onStart: () async {
+                    final success = await taskStore.startTask(entry.value.id);
+                    if (!success && context.mounted) {
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (modalContext) => TaskEstimateModal(
+                          onEstimateSelected: (estimate) async {
+                            await taskStore.updateTaskEstimate(entry.value.id, estimate);
+                            await taskStore.startTask(entry.value.id);
+                          },
+                        ),
+                      );
+                    }
+                  },
+                  onComplete: () => taskStore.completeTask(entry.value.id),
+                  index: entry.key,
+                ),
+              )
+              .toList(),
+        );
+      },
+    );
+  }
+}
+
+class _CompletedTasksTab extends StatelessWidget {
+  final TaskStore taskStore;
+
+  const _CompletedTasksTab({required this.taskStore});
+
+  @override
+  Widget build(BuildContext context) {
+    return Observer(
+      builder: (_) {
+        final completedTasks = taskStore.tasks
+            .where((task) => task.status == TaskStatus.completed)
+            .toList();
+
+        if (completedTasks.isEmpty) {
+          return Padding(
+            padding: EdgeInsets.symmetric(
+              vertical: Responsive.spacing(context, 24),
+            ),
+            child: Center(
+              child: Text(
+                context.l10n.noCompletedTasksYet,
+                style: TextStyle(
+                  fontSize: Responsive.fontSize(context, 14),
+                  color: AppColors.textSecondary,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          );
+        }
+
+        return ListView(
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          padding: EdgeInsets.zero,
+          children: completedTasks
+              .asMap()
+              .entries
+              .map(
+                (entry) => TaskItem(
+                  task: entry.value,
+                  onTap: () => taskStore.toggleTask(entry.value.id),
+                  onStart: null,
+                  index: entry.key,
+                ),
+              )
+              .toList(),
+        );
+      },
     );
   }
 }
