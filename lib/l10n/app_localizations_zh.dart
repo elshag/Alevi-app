@@ -164,6 +164,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsComingSoon => '设置即将推出！';
 
   @override
+  String get languages => 'Languages';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get manageNotifications => 'Manage your notification preferences';
+
+  @override
   String get logout => '退出登录';
 
   @override
@@ -456,6 +465,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get priorityHigh => '高';
+
+  @override
+  String get statusTodo => 'To Do';
+
+  @override
+  String get statusPlanned => 'Planned';
+
+  @override
+  String get statusInProgress => 'In Progress';
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String get statusPartial => 'Partial';
 
   @override
   String get todaysProgress => '今日进度';

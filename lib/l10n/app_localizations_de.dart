@@ -166,6 +166,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsComingSoon => 'Einstellungen kommen bald!';
 
   @override
+  String get languages => 'Languages';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get manageNotifications => 'Manage your notification preferences';
+
+  @override
   String get logout => 'Abmelden';
 
   @override
@@ -488,6 +497,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get priorityHigh => 'Hoch';
+
+  @override
+  String get statusTodo => 'To Do';
+
+  @override
+  String get statusPlanned => 'Planned';
+
+  @override
+  String get statusInProgress => 'In Progress';
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String get statusPartial => 'Partial';
 
   @override
   String get todaysProgress => 'Heutiger Fortschritt';

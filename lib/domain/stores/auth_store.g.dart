@@ -135,6 +135,18 @@ mixin _$AuthStore on _AuthStore, Store {
     return _$signOutAsyncAction.run(() => super.signOut());
   }
 
+  late final _$updateNotificationSettingsAsyncAction = AsyncAction(
+    '_AuthStore.updateNotificationSettings',
+    context: context,
+  );
+
+  @override
+  Future<bool> updateNotificationSettings(bool enabled) {
+    return _$updateNotificationSettingsAsyncAction.run(
+      () => super.updateNotificationSettings(enabled),
+    );
+  }
+
   @override
   String toString() {
     return '''

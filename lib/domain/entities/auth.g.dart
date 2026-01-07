@@ -20,10 +20,12 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
   id: json['id'] as String,
   email: json['email'] as String?,
   name: json['name'] as String?,
+  notificationsEnabled: json['notificationsEnabled'] as bool?,
 );
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'id': instance.id,
   'email': instance.email,
   'name': instance.name,
+  'notificationsEnabled': instance.notificationsEnabled,
 };

@@ -6,6 +6,7 @@ import '../../../domain/entities/task.dart';
 import '../../../domain/entities/task_status.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 import '../common/app_card.dart';
@@ -210,40 +211,36 @@ class TaskItem extends HookWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Row(
+                              Text(
+                                task.title,
+                                style: context
+                                    .responsiveTextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                      color: task.completed
+                                          ? AppColors.textSecondary
+                                          : AppColors.textPrimary,
+                                      height: 1.4,
+                                    )
+                                    .copyWith(
+                                      decoration: task.completed
+                                          ? TextDecoration.lineThrough
+                                          : null,
+                                    ),
+                              ),
+                              SizedBox(height: Responsive.spacing(context, 8)),
+                              Wrap(
+                                spacing: Responsive.spacing(context, 8),
+                                runSpacing: Responsive.spacing(context, 6),
                                 children: [
-                                  Expanded(
-                                    child: Text(
-                                      task.title,
-                                      style: context
-                                          .responsiveTextStyle(
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.w600,
-                                            color: task.completed
-                                                ? AppColors.textSecondary
-                                                : AppColors.textPrimary,
-                                            height: 1.4,
-                                          )
-                                          .copyWith(
-                                            decoration: task.completed
-                                                ? TextDecoration.lineThrough
-                                                : null,
-                                          ),
-                                    ),
+                                  _StatusTag(
+                                    status: task.status,
+                                    context: context,
                                   ),
-                                  if (task.priority == "high" &&
-                                      !task.completed)
-                                    Container(
-                                      margin: EdgeInsets.only(
-                                        left: Responsive.spacing(context, 8),
-                                      ),
-                                      width: Responsive.spacing(context, 6),
-                                      height: Responsive.spacing(context, 6),
-                                      decoration: const BoxDecoration(
-                                        color: AppColors.priorityHigh,
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
+                                  _PriorityTag(
+                                    priority: task.priority,
+                                    context: context,
+                                  ),
                                 ],
                               ),
                               if (task.status == TaskStatus.inProgress &&
@@ -480,6 +477,173 @@ class _StatusInfo {
     required this.iconBackgroundColor,
     required this.backgroundColor,
     required this.shadowColor,
+  });
+}
+
+class _StatusTag extends StatelessWidget {
+  final TaskStatus status;
+  final BuildContext context;
+
+  const _StatusTag({
+    required this.status,
+    required this.context,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final statusInfo = _getStatusTagInfo(status, context);
+    
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: Responsive.spacing(context, 8),
+        vertical: Responsive.spacing(context, 4),
+      ),
+      decoration: BoxDecoration(
+        color: statusInfo.backgroundColor,
+        borderRadius: BorderRadius.circular(
+          Responsive.borderRadius(context, 6),
+        ),
+        border: Border.all(
+          color: statusInfo.borderColor,
+          width: 1,
+        ),
+      ),
+      child: Text(
+        statusInfo.text,
+        style: context.responsiveTextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: statusInfo.textColor,
+        ),
+      ),
+    );
+  }
+
+  _TagInfo _getStatusTagInfo(TaskStatus status, BuildContext context) {
+    switch (status) {
+      case TaskStatus.todo:
+        return _TagInfo(
+          text: context.l10n.statusTodo,
+          textColor: AppColors.textSecondary,
+          backgroundColor: AppColors.border,
+          borderColor: AppColors.border,
+        );
+      case TaskStatus.planned:
+        return _TagInfo(
+          text: context.l10n.statusPlanned,
+          textColor: AppColors.primary,
+          backgroundColor: AppColors.primary.withOpacity(0.1),
+          borderColor: AppColors.primary.withOpacity(0.3),
+        );
+      case TaskStatus.inProgress:
+        return _TagInfo(
+          text: context.l10n.statusInProgress,
+          textColor: AppColors.primary,
+          backgroundColor: AppColors.lightBlue,
+          borderColor: AppColors.primary.withOpacity(0.3),
+        );
+      case TaskStatus.completed:
+        return _TagInfo(
+          text: context.l10n.statusCompleted,
+          textColor: AppColors.priorityLow,
+          backgroundColor: AppColors.priorityLow.withOpacity(0.1),
+          borderColor: AppColors.priorityLow.withOpacity(0.3),
+        );
+      case TaskStatus.partial:
+        return _TagInfo(
+          text: context.l10n.statusPartial,
+          textColor: AppColors.priorityMedium,
+          backgroundColor: AppColors.priorityMedium.withOpacity(0.1),
+          borderColor: AppColors.priorityMedium.withOpacity(0.3),
+        );
+    }
+  }
+}
+
+class _PriorityTag extends StatelessWidget {
+  final String priority;
+  final BuildContext context;
+
+  const _PriorityTag({
+    required this.priority,
+    required this.context,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final priorityInfo = _getPriorityTagInfo(priority, context);
+    
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: Responsive.spacing(context, 8),
+        vertical: Responsive.spacing(context, 4),
+      ),
+      decoration: BoxDecoration(
+        color: priorityInfo.backgroundColor,
+        borderRadius: BorderRadius.circular(
+          Responsive.borderRadius(context, 6),
+        ),
+        border: Border.all(
+          color: priorityInfo.borderColor,
+          width: 1,
+        ),
+      ),
+      child: Text(
+        priorityInfo.text,
+        style: context.responsiveTextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: priorityInfo.textColor,
+        ),
+      ),
+    );
+  }
+
+  _TagInfo _getPriorityTagInfo(String priority, BuildContext context) {
+    switch (priority.toLowerCase()) {
+      case 'high':
+        return _TagInfo(
+          text: context.l10n.priorityHigh,
+          textColor: AppColors.priorityHigh,
+          backgroundColor: AppColors.priorityHigh.withOpacity(0.1),
+          borderColor: AppColors.priorityHigh.withOpacity(0.3),
+        );
+      case 'medium':
+        return _TagInfo(
+          text: context.l10n.priorityMedium,
+          textColor: AppColors.priorityMedium,
+          backgroundColor: AppColors.priorityMedium.withOpacity(0.1),
+          borderColor: AppColors.priorityMedium.withOpacity(0.3),
+        );
+      case 'low':
+        return _TagInfo(
+          text: context.l10n.priorityLow,
+          textColor: AppColors.priorityLow,
+          backgroundColor: AppColors.priorityLow.withOpacity(0.1),
+          borderColor: AppColors.priorityLow.withOpacity(0.3),
+        );
+      default:
+        return _TagInfo(
+          text: context.l10n.priorityMedium,
+          textColor: AppColors.priorityMedium,
+          backgroundColor: AppColors.priorityMedium.withOpacity(0.1),
+          borderColor: AppColors.priorityMedium.withOpacity(0.3),
+        );
+    }
+  }
+}
+
+class _TagInfo {
+  final String text;
+  final Color textColor;
+  final Color backgroundColor;
+  final Color borderColor;
+
+  _TagInfo({
+    required this.text,
+    required this.textColor,
+    required this.backgroundColor,
+    required this.borderColor,
   });
 }
 

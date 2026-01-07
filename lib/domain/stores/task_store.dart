@@ -92,33 +92,6 @@ abstract class _TaskStore with Store {
   double get progress =>
       tasks.isEmpty ? 0.0 : (completedCount / tasks.length) * 100;
 
-  @action
-  Future<void> toggleTask(String id) async {
-    final auth = _authStore.auth;
-    if (auth == null) return;
-    final userId = auth.user.id;
-
-    final index = tasks.indexWhere((t) => t.id == id);
-    if (index != -1) {
-      final task = tasks[index];
-      
-      if (task.status == TaskStatus.completed) {
-        return;
-      }
-      
-      final newStatus = task.status == TaskStatus.completed ? TaskStatus.todo : TaskStatus.completed;
-      final updatedTask = task.copyWith(status: newStatus);
-      try {
-        await _taskFirestoreService.updateTask(userId, updatedTask);
-        if (updatedTask.status == TaskStatus.completed) {
-          await _taskTimerService.cancelNotificationForTask(id);
-        }
-      } catch (e) {
-        debugPrint('Error toggling task: $e');
-        errorMessage = 'Failed to update task';
-      }
-    }
-  }
 
   @action
   Future<void> completeTask(String id) async {
@@ -393,7 +366,7 @@ abstract class _TaskStore with Store {
     
     switch (actionId) {
       case 'mark_done':
-        await toggleTask(taskId);
+        await completeTask(taskId);
         break;
       case 'extend_5':
         await extendTaskTime(taskId, 5);

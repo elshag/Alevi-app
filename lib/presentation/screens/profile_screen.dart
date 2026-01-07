@@ -321,6 +321,8 @@ class _MenuSection extends StatelessWidget {
         SizedBox(height: Responsive.spacing(context, 12)),
         _LanguageCard(),
         SizedBox(height: Responsive.spacing(context, 12)),
+        _NotificationCard(authStore: authStore),
+        SizedBox(height: Responsive.spacing(context, 12)),
         _MenuCard(
           icon: CustomIcons.logout,
           title: context.l10n.logout,
@@ -562,7 +564,7 @@ class _LanguageCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.l10n.settings,
+                      context.l10n.languages,
                       style: TextStyle(
                         fontSize: Responsive.fontSize(context, 18),
                         fontWeight: FontWeight.w700,
@@ -650,7 +652,7 @@ class _LanguageSelectorSheet extends StatelessWidget {
                   SizedBox(width: Responsive.spacing(context, 16)),
                   Expanded(
                     child: Text(
-                      context.l10n.settings,
+                      context.l10n.languages,
                       style: TextStyle(
                         fontSize: Responsive.fontSize(context, 24),
                         fontWeight: FontWeight.w700,
@@ -744,6 +746,85 @@ class _LanguageSelectorSheet extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _NotificationCard extends StatelessWidget {
+  final AuthStore authStore;
+
+  const _NotificationCard({required this.authStore});
+
+  @override
+  Widget build(BuildContext context) {
+    return Observer(
+      builder: (_) {
+        final currentAuth = authStore.auth;
+        final notificationsEnabled = currentAuth?.user?.notificationsEnabled ?? true;
+        
+        return Container(
+          padding: EdgeInsets.all(Responsive.spacing(context, 20)),
+          decoration: BoxDecoration(
+            color: AppColors.cardBackground,
+            borderRadius: BorderRadius.circular(
+              Responsive.borderRadius(context, 16),
+            ),
+            border: Border.all(
+              color: AppColors.border,
+              width: 1,
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: EdgeInsets.all(Responsive.spacing(context, 12)),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(
+                    Responsive.borderRadius(context, 12),
+                  ),
+                ),
+                child: Icon(
+                  Icons.notifications_outlined,
+                  size: Responsive.iconSize(context, 24),
+                  color: AppColors.primary,
+                ),
+              ),
+              SizedBox(width: Responsive.spacing(context, 16)),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.l10n.notifications,
+                      style: TextStyle(
+                        fontSize: Responsive.fontSize(context, 18),
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    SizedBox(height: Responsive.spacing(context, 4)),
+                    Text(
+                      context.l10n.manageNotifications,
+                      style: TextStyle(
+                        fontSize: Responsive.fontSize(context, 14),
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Switch(
+                value: notificationsEnabled,
+                onChanged: (value) async {
+                  await authStore.updateNotificationSettings(value);
+                },
+                activeColor: AppColors.primary,
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

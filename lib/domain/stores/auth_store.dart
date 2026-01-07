@@ -59,6 +59,7 @@ abstract class _AuthStore with Store {
   Future<void> _loadUserData(firebase_auth.User firebaseUser) async {
     String? jwt;
     String? name;
+    bool? notificationsEnabled;
     
     try {
       try {
@@ -85,15 +86,23 @@ abstract class _AuthStore with Store {
         } else {
           name = firebaseUser.displayName;
         }
+
+        if (userData != null && userData['notificationsEnabled'] != null) {
+          notificationsEnabled = userData['notificationsEnabled'] as bool?;
+        } else {
+          notificationsEnabled = true; // Default to true
+        }
       } catch (e) {
         debugPrint('Error loading Firestore user data: $e');
         name = firebaseUser.displayName;
+        notificationsEnabled = true; // Default to true
       }
 
       final user = User(
         id: firebaseUser.uid,
         email: firebaseUser.email,
         name: name ?? firebaseUser.displayName,
+        notificationsEnabled: notificationsEnabled ?? true,
       );
 
       auth = Auth(jwt: jwt ?? '', user: user);
@@ -105,6 +114,7 @@ abstract class _AuthStore with Store {
         id: firebaseUser.uid,
         email: firebaseUser.email,
         name: firebaseUser.displayName,
+        notificationsEnabled: true, // Default to true
       );
 
       try {
@@ -163,6 +173,7 @@ abstract class _AuthStore with Store {
         await _firestore.collection('users').doc(userCredential.user!.uid).set({
           'name': name.trim(),
           'email': email.trim(),
+          'notificationsEnabled': true,
           'createdAt': FieldValue.serverTimestamp(),
         });
 
@@ -208,6 +219,37 @@ abstract class _AuthStore with Store {
       auth = null;
     } catch (e) {
       auth = null;
+    }
+  }
+
+  @action
+  Future<bool> updateNotificationSettings(bool enabled) async {
+    try {
+      final currentAuth = auth;
+      if (currentAuth == null) return false;
+      
+      final currentUser = currentAuth.user;
+      if (currentUser == null) {
+        return false;
+      }
+      
+      await _firestore
+          .collection('users')
+          .doc(currentUser.id)
+          .update({'notificationsEnabled': enabled});
+
+      final updatedUser = User(
+        id: currentUser.id,
+        email: currentUser.email,
+        name: currentUser.name,
+        notificationsEnabled: enabled,
+      );
+      auth = Auth(jwt: currentAuth.jwt, user: updatedUser);
+      
+      return true;
+    } catch (e) {
+      debugPrint('Error updating notification settings: $e');
+      return false;
     }
   }
 

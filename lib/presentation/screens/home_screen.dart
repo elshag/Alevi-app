@@ -180,7 +180,7 @@ class _TasksSection extends HookWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionTitle(title: context.l10n.yourTasks),
+          SectionTitle(title: context.l10n.today),
           SizedBox(height: Responsive.spacing(context, 16)),
           TabBar(
             controller: tabController,
@@ -263,7 +263,7 @@ class _ActiveTasksTab extends StatelessWidget {
               .map(
                 (entry) => TaskItem(
                   task: entry.value,
-                  onTap: () => taskStore.toggleTask(entry.value.id),
+                  onTap: () {},
                   onStart: () async {
                     final success = await taskStore.startTask(entry.value.id);
                     if (!success && context.mounted) {
@@ -332,7 +332,7 @@ class _CompletedTasksTab extends StatelessWidget {
               .map(
                 (entry) => TaskItem(
                   task: entry.value,
-                  onTap: () => taskStore.toggleTask(entry.value.id),
+                  onTap: () {},
                   onStart: null,
                   index: entry.key,
                 ),

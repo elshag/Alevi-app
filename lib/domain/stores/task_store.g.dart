@@ -123,14 +123,14 @@ mixin _$TaskStore on _TaskStore, Store {
     });
   }
 
-  late final _$toggleTaskAsyncAction = AsyncAction(
-    '_TaskStore.toggleTask',
+  late final _$completeTaskAsyncAction = AsyncAction(
+    '_TaskStore.completeTask',
     context: context,
   );
 
   @override
-  Future<void> toggleTask(String id) {
-    return _$toggleTaskAsyncAction.run(() => super.toggleTask(id));
+  Future<void> completeTask(String id) {
+    return _$completeTaskAsyncAction.run(() => super.completeTask(id));
   }
 
   late final _$startTaskAsyncAction = AsyncAction(

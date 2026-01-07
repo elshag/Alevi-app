@@ -25,7 +25,6 @@ class LanguageService {
       Locale('en'),
       Locale('ru'),
       Locale('hy'),
-      Locale('ar'),
       Locale('zh'),
       Locale('ja'),
       Locale('es'),
@@ -41,8 +40,6 @@ class LanguageService {
         return 'Русский';
       case 'hy':
         return 'Հայերեն';
-      case 'ar':
-        return 'العربية';
       case 'zh':
         return '中文';
       case 'ja':
