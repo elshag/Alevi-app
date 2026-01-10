@@ -60,6 +60,9 @@ abstract class _AuthStore with Store {
     String? jwt;
     String? name;
     bool? notificationsEnabled;
+    int? dayStartTime;
+    int? dayEndTime;
+    int? dailyEstimate;
     
     try {
       try {
@@ -90,12 +93,24 @@ abstract class _AuthStore with Store {
         if (userData != null && userData['notificationsEnabled'] != null) {
           notificationsEnabled = userData['notificationsEnabled'] as bool?;
         } else {
-          notificationsEnabled = true; // Default to true
+          notificationsEnabled = true;
+        }
+
+        if (userData != null && userData['dayStartTime'] != null) {
+          dayStartTime = userData['dayStartTime'] as int?;
+        }
+
+        if (userData != null && userData['dayEndTime'] != null) {
+          dayEndTime = userData['dayEndTime'] as int?;
+        }
+
+        if (userData != null && userData['dailyEstimate'] != null) {
+          dailyEstimate = userData['dailyEstimate'] as int?;
         }
       } catch (e) {
         debugPrint('Error loading Firestore user data: $e');
         name = firebaseUser.displayName;
-        notificationsEnabled = true; // Default to true
+        notificationsEnabled = true;
       }
 
       final user = User(
@@ -103,6 +118,9 @@ abstract class _AuthStore with Store {
         email: firebaseUser.email,
         name: name ?? firebaseUser.displayName,
         notificationsEnabled: notificationsEnabled ?? true,
+        dayStartTime: dayStartTime,
+        dayEndTime: dayEndTime,
+        dailyEstimate: dailyEstimate,
       );
 
       auth = Auth(jwt: jwt ?? '', user: user);
@@ -114,7 +132,7 @@ abstract class _AuthStore with Store {
         id: firebaseUser.uid,
         email: firebaseUser.email,
         name: firebaseUser.displayName,
-        notificationsEnabled: true, // Default to true
+        notificationsEnabled: true,
       );
 
       try {
@@ -229,9 +247,6 @@ abstract class _AuthStore with Store {
       if (currentAuth == null) return false;
       
       final currentUser = currentAuth.user;
-      if (currentUser == null) {
-        return false;
-      }
       
       await _firestore
           .collection('users')
@@ -243,6 +258,9 @@ abstract class _AuthStore with Store {
         email: currentUser.email,
         name: currentUser.name,
         notificationsEnabled: enabled,
+        dayStartTime: currentUser.dayStartTime,
+        dayEndTime: currentUser.dayEndTime,
+        dailyEstimate: currentUser.dailyEstimate,
       );
       auth = Auth(jwt: currentAuth.jwt, user: updatedUser);
       
@@ -251,6 +269,50 @@ abstract class _AuthStore with Store {
       debugPrint('Error updating notification settings: $e');
       return false;
     }
+  }
+
+  @action
+  Future<bool> updateDayRange(int dayStartTime, int dayEndTime, int dailyEstimate) async {
+    try {
+      final currentAuth = auth;
+      if (currentAuth == null) return false;
+      
+      final currentUser = currentAuth.user;
+      
+      await _firestore
+          .collection('users')
+          .doc(currentUser.id)
+          .update({
+            'dayStartTime': dayStartTime,
+            'dayEndTime': dayEndTime,
+            'dailyEstimate': dailyEstimate,
+            'updatedAt': FieldValue.serverTimestamp(),
+          });
+
+      final updatedUser = User(
+        id: currentUser.id,
+        email: currentUser.email,
+        name: currentUser.name,
+        notificationsEnabled: currentUser.notificationsEnabled,
+        dayStartTime: dayStartTime,
+        dayEndTime: dayEndTime,
+        dailyEstimate: dailyEstimate,
+      );
+      auth = Auth(jwt: currentAuth.jwt, user: updatedUser);
+      
+      return true;
+    } catch (e) {
+      debugPrint('Error updating day range: $e');
+      return false;
+    }
+  }
+
+  @computed
+  bool get hasDayRangeConfigured {
+    final currentUser = auth?.user;
+    return currentUser?.dayStartTime != null && 
+           currentUser?.dayEndTime != null && 
+           currentUser?.dailyEstimate != null;
   }
 
   String _getFirebaseErrorMessage(String code, [String? message]) {

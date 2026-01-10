@@ -52,6 +52,11 @@ class ProfileScreen extends StatelessWidget {
                         totalTasks: totalTasks,
                       ),
                       SizedBox(height: Responsive.spacing(context, 24)),
+                      _DayRangeSection(
+                        authStore: authStore,
+                        navigationService: navigationService,
+                      ),
+                      SizedBox(height: Responsive.spacing(context, 24)),
                       _MenuSection(
                         navigationService: navigationService,
                         authStore: authStore,
@@ -746,6 +751,198 @@ class _LanguageSelectorSheet extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _DayRangeSection extends StatelessWidget {
+  final AuthStore authStore;
+  final NavigationService navigationService;
+
+  const _DayRangeSection({
+    required this.authStore,
+    required this.navigationService,
+  });
+
+  String _formatTime(int? minutes) {
+    if (minutes == null) return '';
+    final hour = minutes ~/ 60;
+    final minute = minutes % 60;
+    final period = hour >= 12 ? 'PM' : 'AM';
+    final displayHour = hour > 12 ? hour - 12 : (hour == 0 ? 12 : hour);
+    final minuteStr = minute.toString().padLeft(2, '0');
+    return '$displayHour:$minuteStr $period';
+  }
+
+  String _formatEstimate(int? minutes) {
+    if (minutes == null) return '';
+    final hours = minutes ~/ 60;
+    return hours == 1 ? '$hours hour' : '$hours hours';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Observer(
+      builder: (_) {
+        final user = authStore.auth?.user;
+        final dayStartTime = user?.dayStartTime;
+        final dayEndTime = user?.dayEndTime;
+        final dailyEstimate = user?.dailyEstimate;
+
+        return Container(
+          padding: EdgeInsets.all(Responsive.spacing(context, 20)),
+          decoration: BoxDecoration(
+            color: AppColors.cardBackground,
+            borderRadius: BorderRadius.circular(
+              Responsive.borderRadius(context, 16),
+            ),
+            border: Border.all(
+              color: AppColors.border,
+              width: 1,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(Responsive.spacing(context, 12)),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(
+                        Responsive.borderRadius(context, 12),
+                      ),
+                    ),
+                    child: Icon(
+                      Icons.schedule,
+                      size: Responsive.iconSize(context, 24),
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  SizedBox(width: Responsive.spacing(context, 16)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.l10n.dayRange,
+                          style: TextStyle(
+                            fontSize: Responsive.fontSize(context, 18),
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        SizedBox(height: Responsive.spacing(context, 4)),
+                        Text(
+                          context.l10n.editDayRange,
+                          style: TextStyle(
+                            fontSize: Responsive.fontSize(context, 14),
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      navigationService.push(AppRoutes.dayRangeSetup);
+                    },
+                    icon: Icon(
+                      Icons.edit,
+                      size: Responsive.iconSize(context, 20),
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
+              ),
+              if (dayStartTime != null && dayEndTime != null && dailyEstimate != null) ...[
+                SizedBox(height: Responsive.spacing(context, 20)),
+                Divider(color: AppColors.border),
+                SizedBox(height: Responsive.spacing(context, 16)),
+                _DayRangeInfoItem(
+                  label: context.l10n.dayStartTime,
+                  value: _formatTime(dayStartTime),
+                ),
+                SizedBox(height: Responsive.spacing(context, 12)),
+                _DayRangeInfoItem(
+                  label: context.l10n.dayEndTime,
+                  value: _formatTime(dayEndTime),
+                ),
+                SizedBox(height: Responsive.spacing(context, 12)),
+                _DayRangeInfoItem(
+                  label: context.l10n.dailyEstimate,
+                  value: _formatEstimate(dailyEstimate),
+                ),
+              ] else ...[
+                SizedBox(height: Responsive.spacing(context, 16)),
+                Container(
+                  padding: EdgeInsets.all(Responsive.spacing(context, 16)),
+                  decoration: BoxDecoration(
+                    color: AppColors.background,
+                    borderRadius: BorderRadius.circular(
+                      Responsive.borderRadius(context, 12),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.info_outline,
+                        size: Responsive.iconSize(context, 20),
+                        color: AppColors.textSecondary,
+                      ),
+                      SizedBox(width: Responsive.spacing(context, 12)),
+                      Expanded(
+                        child: Text(
+                          context.l10n.dayRangeNotSet,
+                          style: TextStyle(
+                            fontSize: Responsive.fontSize(context, 14),
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _DayRangeInfoItem extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _DayRangeInfoItem({
+    required this.label,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: Responsive.fontSize(context, 14),
+            color: AppColors.textSecondary,
+          ),
+        ),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: Responsive.fontSize(context, 14),
+            fontWeight: FontWeight.w600,
+            color: AppColors.textPrimary,
+          ),
+        ),
+      ],
     );
   }
 }

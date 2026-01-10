@@ -609,4 +609,53 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get setEstimate => 'Установить оценку';
+
+  @override
+  String get dayRange => 'Day Range';
+
+  @override
+  String get setYourDayRange => 'Set Your Day Range';
+
+  @override
+  String get dayRangeDescription =>
+      'Configure when your working day starts and ends, and your daily estimate';
+
+  @override
+  String get dayStartTime => 'Day Start Time';
+
+  @override
+  String get dayEndTime => 'Day End Time';
+
+  @override
+  String get dailyEstimate => 'Daily Estimate';
+
+  @override
+  String get dailyEstimateDescription =>
+      'How many minutes do you estimate working per day?';
+
+  @override
+  String get editDayRange => 'Edit Day Range';
+
+  @override
+  String get saveDayRange => 'Save Day Range';
+
+  @override
+  String get dayRangeSaved => 'Day range saved successfully';
+
+  @override
+  String get dayRangeNotSet => 'Not set';
+
+  @override
+  String get activeHoursCardTitle =>
+      'Want Alevi to understand your day better?';
+
+  @override
+  String get activeHoursCardMessage =>
+      'Set your active hours (takes 10 seconds).';
+
+  @override
+  String get setActiveHours => 'Set active hours';
+
+  @override
+  String get notNow => 'Not now';
 }

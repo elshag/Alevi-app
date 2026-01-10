@@ -4,6 +4,7 @@ import '../../domain/stores/auth_store.dart';
 import '../../core/utils/localization_extension.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
+import '../../core/services/active_hours_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/constants/app_routes.dart';
 import '../../core/services/onboarding_service.dart';
@@ -26,6 +27,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _authStore = getIt<AuthStore>();
   final _navigationService = getIt<NavigationService>();
   final _onboardingService = getIt<OnboardingService>();
+  final _activeHoursService = getIt<ActiveHoursService>();
   bool _obscurePassword = true;
 
   @override
@@ -44,6 +46,12 @@ class _LoginScreenState extends State<LoginScreen> {
     );
 
     if (success && mounted) {
+      if (_authStore.auth != null) {
+        await _activeHoursService.resetActiveHoursCardDismissalForUser(
+          _authStore.auth!.user.id,
+        );
+      }
+      
       final isOnboardingCompleted = await _onboardingService.isOnboardingCompleted();
       if (!isOnboardingCompleted) {
         _navigationService.pop();

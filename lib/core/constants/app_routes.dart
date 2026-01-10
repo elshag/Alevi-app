@@ -15,6 +15,7 @@ class AppRoutes {
   static const String paywall = '/paywall';
   static const String focusIntention = '/focus-intention';
   static const String focusReflection = '/focus-reflection';
+  static const String dayRangeSetup = '/day-range-setup';
 
   static const String initial = home;
 }

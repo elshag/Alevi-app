@@ -19,9 +19,40 @@ class User {
   final String? email;
   final String? name;
   final bool? notificationsEnabled;
+  final int? dayStartTime;
+  final int? dayEndTime;
+  final int? dailyEstimate;
 
-  User({required this.id, this.email, this.name, this.notificationsEnabled});
+  User({
+    required this.id,
+    this.email,
+    this.name,
+    this.notificationsEnabled,
+    this.dayStartTime,
+    this.dayEndTime,
+    this.dailyEstimate,
+  });
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
   Map<String, dynamic> toJson() => _$UserToJson(this);
+
+  User copyWith({
+    String? id,
+    String? email,
+    String? name,
+    bool? notificationsEnabled,
+    int? dayStartTime,
+    int? dayEndTime,
+    int? dailyEstimate,
+  }) {
+    return User(
+      id: id ?? this.id,
+      email: email ?? this.email,
+      name: name ?? this.name,
+      notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
+      dayStartTime: dayStartTime ?? this.dayStartTime,
+      dayEndTime: dayEndTime ?? this.dayEndTime,
+      dailyEstimate: dailyEstimate ?? this.dailyEstimate,
+    );
+  }
 }

@@ -1229,6 +1229,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set Estimate'**
   String get setEstimate;
+
+  /// No description provided for @dayRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Day Range'**
+  String get dayRange;
+
+  /// No description provided for @setYourDayRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Your Day Range'**
+  String get setYourDayRange;
+
+  /// No description provided for @dayRangeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure when your working day starts and ends, and your daily estimate'**
+  String get dayRangeDescription;
+
+  /// No description provided for @dayStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Day Start Time'**
+  String get dayStartTime;
+
+  /// No description provided for @dayEndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Day End Time'**
+  String get dayEndTime;
+
+  /// No description provided for @dailyEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Estimate'**
+  String get dailyEstimate;
+
+  /// No description provided for @dailyEstimateDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How many minutes do you estimate working per day?'**
+  String get dailyEstimateDescription;
+
+  /// No description provided for @editDayRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Day Range'**
+  String get editDayRange;
+
+  /// No description provided for @saveDayRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Day Range'**
+  String get saveDayRange;
+
+  /// No description provided for @dayRangeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Day range saved successfully'**
+  String get dayRangeSaved;
+
+  /// No description provided for @dayRangeNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get dayRangeNotSet;
+
+  /// No description provided for @activeHoursCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Want Alevi to understand your day better?'**
+  String get activeHoursCardTitle;
+
+  /// No description provided for @activeHoursCardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your active hours (takes 10 seconds).'**
+  String get activeHoursCardMessage;
+
+  /// No description provided for @setActiveHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Set active hours'**
+  String get setActiveHours;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
 }
 
 class _AppLocalizationsDelegate

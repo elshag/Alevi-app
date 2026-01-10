@@ -10,6 +10,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:alevi/core/modules/dio_module.dart' as _i275;
+import 'package:alevi/core/services/active_hours_service.dart' as _i670;
 import 'package:alevi/core/services/ai_planning_service.dart' as _i593;
 import 'package:alevi/core/services/coaching_message_service.dart' as _i820;
 import 'package:alevi/core/services/focus_statistics_service.dart' as _i146;
@@ -24,6 +25,7 @@ import 'package:alevi/data/datasources/focus_firestore_service.dart' as _i53;
 import 'package:alevi/data/datasources/task_firestore_service.dart' as _i303;
 import 'package:alevi/domain/stores/auth_store.dart' as _i505;
 import 'package:alevi/domain/stores/coach_store.dart' as _i258;
+import 'package:alevi/domain/stores/day_range_store.dart' as _i982;
 import 'package:alevi/domain/stores/focus_store.dart' as _i84;
 import 'package:alevi/domain/stores/language_store.dart' as _i238;
 import 'package:alevi/domain/stores/planner_store.dart' as _i925;
@@ -56,6 +58,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i258.CoachStore>(() => _i258.CoachStore());
     gh.singleton<_i505.AuthStore>(() => _i505.AuthStore());
     gh.singleton<_i974.SubscriptionStore>(() => _i974.SubscriptionStore());
+    gh.singleton<_i670.ActiveHoursService>(() => _i670.ActiveHoursService());
     gh.lazySingleton<_i361.Dio>(() => dioModule.dio());
     gh.singleton<_i284.PushNotificationService>(
       () => _i284.PushNotificationService(gh<_i820.CoachingMessageService>()),
@@ -93,6 +96,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i978.NavigationService>(),
         gh<_i974.SubscriptionStore>(),
       ),
+    );
+    gh.singleton<_i982.DayRangeStore>(
+      () => _i982.DayRangeStore(gh<_i505.AuthStore>()),
     );
     gh.singleton<_i238.LanguageStore>(
       () => _i238.LanguageStore(gh<_i764.LanguageService>()),

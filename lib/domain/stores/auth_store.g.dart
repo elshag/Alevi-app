@@ -16,6 +16,14 @@ mixin _$AuthStore on _AuthStore, Store {
     () => super.isAuthenticated,
     name: '_AuthStore.isAuthenticated',
   )).value;
+  Computed<bool>? _$hasDayRangeConfiguredComputed;
+
+  @override
+  bool get hasDayRangeConfigured =>
+      (_$hasDayRangeConfiguredComputed ??= Computed<bool>(
+        () => super.hasDayRangeConfigured,
+        name: '_AuthStore.hasDayRangeConfigured',
+      )).value;
 
   late final _$isReadyAtom = Atom(name: '_AuthStore.isReady', context: context);
 
@@ -147,6 +155,22 @@ mixin _$AuthStore on _AuthStore, Store {
     );
   }
 
+  late final _$updateDayRangeAsyncAction = AsyncAction(
+    '_AuthStore.updateDayRange',
+    context: context,
+  );
+
+  @override
+  Future<bool> updateDayRange(
+    int dayStartTime,
+    int dayEndTime,
+    int dailyEstimate,
+  ) {
+    return _$updateDayRangeAsyncAction.run(
+      () => super.updateDayRange(dayStartTime, dayEndTime, dailyEstimate),
+    );
+  }
+
   @override
   String toString() {
     return '''
@@ -154,7 +178,8 @@ isReady: ${isReady},
 auth: ${auth},
 isLoading: ${isLoading},
 errorMessage: ${errorMessage},
-isAuthenticated: ${isAuthenticated}
+isAuthenticated: ${isAuthenticated},
+hasDayRangeConfigured: ${hasDayRangeConfigured}
     ''';
   }
 }

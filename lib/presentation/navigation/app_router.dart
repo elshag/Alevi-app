@@ -15,6 +15,7 @@ import '../screens/onboarding_screen.dart';
 import '../screens/paywall_screen.dart';
 import '../screens/focus_intention_screen.dart';
 import '../screens/focus_reflection_screen.dart';
+import '../screens/day_range_setup_screen.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/constants/app_routes.dart';
@@ -149,6 +150,16 @@ class AppRouter {
                 focusStore.setFocusReflection(reflection);
               },
             ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.dayRangeSetup,
+        pageBuilder: (context, state) {
+          final isInitialSetup = state.uri.queryParameters['initial'] == 'true';
+          return _buildModalScalePage(
+            state: state,
+            child: DayRangeSetupScreen(isInitialSetup: isInitialSetup),
           );
         },
       ),

@@ -21,6 +21,9 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
   email: json['email'] as String?,
   name: json['name'] as String?,
   notificationsEnabled: json['notificationsEnabled'] as bool?,
+  dayStartTime: (json['dayStartTime'] as num?)?.toInt(),
+  dayEndTime: (json['dayEndTime'] as num?)?.toInt(),
+  dailyEstimate: (json['dailyEstimate'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
@@ -28,4 +31,7 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'email': instance.email,
   'name': instance.name,
   'notificationsEnabled': instance.notificationsEnabled,
+  'dayStartTime': instance.dayStartTime,
+  'dayEndTime': instance.dayEndTime,
+  'dailyEstimate': instance.dailyEstimate,
 };

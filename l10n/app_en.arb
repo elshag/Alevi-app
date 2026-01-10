@@ -235,6 +235,21 @@
   "customEstimate": "Custom",
   "minutes": "minutes",
   "hours": "hours",
-  "setEstimate": "Set Estimate"
+  "setEstimate": "Set Estimate",
+  "dayRange": "Day Range",
+  "setYourDayRange": "Set Your Day Range",
+  "dayRangeDescription": "Configure when your working day starts and ends, and your daily estimate",
+  "dayStartTime": "Day Start Time",
+  "dayEndTime": "Day End Time",
+  "dailyEstimate": "Daily Estimate",
+  "dailyEstimateDescription": "How many minutes do you estimate working per day?",
+  "editDayRange": "Edit Day Range",
+  "saveDayRange": "Save Day Range",
+  "dayRangeSaved": "Day range saved successfully",
+  "dayRangeNotSet": "Not set",
+  "activeHoursCardTitle": "Want Alevi to understand your day better?",
+  "activeHoursCardMessage": "Set your active hours (takes 10 seconds).",
+  "setActiveHours": "Set active hours",
+  "notNow": "Not now"
 }
 
