@@ -5,6 +5,8 @@ import 'package:firebase_auth/firebase_auth.dart' hide User;
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth show User;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../entities/auth.dart';
+import '../entities/user_type.dart';
+import 'subscription_store.dart';
 
 part 'auth_store.g.dart';
 
@@ -14,8 +16,9 @@ class AuthStore = _AuthStore with _$AuthStore;
 abstract class _AuthStore with Store {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final SubscriptionStore _subscriptionStore;
 
-  _AuthStore();
+  _AuthStore(this._subscriptionStore);
 
   @observable
   bool isReady = false;
@@ -38,6 +41,12 @@ abstract class _AuthStore with Store {
   @action
   Future<void> initiate() async {
     try {
+      await _subscriptionStore.checkSubscriptionStatus();
+      
+      reaction((_) => _subscriptionStore.isSubscribed, (_) {
+        _updateUserType();
+      });
+
       final firebaseUser = _firebaseAuth.currentUser;
       if (firebaseUser != null) {
         await _loadUserData(firebaseUser);
@@ -54,6 +63,18 @@ abstract class _AuthStore with Store {
     } catch (e) {
       isReady = true;
     }
+  }
+
+  void _updateUserType() {
+    final currentAuth = auth;
+    if (currentAuth == null) return;
+
+    final userType = _subscriptionStore.isSubscribed 
+        ? UserType.pro 
+        : UserType.regular;
+
+    final updatedUser = currentAuth.user.copyWith(userType: userType);
+    auth = Auth(jwt: currentAuth.jwt, user: updatedUser);
   }
 
   Future<void> _loadUserData(firebase_auth.User firebaseUser) async {
@@ -113,6 +134,10 @@ abstract class _AuthStore with Store {
         notificationsEnabled = true;
       }
 
+      final userType = _subscriptionStore.isSubscribed 
+          ? UserType.pro 
+          : UserType.regular;
+
       final user = User(
         id: firebaseUser.uid,
         email: firebaseUser.email,
@@ -121,6 +146,7 @@ abstract class _AuthStore with Store {
         dayStartTime: dayStartTime,
         dayEndTime: dayEndTime,
         dailyEstimate: dailyEstimate,
+        userType: userType,
       );
 
       auth = Auth(jwt: jwt ?? '', user: user);
@@ -128,11 +154,16 @@ abstract class _AuthStore with Store {
       debugPrint('Error in _loadUserData: $e');
       debugPrint('Stack Trace: $stackTrace');
       
+      final userType = _subscriptionStore.isSubscribed 
+          ? UserType.pro 
+          : UserType.regular;
+
       final user = User(
         id: firebaseUser.uid,
         email: firebaseUser.email,
         name: firebaseUser.displayName,
         notificationsEnabled: true,
+        userType: userType,
       );
 
       try {
@@ -253,15 +284,7 @@ abstract class _AuthStore with Store {
           .doc(currentUser.id)
           .update({'notificationsEnabled': enabled});
 
-      final updatedUser = User(
-        id: currentUser.id,
-        email: currentUser.email,
-        name: currentUser.name,
-        notificationsEnabled: enabled,
-        dayStartTime: currentUser.dayStartTime,
-        dayEndTime: currentUser.dayEndTime,
-        dailyEstimate: currentUser.dailyEstimate,
-      );
+      final updatedUser = currentUser.copyWith(notificationsEnabled: enabled);
       auth = Auth(jwt: currentAuth.jwt, user: updatedUser);
       
       return true;
@@ -289,11 +312,7 @@ abstract class _AuthStore with Store {
             'updatedAt': FieldValue.serverTimestamp(),
           });
 
-      final updatedUser = User(
-        id: currentUser.id,
-        email: currentUser.email,
-        name: currentUser.name,
-        notificationsEnabled: currentUser.notificationsEnabled,
+      final updatedUser = currentUser.copyWith(
         dayStartTime: dayStartTime,
         dayEndTime: dayEndTime,
         dailyEstimate: dailyEstimate,

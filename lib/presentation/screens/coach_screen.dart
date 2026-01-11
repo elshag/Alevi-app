@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/coach_store.dart';
 import '../../domain/stores/auth_store.dart';
+import '../../domain/entities/user_type.dart';
 import '../../core/injection/injection.dart';
+import '../../core/services/navigation_service.dart';
+import '../../core/constants/app_routes.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../../l10n/app_localizations.dart';
@@ -25,6 +28,7 @@ class _CoachScreenState extends State<CoachScreen> {
   final _messageController = TextEditingController();
   final _scrollController = ScrollController();
   final _authStore = getIt<AuthStore>();
+  final _navigationService = getIt<NavigationService>();
 
   @override
   void initState() {
@@ -65,6 +69,13 @@ class _CoachScreenState extends State<CoachScreen> {
       _checkAuthentication();
       return;
     }
+
+    final userType = _authStore.auth?.user.userType ?? UserType.regular;
+    if (userType != UserType.pro) {
+      _navigationService.push(AppRoutes.paywall);
+      return;
+    }
+
     if (_messageController.text.trim().isEmpty) return;
     final l10n = AppLocalizations.of(context);
     if (l10n != null) {
@@ -82,6 +93,10 @@ class _CoachScreenState extends State<CoachScreen> {
         );
       }
     });
+  }
+
+  bool get _isProUser {
+    return _authStore.auth?.user.userType == UserType.pro;
   }
 
   @override
@@ -123,6 +138,83 @@ class _CoachScreenState extends State<CoachScreen> {
                             ),
                           ),
                         ],
+                      ),
+                    ),
+                  ),
+                  MessageInput(
+                    controller: _messageController,
+                    onSend: _sendMessage,
+                    enabled: false,
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        final isProUser = _isProUser;
+
+        if (!isProUser) {
+          return Scaffold(
+            backgroundColor: AppColors.background,
+            body: SafeArea(
+              child: Column(
+                children: [
+                  const CoachHeader(),
+                  Expanded(
+                    child: Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(Responsive.spacing(context, 24)),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.workspace_premium,
+                              size: Responsive.iconSize(context, 64),
+                              color: AppColors.primary,
+                            ),
+                            SizedBox(height: Responsive.spacing(context, 16)),
+                            Text(
+                              'Upgrade to Pro',
+                              style: TextStyle(
+                                fontSize: Responsive.fontSize(context, 24),
+                                color: AppColors.textPrimary,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(height: Responsive.spacing(context, 8)),
+                            Text(
+                              'AI Coach is available for Pro users only. Upgrade now to unlock unlimited AI coaching.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: Responsive.fontSize(context, 16),
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                            SizedBox(height: Responsive.spacing(context, 24)),
+                            ElevatedButton(
+                              onPressed: () => _navigationService.push(AppRoutes.paywall),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primary,
+                                foregroundColor: Colors.white,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: Responsive.spacing(context, 32),
+                                  vertical: Responsive.spacing(context, 16),
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: Text(
+                                'Upgrade to Pro',
+                                style: TextStyle(
+                                  fontSize: Responsive.fontSize(context, 16),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

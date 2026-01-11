@@ -1319,6 +1319,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get notNow;
+
+  /// No description provided for @pleaseSelectDateAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select both date and time'**
+  String get pleaseSelectDateAndTime;
+
+  /// No description provided for @reminderMustBeInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder must be set for a future date and time'**
+  String get reminderMustBeInFuture;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @reminderEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder Enabled'**
+  String get reminderEnabled;
+
+  /// No description provided for @noReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'No Reminder'**
+  String get noReminder;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Date'**
+  String get selectDate;
+
+  /// No description provided for @selectTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Time'**
+  String get selectTime;
 }
 
 class _AppLocalizationsDelegate

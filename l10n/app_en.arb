@@ -250,6 +250,13 @@
   "activeHoursCardTitle": "Want Alevi to understand your day better?",
   "activeHoursCardMessage": "Set your active hours (takes 10 seconds).",
   "setActiveHours": "Set active hours",
-  "notNow": "Not now"
+  "notNow": "Not now",
+  "pleaseSelectDateAndTime": "Please select both date and time",
+  "reminderMustBeInFuture": "Reminder must be set for a future date and time",
+  "tomorrow": "Tomorrow",
+  "reminderEnabled": "Reminder Enabled",
+  "noReminder": "No Reminder",
+  "selectDate": "Select Date",
+  "selectTime": "Select Time"
 }
 

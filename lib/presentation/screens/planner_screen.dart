@@ -5,11 +5,14 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/planner_store.dart';
 import '../../domain/stores/auth_store.dart';
 import '../../domain/stores/task_store.dart';
-import '../../domain/stores/subscription_store.dart';
 import '../../domain/stores/active_hours_card_store.dart';
+import '../../domain/entities/draft_plan.dart';
+import '../../domain/entities/task_status.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/ai_planning_service.dart';
 import '../../core/services/active_hours_service.dart';
+import '../../core/services/navigation_service.dart';
+import '../../core/constants/app_routes.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
@@ -21,6 +24,9 @@ import '../widgets/planner/unplanned_tasks_banner.dart';
 import '../widgets/planner/unplanned_tasks_section.dart';
 import '../widgets/planner/drag_scroll_listener.dart';
 import '../widgets/planner/active_hours_card.dart';
+import '../widgets/planner/ai_plan_preview_modal.dart';
+import '../widgets/planner/plan_success_celebration.dart';
+import '../widgets/planner/no_tasks_modal.dart';
 import '../widgets/auth/login_modal.dart';
 
 class PlannerScreen extends HookWidget {
@@ -32,14 +38,16 @@ class PlannerScreen extends HookWidget {
   Widget build(BuildContext context) {
     final authStore = getIt<AuthStore>();
     final taskStore = getIt<TaskStore>();
-    final subscriptionStore = getIt<SubscriptionStore>();
     final aiPlanningService = getIt<AiPlanningService>();
     final activeHoursService = getIt<ActiveHoursService>();
+    final navigationService = getIt<NavigationService>();
     final cardStore = useMemoized(() => ActiveHoursCardStore());
     final scrollController = useScrollController();
     final dates = useMemoized(() => List.generate(7, (i) {
       return DateTime.now().subtract(Duration(days: 3 - i));
     }));
+    final isLoadingPlan = useState(false);
+    final currentDraftPlan = useState<DraftPlan?>(null);
 
     useEffect(() {
       void resetOnLogin() {
@@ -104,6 +112,151 @@ class PlannerScreen extends HookWidget {
       cardStore.dismiss();
     }, [activeHoursService, cardStore, authStore.auth?.user.id]);
 
+    void _showCelebration(BuildContext context, int tasksPlanned) {
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        barrierColor: Colors.transparent,
+        builder: (dialogContext) => PlanSuccessCelebration(
+          tasksPlanned: tasksPlanned,
+          onDismiss: () {
+            Navigator.of(dialogContext).pop();
+          },
+        ),
+      );
+    }
+
+    void _showPlanPreview(
+      BuildContext context,
+      DraftPlan draftPlan,
+      TaskStore taskStore,
+      AuthStore authStore,
+      AiPlanningService aiPlanningService,
+    ) {
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (modalContext) => AiPlanPreviewModal(
+          draftPlan: draftPlan,
+          onApply: () async {
+            Navigator.of(modalContext).pop();
+            final taskBlocks = <String, PlannedBlock>{};
+            for (final block in draftPlan.tasksByBlock.keys) {
+              for (final item in draftPlan.tasksByBlock[block]!) {
+                taskBlocks[item.task.id] = item.plannedBlock;
+              }
+            }
+            await taskStore.applyAiPlan(taskBlocks);
+            currentDraftPlan.value = null;
+            
+            if (context.mounted) {
+              _showCelebration(context, draftPlan.totalPlannedTasks);
+            }
+          },
+          onEdit: () {
+            Navigator.of(modalContext).pop();
+            currentDraftPlan.value = null;
+          },
+          onTryAnother: () async {
+            Navigator.of(modalContext).pop();
+            final dayStartTime = authStore.auth?.user.dayStartTime;
+            final dayEndTime = authStore.auth?.user.dayEndTime;
+            
+            try {
+              isLoadingPlan.value = true;
+              final newDraftPlan = await aiPlanningService.createDraftPlan(
+                allTasks: taskStore.tasks,
+                dayStartTime: dayStartTime,
+                dayEndTime: dayEndTime,
+              );
+              
+              if (context.mounted) {
+                _showPlanPreview(context, newDraftPlan, taskStore, authStore, aiPlanningService);
+              }
+            } catch (e) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Failed to create new plan: $e'),
+                    backgroundColor: AppColors.priorityHigh,
+                  ),
+                );
+              }
+            } finally {
+              isLoadingPlan.value = false;
+            }
+          },
+        ),
+      );
+    }
+
+    void handleAiPlanMyDay() async {
+      if (!authStore.isAuthenticated) {
+        showModalBottomSheet(
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (context) => const LoginModal(),
+        );
+        return;
+      }
+
+      // TEMPORARY: Commented out for testing draft flow
+      // final userType = authStore.auth?.user.userType ?? UserType.regular;
+      // if (userType != UserType.pro) {
+      //   navigationService.push(AppRoutes.paywall);
+      //   return;
+      // }
+
+      final unplannedTasks = plannerStore.unplannedTasks;
+      
+      if (unplannedTasks.isEmpty) {
+        if (context.mounted) {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (context) => NoTasksModal(
+              onCreateTask: () {
+                navigationService.push(AppRoutes.addTask);
+              },
+            ),
+          );
+        }
+        return;
+      }
+
+      try {
+        isLoadingPlan.value = true;
+        final dayStartTime = authStore.auth?.user.dayStartTime;
+        final dayEndTime = authStore.auth?.user.dayEndTime;
+        
+        final draftPlan = await aiPlanningService.createDraftPlan(
+          allTasks: taskStore.tasks,
+          dayStartTime: dayStartTime,
+          dayEndTime: dayEndTime,
+        );
+        
+        currentDraftPlan.value = draftPlan;
+        
+        if (context.mounted) {
+          _showPlanPreview(context, draftPlan, taskStore, authStore, aiPlanningService);
+        }
+      } catch (e) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Failed to create plan: $e'),
+              backgroundColor: AppColors.priorityHigh,
+            ),
+          );
+        }
+      } finally {
+        isLoadingPlan.value = false;
+      }
+    }
+
     return Observer(
       builder: (_) {
         if (!authStore.isAuthenticated) {
@@ -155,7 +308,9 @@ class PlannerScreen extends HookWidget {
           body: SafeArea(
             child: Column(
               children: [
-                const PlannerHeader(),
+                PlannerHeader(
+                  onAiPlanMyDay: handleAiPlanMyDay,
+                ),
                 CalendarStrip(plannerStore: plannerStore, dates: dates),
                 SizedBox(height: Responsive.spacing(context, 24)),
                 Expanded(
@@ -180,11 +335,6 @@ class PlannerScreen extends HookWidget {
                                       if (unplannedTasks.isNotEmpty)
                                         UnplannedTasksBanner(
                                           unplannedTasks: unplannedTasks,
-                                          taskStore: taskStore,
-                                          aiPlanningService: aiPlanningService,
-                                          subscriptionStore: subscriptionStore,
-                                          onPlanningComplete: () {
-                                          },
                                         ),
                                       if (unplannedTasks.isNotEmpty)
                                         UnplannedTasksSection(

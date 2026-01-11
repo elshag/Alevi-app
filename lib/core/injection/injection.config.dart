@@ -48,6 +48,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i820.CoachingMessageService(),
     );
     gh.singleton<_i764.LanguageService>(() => _i764.LanguageService());
+    gh.singleton<_i670.ActiveHoursService>(() => _i670.ActiveHoursService());
     gh.singleton<_i392.OnboardingService>(() => _i392.OnboardingService());
     gh.singleton<_i303.TaskFirestoreService>(
       () => _i303.TaskFirestoreService(),
@@ -56,27 +57,16 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i53.FocusFirestoreService(),
     );
     gh.singleton<_i258.CoachStore>(() => _i258.CoachStore());
-    gh.singleton<_i505.AuthStore>(() => _i505.AuthStore());
     gh.singleton<_i974.SubscriptionStore>(() => _i974.SubscriptionStore());
-    gh.singleton<_i670.ActiveHoursService>(() => _i670.ActiveHoursService());
     gh.lazySingleton<_i361.Dio>(() => dioModule.dio());
     gh.singleton<_i284.PushNotificationService>(
       () => _i284.PushNotificationService(gh<_i820.CoachingMessageService>()),
     );
-    gh.singleton<_i146.FocusStatisticsService>(
-      () => _i146.FocusStatisticsService(
-        gh<_i53.FocusFirestoreService>(),
-        gh<_i505.AuthStore>(),
-      ),
-    );
-    gh.singleton<_i84.FocusStore>(
-      () => _i84.FocusStore(
-        gh<_i53.FocusFirestoreService>(),
-        gh<_i505.AuthStore>(),
-      ),
-    );
     gh.singleton<_i593.AiPlanningService>(
       () => _i593.AiPlanningService(gh<_i974.SubscriptionStore>()),
+    );
+    gh.singleton<_i505.AuthStore>(
+      () => _i505.AuthStore(gh<_i974.SubscriptionStore>()),
     );
     gh.lazySingleton<_i57.ApiService>(
       () => dioModule.apiService(gh<_i361.Dio>()),
@@ -105,6 +95,18 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i925.PlannerStore>(
       () => _i925.PlannerStore(gh<_i226.TaskStore>()),
+    );
+    gh.singleton<_i146.FocusStatisticsService>(
+      () => _i146.FocusStatisticsService(
+        gh<_i53.FocusFirestoreService>(),
+        gh<_i505.AuthStore>(),
+      ),
+    );
+    gh.singleton<_i84.FocusStore>(
+      () => _i84.FocusStore(
+        gh<_i53.FocusFirestoreService>(),
+        gh<_i505.AuthStore>(),
+      ),
     );
     return this;
   }

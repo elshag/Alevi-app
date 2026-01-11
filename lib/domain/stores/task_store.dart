@@ -342,6 +342,40 @@ abstract class _TaskStore with Store {
     }
   }
 
+  @action
+  Future<void> applyAiPlan(Map<String, PlannedBlock> taskBlocks) async {
+    final auth = _authStore.auth;
+    if (auth == null) return;
+    final userId = auth.user.id;
+
+    try {
+      isLoading = true;
+      errorMessage = null;
+
+      for (final entry in taskBlocks.entries) {
+        final taskId = entry.key;
+        final plannedBlock = entry.value;
+        
+        final index = tasks.indexWhere((t) => t.id == taskId);
+        if (index != -1) {
+          final task = tasks[index];
+          final updatedTask = task.copyWith(
+            plannedBlock: plannedBlock,
+            status: task.status == TaskStatus.todo ? TaskStatus.planned : task.status,
+          );
+          await _taskFirestoreService.updateTask(userId, updatedTask);
+        }
+      }
+
+      debugPrint('Applied AI plan for ${taskBlocks.length} tasks');
+    } catch (e) {
+      debugPrint('Error applying AI plan: $e');
+      errorMessage = 'Failed to apply plan';
+    } finally {
+      isLoading = false;
+    }
+  }
+
   @computed
   List<Task> get unplannedTasks => tasks.where((t) => t.isUnplanned).toList();
 

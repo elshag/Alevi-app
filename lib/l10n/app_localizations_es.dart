@@ -659,4 +659,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notNow => 'Not now';
+
+  @override
+  String get pleaseSelectDateAndTime => 'Please select both date and time';
+
+  @override
+  String get reminderMustBeInFuture =>
+      'Reminder must be set for a future date and time';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get reminderEnabled => 'Reminder Enabled';
+
+  @override
+  String get noReminder => 'No Reminder';
+
+  @override
+  String get selectDate => 'Select Date';
+
+  @override
+  String get selectTime => 'Select Time';
 }

@@ -24,6 +24,9 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
   dayStartTime: (json['dayStartTime'] as num?)?.toInt(),
   dayEndTime: (json['dayEndTime'] as num?)?.toInt(),
   dailyEstimate: (json['dailyEstimate'] as num?)?.toInt(),
+  userType: json['userType'] == null
+      ? UserType.regular
+      : User._userTypeFromJson(json['userType']),
 );
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
@@ -34,4 +37,5 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'dayStartTime': instance.dayStartTime,
   'dayEndTime': instance.dayEndTime,
   'dailyEstimate': instance.dailyEstimate,
+  'userType': User._userTypeToJson(instance.userType),
 };

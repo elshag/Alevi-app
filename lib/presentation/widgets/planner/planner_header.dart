@@ -6,7 +6,9 @@ import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
 class PlannerHeader extends StatelessWidget {
-  const PlannerHeader({super.key});
+  final VoidCallback? onAiPlanMyDay;
+
+  const PlannerHeader({super.key, this.onAiPlanMyDay});
 
   @override
   Widget build(BuildContext context) {
@@ -42,43 +44,85 @@ class PlannerHeader extends StatelessWidget {
               ),
             ],
           ),
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: Responsive.spacing(context, 16),
-              vertical: Responsive.spacing(context, 12),
-            ),
-            decoration: BoxDecoration(
-              color: AppColors.primary,
-              borderRadius: BorderRadius.circular(
-                Responsive.borderRadius(context, 16),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.3),
-                  offset: const Offset(0, 4),
-                  blurRadius: 8,
+          if (onAiPlanMyDay != null)
+            GestureDetector(
+              onTap: onAiPlanMyDay,
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: Responsive.spacing(context, 16),
+                  vertical: Responsive.spacing(context, 12),
                 ),
-              ],
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  CustomIcons.sparkles,
-                  color: Colors.white,
-                  size: Responsive.iconSize(context, 18),
-                ),
-                SizedBox(width: Responsive.spacing(context, 8)),
-                Text(
-                  context.l10n.optimize,
-                  style: context.responsiveTextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(
+                    Responsive.borderRadius(context, 16),
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.3),
+                      offset: const Offset(0, 4),
+                      blurRadius: 8,
+                    ),
+                  ],
                 ),
-              ],
+                child: Row(
+                  children: [
+                    Icon(
+                      CustomIcons.sparkles,
+                      color: Colors.white,
+                      size: Responsive.iconSize(context, 18),
+                    ),
+                    SizedBox(width: Responsive.spacing(context, 8)),
+                    Text(
+                      'AI Plan My Day',
+                      style: context.responsiveTextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: Responsive.spacing(context, 16),
+                vertical: Responsive.spacing(context, 12),
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(
+                  Responsive.borderRadius(context, 16),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.3),
+                    offset: const Offset(0, 4),
+                    blurRadius: 8,
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    CustomIcons.sparkles,
+                    color: Colors.white,
+                    size: Responsive.iconSize(context, 18),
+                  ),
+                  SizedBox(width: Responsive.spacing(context, 8)),
+                  Text(
+                    context.l10n.optimize,
+                    style: context.responsiveTextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
         ],
       ),
     );
