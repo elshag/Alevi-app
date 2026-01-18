@@ -38,42 +38,33 @@ class HomeScreen extends HookWidget {
         if (hasShownModal.value) return;
 
         final now = DateTime.now();
+        final lastOpenDate = await _appDateService.getLastAppOpenDate();
+        final isNewDay = _appDateService.isNewDay(now, lastOpenDate);
+
         await _appDateService.updateLastAppOpenDate(now);
 
-        Future.delayed(const Duration(minutes: 1), () {
-          if (!context.mounted || hasShownModal.value) return;
-          
-          final allUnfinishedTasks = taskStore.tasks.where((task) {
-            if (task.createdAt == null) return false;
-            if (task.status == TaskStatus.completed) return false;
-            if (task.status == TaskStatus.inProgress) return false;
-            if (task.plannedBlock == null) return false;
-            final taskDate = DateTime(
-              task.createdAt!.year,
-              task.createdAt!.month,
-              task.createdAt!.day,
-            );
-            final today = DateTime(now.year, now.month, now.day);
-            return taskDate.isBefore(today) || 
-                   (task.createdAt!.isBefore(now.subtract(const Duration(minutes: 1))));
-          }).toList();
-
-          if (allUnfinishedTasks.isNotEmpty && context.mounted) {
-            hasShownModal.value = true;
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (modalContext) => UnfinishedTasksModal(
-                tasks: allUnfinishedTasks,
-                taskStore: taskStore,
-                onDismiss: () {
-                  Navigator.of(modalContext).pop();
-                },
-              ),
-            );
-          }
-        });
+        if (isNewDay) {
+          Future.delayed(const Duration(milliseconds: 500), () {
+            if (!context.mounted || hasShownModal.value) return;
+            
+            final unfinishedTasks = taskStore.unfinishedPreviousDayTasks;
+            if (unfinishedTasks.isNotEmpty && context.mounted) {
+              hasShownModal.value = true;
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.transparent,
+                builder: (modalContext) => UnfinishedTasksModal(
+                  tasks: unfinishedTasks,
+                  taskStore: taskStore,
+                  onDismiss: () {
+                    Navigator.of(modalContext).pop();
+                  },
+                ),
+              );
+            }
+          });
+        }
       });
       return null;
     }, []);
