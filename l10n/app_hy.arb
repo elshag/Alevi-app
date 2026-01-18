@@ -50,7 +50,6 @@
   "focusMode": "Կենտրոնացման ռեժիմ",
   "smartPlan": "Խելացի պլան",
   "quickActions": "Արագ գործողություններ",
-  "todaysTasks": "Այսօրվա առաջադրանք",
   "yourTasks": "Ընթացիկ",
   "completed": "Ավարտված",
   "totalTasks": "Ընդամենը առաջադրանքներ",
@@ -59,6 +58,9 @@
   "settings": "Կարգավորումներ",
   "managePreferences": "Կառավարել նախապատվությունները",
   "settingsComingSoon": "Կարգավորումները շուտով կհասանելի լինեն:",
+  "languages": "Լեզուներ",
+  "notifications": "Ծանուցումներ",
+  "manageNotifications": "Կառավարել ծանուցումների նախապատվությունները",
   "logout": "Ելք",
   "signOut": "Ելք ձեր հաշվից",
   "logoutConfirm": "Հաստատո՞ւմ եք ելքը:",
@@ -175,6 +177,7 @@
   "aiCoachResponse": "Հասկանում եմ: Եկեք միասին բաժանենք ամեն ինչ: Ո՞րն է ամենակարևոր առաջադրանքը, որը դուք պետք է ավարտեք այսօր:",
   "aiCoachGenericResponse": "Սա հիանալի հարց է: Թույլ տվեք օգնել ձեզ դրանում...",
   "stayFocused": "Մնացեք կենտրոնացված",
+  "takeABreak": "Դադար առնել",
   "breakMode": "Դադար",
   "aiConversation": "AI զրույց",
   "whatShouldIDoNow": "Ի՞նչ պետք է անեմ հիմա:",
@@ -200,6 +203,11 @@
   "priorityLow": "Ցածր",
   "priorityMedium": "Միջին",
   "priorityHigh": "Բարձր",
+  "statusTodo": "Կատարել",
+  "statusPlanned": "Պլանավորված",
+  "statusInProgress": "Ընթացքի մեջ",
+  "statusCompleted": "Ավարտված",
+  "statusPartial": "Մասնակի",
   "todaysProgress": "Այսօրվա առաջընթաց",
   "tasksCompleted": "{completed} {total} առաջադրանքներից ավարտված",
   "@tasksCompleted": {
@@ -219,6 +227,61 @@
   "customEstimate": "Պատվերով",
   "minutes": "րոպե",
   "hours": "ժամ",
-  "setEstimate": "Սահմանել գնահատական"
+  "setEstimate": "Սահմանել գնահատական",
+  "dayRange": "Օրերի միջակայք",
+  "setYourDayRange": "Սահմանել ձեր օրերի միջակայքը",
+  "dayRangeDescription": "Կարգավորեք, թե երբ է սկսվում և ավարտվում ձեր աշխատանքային օրը, և ձեր օրական գնահատականը",
+  "dayStartTime": "Օրվա սկզբի ժամ",
+  "dayEndTime": "Օրվա ավարտի ժամ",
+  "dailyEstimate": "Օրական գնահատական",
+  "dailyEstimateDescription": "Քանի՞ րոպե եք գնահատում աշխատել օրական:",
+  "editDayRange": "Խմբագրել օրերի միջակայքը",
+  "saveDayRange": "Պահպանել օրերի միջակայքը",
+  "dayRangeSaved": "Օրերի միջակայքը հաջողությամբ պահպանվեց",
+  "dayRangeNotSet": "Չի սահմանվել",
+  "activeHoursCardTitle": "Ցանկանու՞մ եք, որ Alevi-ն ավելի լավ հասկանա ձեր օրը:",
+  "activeHoursCardMessage": "Սահմանեք ձեր ակտիվ ժամերը (տևում է 10 վայրկյան):",
+  "setActiveHours": "Սահմանել ակտիվ ժամերը",
+  "notNow": "Հիմա ոչ",
+  "pleaseSelectDateAndTime": "Խնդրում ենք ընտրել և՛ ամսաթիվը, և՛ ժամը",
+  "reminderMustBeInFuture": "Հիշեցումը պետք է սահմանվի ապագա ամսաթվի և ժամի համար",
+  "tomorrow": "Վաղը",
+  "reminderEnabled": "Հիշեցումը միացված է",
+  "noReminder": "Հիշեցում չկա",
+  "selectDate": "Ընտրել ամսաթիվ",
+  "selectTime": "Ընտրել ժամ",
+  "selectADateRange": "Ընտրել ամսաթվերի միջակայք",
+  "selected": "Ընտրված: {start} → {end}",
+  "@selected": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planSelectedDays": "Պլանավորել ընտրված օրերը",
+  "previewPlan": "Նախադիտել պլանը",
+  "applyPlan": "Կիրառել պլանը",
+  "clearSelection": "Մաքրել ընտրությունը",
+  "overbookedBy": "Գերքվոտացած է {time}",
+  "@overbookedBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moveLeftoversToNextDay": "Տեղափոխե՞լ մնացորդները հաջորդ օրը:",
+  "days": "{count} օր",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
 

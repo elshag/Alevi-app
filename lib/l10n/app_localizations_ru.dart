@@ -166,13 +166,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsComingSoon => 'Настройки скоро появятся!';
 
   @override
-  String get languages => 'Languages';
+  String get languages => 'Языки';
 
   @override
-  String get notifications => 'Notifications';
+  String get notifications => 'Уведомления';
 
   @override
-  String get manageNotifications => 'Manage your notification preferences';
+  String get manageNotifications => 'Управление настройками уведомлений';
 
   @override
   String get logout => 'Выйти';
@@ -481,7 +481,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stayFocused => 'Оставайтесь сосредоточенными';
 
   @override
-  String get takeABreak => 'Take a Break';
+  String get takeABreak => 'Сделать перерыв';
 
   @override
   String get priorityLow => 'Низкий';
@@ -493,19 +493,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get priorityHigh => 'Высокий';
 
   @override
-  String get statusTodo => 'To Do';
+  String get statusTodo => 'К выполнению';
 
   @override
-  String get statusPlanned => 'Planned';
+  String get statusPlanned => 'Запланировано';
 
   @override
-  String get statusInProgress => 'In Progress';
+  String get statusInProgress => 'В процессе';
 
   @override
-  String get statusCompleted => 'Completed';
+  String get statusCompleted => 'Выполнено';
 
   @override
-  String get statusPartial => 'Partial';
+  String get statusPartial => 'Частично';
 
   @override
   String get todaysProgress => 'Прогресс за сегодня';
@@ -611,73 +611,106 @@ class AppLocalizationsRu extends AppLocalizations {
   String get setEstimate => 'Установить оценку';
 
   @override
-  String get dayRange => 'Day Range';
+  String get dayRange => 'Диапазон дней';
 
   @override
-  String get setYourDayRange => 'Set Your Day Range';
+  String get setYourDayRange => 'Установить диапазон дней';
 
   @override
   String get dayRangeDescription =>
-      'Configure when your working day starts and ends, and your daily estimate';
+      'Настройте, когда начинается и заканчивается ваш рабочий день, и вашу ежедневную оценку';
 
   @override
-  String get dayStartTime => 'Day Start Time';
+  String get dayStartTime => 'Время начала дня';
 
   @override
-  String get dayEndTime => 'Day End Time';
+  String get dayEndTime => 'Время окончания дня';
 
   @override
-  String get dailyEstimate => 'Daily Estimate';
+  String get dailyEstimate => 'Ежедневная оценка';
 
   @override
   String get dailyEstimateDescription =>
-      'How many minutes do you estimate working per day?';
+      'Сколько минут вы планируете работать в день?';
 
   @override
-  String get editDayRange => 'Edit Day Range';
+  String get editDayRange => 'Редактировать диапазон дней';
 
   @override
-  String get saveDayRange => 'Save Day Range';
+  String get saveDayRange => 'Сохранить диапазон дней';
 
   @override
-  String get dayRangeSaved => 'Day range saved successfully';
+  String get dayRangeSaved => 'Диапазон дней успешно сохранен';
 
   @override
-  String get dayRangeNotSet => 'Not set';
+  String get dayRangeNotSet => 'Не установлено';
 
   @override
   String get activeHoursCardTitle =>
-      'Want Alevi to understand your day better?';
+      'Хотите, чтобы Alevi лучше понимал ваш день?';
 
   @override
   String get activeHoursCardMessage =>
-      'Set your active hours (takes 10 seconds).';
+      'Установите свои активные часы (занимает 10 секунд).';
 
   @override
-  String get setActiveHours => 'Set active hours';
+  String get setActiveHours => 'Установить активные часы';
 
   @override
-  String get notNow => 'Not now';
+  String get notNow => 'Не сейчас';
 
   @override
-  String get pleaseSelectDateAndTime => 'Please select both date and time';
+  String get pleaseSelectDateAndTime => 'Пожалуйста, выберите и дату, и время';
 
   @override
   String get reminderMustBeInFuture =>
-      'Reminder must be set for a future date and time';
+      'Напоминание должно быть установлено на будущую дату и время';
 
   @override
-  String get tomorrow => 'Tomorrow';
+  String get tomorrow => 'Завтра';
 
   @override
-  String get reminderEnabled => 'Reminder Enabled';
+  String get reminderEnabled => 'Напоминание включено';
 
   @override
-  String get noReminder => 'No Reminder';
+  String get noReminder => 'Без напоминания';
 
   @override
-  String get selectDate => 'Select Date';
+  String get selectDate => 'Выбрать дату';
 
   @override
-  String get selectTime => 'Select Time';
+  String get selectTime => 'Выбрать время';
+
+  @override
+  String get selectADateRange => 'Выбрать диапазон дат';
+
+  @override
+  String selected(String start, String end) {
+    return 'Выбрано: $start → $end';
+  }
+
+  @override
+  String get planSelectedDays => 'Запланировать выбранные дни';
+
+  @override
+  String get previewPlan => 'Предпросмотр плана';
+
+  @override
+  String get applyPlan => 'Применить план';
+
+  @override
+  String get clearSelection => 'Очистить выбор';
+
+  @override
+  String overbookedBy(String time) {
+    return 'Перезагружено на $time';
+  }
+
+  @override
+  String get moveLeftoversToNextDay => 'Переместить остатки на следующий день?';
+
+  @override
+  String days(int count) {
+    return '$count дней';
+  }
 }

@@ -21,28 +21,75 @@ class CalendarStrip extends StatelessWidget {
         date1.day == date2.day;
   }
 
+  bool _isInRange(DateTime date, DateTime? rangeStart, DateTime? rangeEnd) {
+    if (rangeStart == null || rangeEnd == null) return false;
+    final start = rangeStart.isBefore(rangeEnd) ? rangeStart : rangeEnd;
+    final end = rangeStart.isBefore(rangeEnd) ? rangeEnd : rangeStart;
+    final dateOnly = DateTime(date.year, date.month, date.day);
+    final startOnly = DateTime(start.year, start.month, start.day);
+    final endOnly = DateTime(end.year, end.month, end.day);
+    return !dateOnly.isBefore(startOnly) && !dateOnly.isAfter(endOnly);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: Responsive.iconSize(context, 80),
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        padding: Responsive.horizontalPadding(context),
-        itemCount: dates.length,
-        itemBuilder: (context, index) {
-          final date = dates[index];
-          return Observer(
-            builder: (_) {
-              final isSelected = _isSameDay(date, plannerStore.selectedDate);
-              return _DateItem(
-                date: date,
-                isSelected: isSelected,
-                onTap: () => plannerStore.setSelectedDate(date),
+    return Column(
+      children: [
+        Observer(
+          builder: (_) {
+            if (plannerStore.hasRange) {
+              final start = plannerStore.rangeStart!;
+              final end = plannerStore.rangeEnd!;
+              final days = plannerStore.selectedRangeDays.length;
+              final startStr = DateFormat('MMM d').format(start);
+              final endStr = DateFormat('MMM d').format(end);
+              return Padding(
+                padding: Responsive.horizontalPadding(context),
+                child: Row(
+                  children: [
+                    Text(
+                      'Selected: $startStr → $endStr ($days days)',
+                      style: TextStyle(
+                        fontSize: Responsive.fontSize(context, 14),
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }
+            return const SizedBox.shrink();
+          },
+        ),
+        SizedBox(
+          height: Responsive.iconSize(context, 80),
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            padding: Responsive.horizontalPadding(context),
+            itemCount: dates.length,
+            itemBuilder: (context, index) {
+              final date = dates[index];
+              return Observer(
+                builder: (_) {
+                  final isSelected = _isSameDay(date, plannerStore.selectedDate);
+                  final isInRange = _isInRange(date, plannerStore.rangeStart, plannerStore.rangeEnd);
+                  final isRangeStart = plannerStore.rangeStart != null && _isSameDay(date, plannerStore.rangeStart!);
+                  final isRangeEnd = plannerStore.rangeEnd != null && _isSameDay(date, plannerStore.rangeEnd!);
+                  return _DateItem(
+                    date: date,
+                    isSelected: isSelected,
+                    isInRange: isInRange,
+                    isRangeStart: isRangeStart,
+                    isRangeEnd: isRangeEnd,
+                    onTap: () => plannerStore.handleDateTap(date),
+                  );
+                },
               );
             },
-          );
-        },
-      ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -50,17 +97,26 @@ class CalendarStrip extends StatelessWidget {
 class _DateItem extends StatelessWidget {
   final DateTime date;
   final bool isSelected;
+  final bool isInRange;
+  final bool isRangeStart;
+  final bool isRangeEnd;
   final VoidCallback onTap;
 
   const _DateItem({
     required this.date,
     required this.isSelected,
+    required this.isInRange,
+    required this.isRangeStart,
+    required this.isRangeEnd,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final isToday = date.day == DateTime.now().day;
+    final isRangeEdge = isRangeStart || isRangeEnd;
+    final shouldHighlight = isSelected || isInRange || isRangeEdge;
+    
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -71,20 +127,20 @@ class _DateItem extends StatelessWidget {
         ),
         constraints: BoxConstraints(minWidth: Responsive.iconSize(context, 70)),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : AppColors.background,
+          color: shouldHighlight ? AppColors.primary : AppColors.background,
           borderRadius: BorderRadius.circular(
             Responsive.borderRadius(context, 20),
           ),
-          border: isToday && !isSelected
+          border: isToday && !shouldHighlight
               ? Border.all(color: AppColors.primary, width: 2)
               : null,
           boxShadow: [
             BoxShadow(
-              color: isSelected
+              color: shouldHighlight
                   ? AppColors.primary.withValues(alpha: 0.3)
                   : Colors.black.withValues(alpha: 0.04),
               offset: const Offset(0, 2),
-              blurRadius: isSelected ? 8 : 4,
+              blurRadius: shouldHighlight ? 8 : 4,
             ),
           ],
         ),
@@ -97,7 +153,7 @@ class _DateItem extends StatelessWidget {
               style: TextStyle(
                 fontSize: Responsive.fontSize(context, 12),
                 fontWeight: FontWeight.w600,
-                color: isSelected ? Colors.white : AppColors.textSecondary,
+                color: shouldHighlight ? Colors.white : AppColors.textSecondary,
               ),
             ),
             SizedBox(height: Responsive.spacing(context, 4)),
@@ -106,7 +162,7 @@ class _DateItem extends StatelessWidget {
               style: TextStyle(
                 fontSize: Responsive.fontSize(context, 20),
                 fontWeight: FontWeight.w700,
-                color: isSelected ? Colors.white : AppColors.textPrimary,
+                color: shouldHighlight ? Colors.white : AppColors.textPrimary,
               ),
             ),
           ],

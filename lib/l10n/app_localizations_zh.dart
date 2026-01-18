@@ -164,13 +164,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsComingSoon => '设置即将推出！';
 
   @override
-  String get languages => 'Languages';
+  String get languages => '语言';
 
   @override
-  String get notifications => 'Notifications';
+  String get notifications => '通知';
 
   @override
-  String get manageNotifications => 'Manage your notification preferences';
+  String get manageNotifications => '管理通知偏好设置';
 
   @override
   String get logout => '退出登录';
@@ -455,7 +455,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stayFocused => '保持专注';
 
   @override
-  String get takeABreak => 'Take a Break';
+  String get takeABreak => '休息一下';
 
   @override
   String get priorityLow => '低';
@@ -467,19 +467,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get priorityHigh => '高';
 
   @override
-  String get statusTodo => 'To Do';
+  String get statusTodo => '待办';
 
   @override
-  String get statusPlanned => 'Planned';
+  String get statusPlanned => '已计划';
 
   @override
-  String get statusInProgress => 'In Progress';
+  String get statusInProgress => '进行中';
 
   @override
-  String get statusCompleted => 'Completed';
+  String get statusCompleted => '已完成';
 
   @override
-  String get statusPartial => 'Partial';
+  String get statusPartial => '部分';
 
   @override
   String get todaysProgress => '今日进度';
@@ -580,73 +580,101 @@ class AppLocalizationsZh extends AppLocalizations {
   String get setEstimate => '设置估算';
 
   @override
-  String get dayRange => 'Day Range';
+  String get dayRange => '日期范围';
 
   @override
-  String get setYourDayRange => 'Set Your Day Range';
+  String get setYourDayRange => '设置您的日期范围';
 
   @override
-  String get dayRangeDescription =>
-      'Configure when your working day starts and ends, and your daily estimate';
+  String get dayRangeDescription => '配置您的工作日开始和结束时间，以及您的每日估算';
 
   @override
-  String get dayStartTime => 'Day Start Time';
+  String get dayStartTime => '日开始时间';
 
   @override
-  String get dayEndTime => 'Day End Time';
+  String get dayEndTime => '日结束时间';
 
   @override
-  String get dailyEstimate => 'Daily Estimate';
+  String get dailyEstimate => '每日估算';
 
   @override
-  String get dailyEstimateDescription =>
-      'How many minutes do you estimate working per day?';
+  String get dailyEstimateDescription => '您估计每天工作多少分钟？';
 
   @override
-  String get editDayRange => 'Edit Day Range';
+  String get editDayRange => '编辑日期范围';
 
   @override
-  String get saveDayRange => 'Save Day Range';
+  String get saveDayRange => '保存日期范围';
 
   @override
-  String get dayRangeSaved => 'Day range saved successfully';
+  String get dayRangeSaved => '日期范围已成功保存';
 
   @override
-  String get dayRangeNotSet => 'Not set';
+  String get dayRangeNotSet => '未设置';
 
   @override
-  String get activeHoursCardTitle =>
-      'Want Alevi to understand your day better?';
+  String get activeHoursCardTitle => '想让Alevi更好地了解您的一天吗？';
 
   @override
-  String get activeHoursCardMessage =>
-      'Set your active hours (takes 10 seconds).';
+  String get activeHoursCardMessage => '设置您的活跃时间（需要10秒）。';
 
   @override
-  String get setActiveHours => 'Set active hours';
+  String get setActiveHours => '设置活跃时间';
 
   @override
-  String get notNow => 'Not now';
+  String get notNow => '稍后';
 
   @override
-  String get pleaseSelectDateAndTime => 'Please select both date and time';
+  String get pleaseSelectDateAndTime => '请同时选择日期和时间';
 
   @override
-  String get reminderMustBeInFuture =>
-      'Reminder must be set for a future date and time';
+  String get reminderMustBeInFuture => '提醒必须设置为未来的日期和时间';
 
   @override
-  String get tomorrow => 'Tomorrow';
+  String get tomorrow => '明天';
 
   @override
-  String get reminderEnabled => 'Reminder Enabled';
+  String get reminderEnabled => '提醒已启用';
 
   @override
-  String get noReminder => 'No Reminder';
+  String get noReminder => '无提醒';
 
   @override
-  String get selectDate => 'Select Date';
+  String get selectDate => '选择日期';
 
   @override
-  String get selectTime => 'Select Time';
+  String get selectTime => '选择时间';
+
+  @override
+  String get selectADateRange => '选择日期范围';
+
+  @override
+  String selected(String start, String end) {
+    return '已选择: $start → $end';
+  }
+
+  @override
+  String get planSelectedDays => '计划选定的日期';
+
+  @override
+  String get previewPlan => '预览计划';
+
+  @override
+  String get applyPlan => '应用计划';
+
+  @override
+  String get clearSelection => '清除选择';
+
+  @override
+  String overbookedBy(String time) {
+    return '超额预定 $time';
+  }
+
+  @override
+  String get moveLeftoversToNextDay => '将剩余任务移到第二天？';
+
+  @override
+  String days(int count) {
+    return '$count 天';
+  }
 }

@@ -257,6 +257,42 @@
   "reminderEnabled": "Reminder Enabled",
   "noReminder": "No Reminder",
   "selectDate": "Select Date",
-  "selectTime": "Select Time"
+  "selectTime": "Select Time",
+  "selectADateRange": "Select a date range",
+  "selected": "Selected: {start} → {end}",
+  "@selected": {
+    "description": "Selected date range label",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planSelectedDays": "Plan selected days",
+  "previewPlan": "Preview plan",
+  "applyPlan": "Apply plan",
+  "clearSelection": "Clear selection",
+  "overbookedBy": "Overbooked by {time}",
+  "@overbookedBy": {
+    "description": "Overbooked time warning",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moveLeftoversToNextDay": "Move leftovers to next day?",
+  "days": "{count} days",
+  "@days": {
+    "description": "Number of days in range",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
 

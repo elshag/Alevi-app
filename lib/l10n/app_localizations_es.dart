@@ -167,13 +167,14 @@ class AppLocalizationsEs extends AppLocalizations {
       '¡La configuración estará disponible pronto!';
 
   @override
-  String get languages => 'Languages';
+  String get languages => 'Idiomas';
 
   @override
-  String get notifications => 'Notifications';
+  String get notifications => 'Notificaciones';
 
   @override
-  String get manageNotifications => 'Manage your notification preferences';
+  String get manageNotifications =>
+      'Gestionar tus preferencias de notificaciones';
 
   @override
   String get logout => 'Cerrar sesión';
@@ -482,7 +483,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stayFocused => 'Mantén el enfoque';
 
   @override
-  String get takeABreak => 'Take a Break';
+  String get takeABreak => 'Tomar un descanso';
 
   @override
   String get priorityLow => 'Baja';
@@ -494,19 +495,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get priorityHigh => 'Alta';
 
   @override
-  String get statusTodo => 'To Do';
+  String get statusTodo => 'Por hacer';
 
   @override
-  String get statusPlanned => 'Planned';
+  String get statusPlanned => 'Planificado';
 
   @override
-  String get statusInProgress => 'In Progress';
+  String get statusInProgress => 'En progreso';
 
   @override
-  String get statusCompleted => 'Completed';
+  String get statusCompleted => 'Completado';
 
   @override
-  String get statusPartial => 'Partial';
+  String get statusPartial => 'Parcial';
 
   @override
   String get todaysProgress => 'Progreso de hoy';
@@ -612,73 +613,107 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setEstimate => 'Establecer estimación';
 
   @override
-  String get dayRange => 'Day Range';
+  String get dayRange => 'Rango de días';
 
   @override
-  String get setYourDayRange => 'Set Your Day Range';
+  String get setYourDayRange => 'Establecer tu rango de días';
 
   @override
   String get dayRangeDescription =>
-      'Configure when your working day starts and ends, and your daily estimate';
+      'Configura cuándo comienza y termina tu día laboral, y tu estimación diaria';
 
   @override
-  String get dayStartTime => 'Day Start Time';
+  String get dayStartTime => 'Hora de inicio del día';
 
   @override
-  String get dayEndTime => 'Day End Time';
+  String get dayEndTime => 'Hora de fin del día';
 
   @override
-  String get dailyEstimate => 'Daily Estimate';
+  String get dailyEstimate => 'Estimación diaria';
 
   @override
   String get dailyEstimateDescription =>
-      'How many minutes do you estimate working per day?';
+      '¿Cuántos minutos estimas trabajar por día?';
 
   @override
-  String get editDayRange => 'Edit Day Range';
+  String get editDayRange => 'Editar rango de días';
 
   @override
-  String get saveDayRange => 'Save Day Range';
+  String get saveDayRange => 'Guardar rango de días';
 
   @override
-  String get dayRangeSaved => 'Day range saved successfully';
+  String get dayRangeSaved => 'Rango de días guardado exitosamente';
 
   @override
-  String get dayRangeNotSet => 'Not set';
+  String get dayRangeNotSet => 'No establecido';
 
   @override
   String get activeHoursCardTitle =>
-      'Want Alevi to understand your day better?';
+      '¿Quieres que Alevi entienda mejor tu día?';
 
   @override
   String get activeHoursCardMessage =>
-      'Set your active hours (takes 10 seconds).';
+      'Establece tus horas activas (toma 10 segundos).';
 
   @override
-  String get setActiveHours => 'Set active hours';
+  String get setActiveHours => 'Establecer horas activas';
 
   @override
-  String get notNow => 'Not now';
+  String get notNow => 'Ahora no';
 
   @override
-  String get pleaseSelectDateAndTime => 'Please select both date and time';
+  String get pleaseSelectDateAndTime =>
+      'Por favor selecciona tanto la fecha como la hora';
 
   @override
   String get reminderMustBeInFuture =>
-      'Reminder must be set for a future date and time';
+      'El recordatorio debe establecerse para una fecha y hora futuras';
 
   @override
-  String get tomorrow => 'Tomorrow';
+  String get tomorrow => 'Mañana';
 
   @override
-  String get reminderEnabled => 'Reminder Enabled';
+  String get reminderEnabled => 'Recordatorio activado';
 
   @override
-  String get noReminder => 'No Reminder';
+  String get noReminder => 'Sin recordatorio';
 
   @override
-  String get selectDate => 'Select Date';
+  String get selectDate => 'Seleccionar fecha';
 
   @override
-  String get selectTime => 'Select Time';
+  String get selectTime => 'Seleccionar hora';
+
+  @override
+  String get selectADateRange => 'Seleccionar un rango de fechas';
+
+  @override
+  String selected(String start, String end) {
+    return 'Seleccionado: $start → $end';
+  }
+
+  @override
+  String get planSelectedDays => 'Planificar días seleccionados';
+
+  @override
+  String get previewPlan => 'Vista previa del plan';
+
+  @override
+  String get applyPlan => 'Aplicar plan';
+
+  @override
+  String get clearSelection => 'Limpiar selección';
+
+  @override
+  String overbookedBy(String time) {
+    return 'Sobrecargado por $time';
+  }
+
+  @override
+  String get moveLeftoversToNextDay => '¿Mover restos al día siguiente?';
+
+  @override
+  String days(int count) {
+    return '$count días';
+  }
 }

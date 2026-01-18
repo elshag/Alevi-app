@@ -164,13 +164,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsComingSoon => '設定は間もなく利用可能になります！';
 
   @override
-  String get languages => 'Languages';
+  String get languages => '言語';
 
   @override
-  String get notifications => 'Notifications';
+  String get notifications => '通知';
 
   @override
-  String get manageNotifications => 'Manage your notification preferences';
+  String get manageNotifications => '通知設定を管理';
 
   @override
   String get logout => 'ログアウト';
@@ -461,7 +461,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get stayFocused => '集中を保つ';
 
   @override
-  String get takeABreak => 'Take a Break';
+  String get takeABreak => '休憩を取る';
 
   @override
   String get priorityLow => '低';
@@ -473,19 +473,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get priorityHigh => '高';
 
   @override
-  String get statusTodo => 'To Do';
+  String get statusTodo => '未完了';
 
   @override
-  String get statusPlanned => 'Planned';
+  String get statusPlanned => '計画済み';
 
   @override
-  String get statusInProgress => 'In Progress';
+  String get statusInProgress => '進行中';
 
   @override
-  String get statusCompleted => 'Completed';
+  String get statusCompleted => '完了';
 
   @override
-  String get statusPartial => 'Partial';
+  String get statusPartial => '部分的';
 
   @override
   String get todaysProgress => '今日の進捗';
@@ -587,73 +587,101 @@ class AppLocalizationsJa extends AppLocalizations {
   String get setEstimate => '見積もりを設定';
 
   @override
-  String get dayRange => 'Day Range';
+  String get dayRange => '日の範囲';
 
   @override
-  String get setYourDayRange => 'Set Your Day Range';
+  String get setYourDayRange => '日の範囲を設定';
 
   @override
-  String get dayRangeDescription =>
-      'Configure when your working day starts and ends, and your daily estimate';
+  String get dayRangeDescription => '勤務日の開始と終了時刻、および1日の見積もりを設定';
 
   @override
-  String get dayStartTime => 'Day Start Time';
+  String get dayStartTime => '日の開始時刻';
 
   @override
-  String get dayEndTime => 'Day End Time';
+  String get dayEndTime => '日の終了時刻';
 
   @override
-  String get dailyEstimate => 'Daily Estimate';
+  String get dailyEstimate => '1日の見積もり';
 
   @override
-  String get dailyEstimateDescription =>
-      'How many minutes do you estimate working per day?';
+  String get dailyEstimateDescription => '1日に何分働くことを見積もりますか？';
 
   @override
-  String get editDayRange => 'Edit Day Range';
+  String get editDayRange => '日の範囲を編集';
 
   @override
-  String get saveDayRange => 'Save Day Range';
+  String get saveDayRange => '日の範囲を保存';
 
   @override
-  String get dayRangeSaved => 'Day range saved successfully';
+  String get dayRangeSaved => '日の範囲が正常に保存されました';
 
   @override
-  String get dayRangeNotSet => 'Not set';
+  String get dayRangeNotSet => '設定されていません';
 
   @override
-  String get activeHoursCardTitle =>
-      'Want Alevi to understand your day better?';
+  String get activeHoursCardTitle => 'Aleviにあなたの1日をより良く理解してもらいたいですか？';
 
   @override
-  String get activeHoursCardMessage =>
-      'Set your active hours (takes 10 seconds).';
+  String get activeHoursCardMessage => 'アクティブな時間を設定してください（10秒かかります）。';
 
   @override
-  String get setActiveHours => 'Set active hours';
+  String get setActiveHours => 'アクティブな時間を設定';
 
   @override
-  String get notNow => 'Not now';
+  String get notNow => '今はしない';
 
   @override
-  String get pleaseSelectDateAndTime => 'Please select both date and time';
+  String get pleaseSelectDateAndTime => '日付と時刻の両方を選択してください';
 
   @override
-  String get reminderMustBeInFuture =>
-      'Reminder must be set for a future date and time';
+  String get reminderMustBeInFuture => 'リマインダーは将来の日付と時刻に設定する必要があります';
 
   @override
-  String get tomorrow => 'Tomorrow';
+  String get tomorrow => '明日';
 
   @override
-  String get reminderEnabled => 'Reminder Enabled';
+  String get reminderEnabled => 'リマインダー有効';
 
   @override
-  String get noReminder => 'No Reminder';
+  String get noReminder => 'リマインダーなし';
 
   @override
-  String get selectDate => 'Select Date';
+  String get selectDate => '日付を選択';
 
   @override
-  String get selectTime => 'Select Time';
+  String get selectTime => '時刻を選択';
+
+  @override
+  String get selectADateRange => '日付範囲を選択';
+
+  @override
+  String selected(String start, String end) {
+    return '選択済み: $start → $end';
+  }
+
+  @override
+  String get planSelectedDays => '選択した日を計画';
+
+  @override
+  String get previewPlan => 'プランをプレビュー';
+
+  @override
+  String get applyPlan => 'プランを適用';
+
+  @override
+  String get clearSelection => '選択をクリア';
+
+  @override
+  String overbookedBy(String time) {
+    return '$time超過予約';
+  }
+
+  @override
+  String get moveLeftoversToNextDay => '残りを翌日に移動しますか？';
+
+  @override
+  String days(int count) {
+    return '$count日';
+  }
 }

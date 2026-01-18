@@ -58,6 +58,9 @@
   "settings": "Configuración",
   "managePreferences": "Gestionar tus preferencias",
   "settingsComingSoon": "¡La configuración estará disponible pronto!",
+  "languages": "Idiomas",
+  "notifications": "Notificaciones",
+  "manageNotifications": "Gestionar tus preferencias de notificaciones",
   "logout": "Cerrar sesión",
   "signOut": "Cerrar sesión de tu cuenta",
   "logoutConfirm": "¿Estás seguro de que quieres cerrar sesión?",
@@ -174,6 +177,7 @@
   "aiCoachResponse": "Entiendo. Analicemos las cosas juntos. ¿Cuál es la tarea más importante que necesitas completar hoy?",
   "aiCoachGenericResponse": "¡Esa es una gran pregunta! Déjame ayudarte con eso...",
   "stayFocused": "Mantén el enfoque",
+  "takeABreak": "Tomar un descanso",
   "breakMode": "Descanso",
   "aiConversation": "Conversación con IA",
   "whatShouldIDoNow": "¿Qué debo hacer ahora?",
@@ -199,6 +203,11 @@
   "priorityLow": "Baja",
   "priorityMedium": "Media",
   "priorityHigh": "Alta",
+  "statusTodo": "Por hacer",
+  "statusPlanned": "Planificado",
+  "statusInProgress": "En progreso",
+  "statusCompleted": "Completado",
+  "statusPartial": "Parcial",
   "todaysProgress": "Progreso de hoy",
   "tasksCompleted": "{completed} de {total} tareas completadas",
   "@tasksCompleted": {
@@ -218,6 +227,61 @@
   "customEstimate": "Personalizado",
   "minutes": "minutos",
   "hours": "horas",
-  "setEstimate": "Establecer estimación"
+  "setEstimate": "Establecer estimación",
+  "dayRange": "Rango de días",
+  "setYourDayRange": "Establecer tu rango de días",
+  "dayRangeDescription": "Configura cuándo comienza y termina tu día laboral, y tu estimación diaria",
+  "dayStartTime": "Hora de inicio del día",
+  "dayEndTime": "Hora de fin del día",
+  "dailyEstimate": "Estimación diaria",
+  "dailyEstimateDescription": "¿Cuántos minutos estimas trabajar por día?",
+  "editDayRange": "Editar rango de días",
+  "saveDayRange": "Guardar rango de días",
+  "dayRangeSaved": "Rango de días guardado exitosamente",
+  "dayRangeNotSet": "No establecido",
+  "activeHoursCardTitle": "¿Quieres que Alevi entienda mejor tu día?",
+  "activeHoursCardMessage": "Establece tus horas activas (toma 10 segundos).",
+  "setActiveHours": "Establecer horas activas",
+  "notNow": "Ahora no",
+  "pleaseSelectDateAndTime": "Por favor selecciona tanto la fecha como la hora",
+  "reminderMustBeInFuture": "El recordatorio debe establecerse para una fecha y hora futuras",
+  "tomorrow": "Mañana",
+  "reminderEnabled": "Recordatorio activado",
+  "noReminder": "Sin recordatorio",
+  "selectDate": "Seleccionar fecha",
+  "selectTime": "Seleccionar hora",
+  "selectADateRange": "Seleccionar un rango de fechas",
+  "selected": "Seleccionado: {start} → {end}",
+  "@selected": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planSelectedDays": "Planificar días seleccionados",
+  "previewPlan": "Vista previa del plan",
+  "applyPlan": "Aplicar plan",
+  "clearSelection": "Limpiar selección",
+  "overbookedBy": "Sobrecargado por {time}",
+  "@overbookedBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moveLeftoversToNextDay": "¿Mover restos al día siguiente?",
+  "days": "{count} días",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
 

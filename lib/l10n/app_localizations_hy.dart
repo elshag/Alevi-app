@@ -166,13 +166,14 @@ class AppLocalizationsHy extends AppLocalizations {
   String get settingsComingSoon => 'Կարգավորումները շուտով կհասանելի լինեն:';
 
   @override
-  String get languages => 'Languages';
+  String get languages => 'Լեզուներ';
 
   @override
-  String get notifications => 'Notifications';
+  String get notifications => 'Ծանուցումներ';
 
   @override
-  String get manageNotifications => 'Manage your notification preferences';
+  String get manageNotifications =>
+      'Կառավարել ծանուցումների նախապատվությունները';
 
   @override
   String get logout => 'Ելք';
@@ -484,7 +485,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get stayFocused => 'Մնացեք կենտրոնացված';
 
   @override
-  String get takeABreak => 'Take a Break';
+  String get takeABreak => 'Դադար առնել';
 
   @override
   String get priorityLow => 'Ցածր';
@@ -496,19 +497,19 @@ class AppLocalizationsHy extends AppLocalizations {
   String get priorityHigh => 'Բարձր';
 
   @override
-  String get statusTodo => 'To Do';
+  String get statusTodo => 'Կատարել';
 
   @override
-  String get statusPlanned => 'Planned';
+  String get statusPlanned => 'Պլանավորված';
 
   @override
-  String get statusInProgress => 'In Progress';
+  String get statusInProgress => 'Ընթացքի մեջ';
 
   @override
-  String get statusCompleted => 'Completed';
+  String get statusCompleted => 'Ավարտված';
 
   @override
-  String get statusPartial => 'Partial';
+  String get statusPartial => 'Մասնակի';
 
   @override
   String get todaysProgress => 'Այսօրվա առաջընթաց';
@@ -613,73 +614,107 @@ class AppLocalizationsHy extends AppLocalizations {
   String get setEstimate => 'Սահմանել գնահատական';
 
   @override
-  String get dayRange => 'Day Range';
+  String get dayRange => 'Օրերի միջակայք';
 
   @override
-  String get setYourDayRange => 'Set Your Day Range';
+  String get setYourDayRange => 'Սահմանել ձեր օրերի միջակայքը';
 
   @override
   String get dayRangeDescription =>
-      'Configure when your working day starts and ends, and your daily estimate';
+      'Կարգավորեք, թե երբ է սկսվում և ավարտվում ձեր աշխատանքային օրը, և ձեր օրական գնահատականը';
 
   @override
-  String get dayStartTime => 'Day Start Time';
+  String get dayStartTime => 'Օրվա սկզբի ժամ';
 
   @override
-  String get dayEndTime => 'Day End Time';
+  String get dayEndTime => 'Օրվա ավարտի ժամ';
 
   @override
-  String get dailyEstimate => 'Daily Estimate';
+  String get dailyEstimate => 'Օրական գնահատական';
 
   @override
   String get dailyEstimateDescription =>
-      'How many minutes do you estimate working per day?';
+      'Քանի՞ րոպե եք գնահատում աշխատել օրական:';
 
   @override
-  String get editDayRange => 'Edit Day Range';
+  String get editDayRange => 'Խմբագրել օրերի միջակայքը';
 
   @override
-  String get saveDayRange => 'Save Day Range';
+  String get saveDayRange => 'Պահպանել օրերի միջակայքը';
 
   @override
-  String get dayRangeSaved => 'Day range saved successfully';
+  String get dayRangeSaved => 'Օրերի միջակայքը հաջողությամբ պահպանվեց';
 
   @override
-  String get dayRangeNotSet => 'Not set';
+  String get dayRangeNotSet => 'Չի սահմանվել';
 
   @override
   String get activeHoursCardTitle =>
-      'Want Alevi to understand your day better?';
+      'Ցանկանու՞մ եք, որ Alevi-ն ավելի լավ հասկանա ձեր օրը:';
 
   @override
   String get activeHoursCardMessage =>
-      'Set your active hours (takes 10 seconds).';
+      'Սահմանեք ձեր ակտիվ ժամերը (տևում է 10 վայրկյան):';
 
   @override
-  String get setActiveHours => 'Set active hours';
+  String get setActiveHours => 'Սահմանել ակտիվ ժամերը';
 
   @override
-  String get notNow => 'Not now';
+  String get notNow => 'Հիմա ոչ';
 
   @override
-  String get pleaseSelectDateAndTime => 'Please select both date and time';
+  String get pleaseSelectDateAndTime =>
+      'Խնդրում ենք ընտրել և՛ ամսաթիվը, և՛ ժամը';
 
   @override
   String get reminderMustBeInFuture =>
-      'Reminder must be set for a future date and time';
+      'Հիշեցումը պետք է սահմանվի ապագա ամսաթվի և ժամի համար';
 
   @override
-  String get tomorrow => 'Tomorrow';
+  String get tomorrow => 'Վաղը';
 
   @override
-  String get reminderEnabled => 'Reminder Enabled';
+  String get reminderEnabled => 'Հիշեցումը միացված է';
 
   @override
-  String get noReminder => 'No Reminder';
+  String get noReminder => 'Հիշեցում չկա';
 
   @override
-  String get selectDate => 'Select Date';
+  String get selectDate => 'Ընտրել ամսաթիվ';
 
   @override
-  String get selectTime => 'Select Time';
+  String get selectTime => 'Ընտրել ժամ';
+
+  @override
+  String get selectADateRange => 'Ընտրել ամսաթվերի միջակայք';
+
+  @override
+  String selected(String start, String end) {
+    return 'Ընտրված: $start → $end';
+  }
+
+  @override
+  String get planSelectedDays => 'Պլանավորել ընտրված օրերը';
+
+  @override
+  String get previewPlan => 'Նախադիտել պլանը';
+
+  @override
+  String get applyPlan => 'Կիրառել պլանը';
+
+  @override
+  String get clearSelection => 'Մաքրել ընտրությունը';
+
+  @override
+  String overbookedBy(String time) {
+    return 'Գերքվոտացած է $time';
+  }
+
+  @override
+  String get moveLeftoversToNextDay => 'Տեղափոխե՞լ մնացորդները հաջորդ օրը:';
+
+  @override
+  String days(int count) {
+    return '$count օր';
+  }
 }

@@ -17,6 +17,24 @@ class DraftPlan {
   }
 }
 
+class MultiDayDraftPlan {
+  final Map<DateTime, DraftPlan> plansByDate;
+  final List<Task> unplannedTasks;
+  final List<String> explanations;
+
+  MultiDayDraftPlan({
+    required this.plansByDate,
+    required this.unplannedTasks,
+    required this.explanations,
+  });
+
+  int get totalPlannedTasks {
+    return plansByDate.values.fold(0, (sum, plan) => sum + plan.totalPlannedTasks);
+  }
+
+  List<DateTime> get dates => plansByDate.keys.toList()..sort();
+}
+
 class PlannedTaskItem {
   final Task task;
   final PlannedBlock plannedBlock;

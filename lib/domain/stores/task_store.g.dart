@@ -243,6 +243,16 @@ mixin _$TaskStore on _TaskStore, Store {
     );
   }
 
+  late final _$applyAiPlanAsyncAction = AsyncAction(
+    '_TaskStore.applyAiPlan',
+    context: context,
+  );
+
+  @override
+  Future<void> applyAiPlan(Map<String, PlannedBlock> taskBlocks) {
+    return _$applyAiPlanAsyncAction.run(() => super.applyAiPlan(taskBlocks));
+  }
+
   late final _$handleNotificationActionAsyncAction = AsyncAction(
     '_TaskStore.handleNotificationAction',
     context: context,

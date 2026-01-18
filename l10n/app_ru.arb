@@ -58,6 +58,9 @@
   "settings": "Настройки",
   "managePreferences": "Управление настройками",
   "settingsComingSoon": "Настройки скоро появятся!",
+  "languages": "Языки",
+  "notifications": "Уведомления",
+  "manageNotifications": "Управление настройками уведомлений",
   "logout": "Выйти",
   "signOut": "Выйти из аккаунта",
   "logoutConfirm": "Вы уверены, что хотите выйти?",
@@ -174,6 +177,7 @@
   "aiCoachResponse": "Я понимаю. Давайте разберем все вместе. Какая самая важная задача, которую вам нужно выполнить сегодня?",
   "aiCoachGenericResponse": "Отличный вопрос! Позвольте мне помочь вам с этим...",
   "stayFocused": "Оставайтесь сосредоточенными",
+  "takeABreak": "Сделать перерыв",
   "breakMode": "Перерыв",
   "aiConversation": "ИИ-разговор",
   "whatShouldIDoNow": "Что мне делать сейчас?",
@@ -199,6 +203,11 @@
   "priorityLow": "Низкий",
   "priorityMedium": "Средний",
   "priorityHigh": "Высокий",
+  "statusTodo": "К выполнению",
+  "statusPlanned": "Запланировано",
+  "statusInProgress": "В процессе",
+  "statusCompleted": "Выполнено",
+  "statusPartial": "Частично",
   "todaysProgress": "Прогресс за сегодня",
   "tasksCompleted": "{completed} из {total} задач выполнено",
   "@tasksCompleted": {
@@ -218,6 +227,61 @@
   "customEstimate": "Пользовательская",
   "minutes": "минуты",
   "hours": "часы",
-  "setEstimate": "Установить оценку"
+  "setEstimate": "Установить оценку",
+  "dayRange": "Диапазон дней",
+  "setYourDayRange": "Установить диапазон дней",
+  "dayRangeDescription": "Настройте, когда начинается и заканчивается ваш рабочий день, и вашу ежедневную оценку",
+  "dayStartTime": "Время начала дня",
+  "dayEndTime": "Время окончания дня",
+  "dailyEstimate": "Ежедневная оценка",
+  "dailyEstimateDescription": "Сколько минут вы планируете работать в день?",
+  "editDayRange": "Редактировать диапазон дней",
+  "saveDayRange": "Сохранить диапазон дней",
+  "dayRangeSaved": "Диапазон дней успешно сохранен",
+  "dayRangeNotSet": "Не установлено",
+  "activeHoursCardTitle": "Хотите, чтобы Alevi лучше понимал ваш день?",
+  "activeHoursCardMessage": "Установите свои активные часы (занимает 10 секунд).",
+  "setActiveHours": "Установить активные часы",
+  "notNow": "Не сейчас",
+  "pleaseSelectDateAndTime": "Пожалуйста, выберите и дату, и время",
+  "reminderMustBeInFuture": "Напоминание должно быть установлено на будущую дату и время",
+  "tomorrow": "Завтра",
+  "reminderEnabled": "Напоминание включено",
+  "noReminder": "Без напоминания",
+  "selectDate": "Выбрать дату",
+  "selectTime": "Выбрать время",
+  "selectADateRange": "Выбрать диапазон дат",
+  "selected": "Выбрано: {start} → {end}",
+  "@selected": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planSelectedDays": "Запланировать выбранные дни",
+  "previewPlan": "Предпросмотр плана",
+  "applyPlan": "Применить план",
+  "clearSelection": "Очистить выбор",
+  "overbookedBy": "Перезагружено на {time}",
+  "@overbookedBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moveLeftoversToNextDay": "Переместить остатки на следующий день?",
+  "days": "{count} дней",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
 

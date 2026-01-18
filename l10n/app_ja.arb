@@ -58,6 +58,9 @@
   "settings": "設定",
   "managePreferences": "設定を管理",
   "settingsComingSoon": "設定は間もなく利用可能になります！",
+  "languages": "言語",
+  "notifications": "通知",
+  "manageNotifications": "通知設定を管理",
   "logout": "ログアウト",
   "signOut": "アカウントからサインアウト",
   "logoutConfirm": "ログアウトしてもよろしいですか？",
@@ -174,6 +177,7 @@
   "aiCoachResponse": "理解しました。一緒に整理しましょう。今日完了する必要がある最も重要なタスクは何ですか？",
   "aiCoachGenericResponse": "素晴らしい質問です！その点でお手伝いさせてください...",
   "stayFocused": "集中を保つ",
+  "takeABreak": "休憩を取る",
   "breakMode": "休憩",
   "aiConversation": "AI会話",
   "whatShouldIDoNow": "今何をすべきですか？",
@@ -199,6 +203,11 @@
   "priorityLow": "低",
   "priorityMedium": "中",
   "priorityHigh": "高",
+  "statusTodo": "未完了",
+  "statusPlanned": "計画済み",
+  "statusInProgress": "進行中",
+  "statusCompleted": "完了",
+  "statusPartial": "部分的",
   "todaysProgress": "今日の進捗",
   "tasksCompleted": "{completed}/{total} タスク完了",
   "@tasksCompleted": {
@@ -218,6 +227,61 @@
   "customEstimate": "カスタム",
   "minutes": "分",
   "hours": "時間",
-  "setEstimate": "見積もりを設定"
+  "setEstimate": "見積もりを設定",
+  "dayRange": "日の範囲",
+  "setYourDayRange": "日の範囲を設定",
+  "dayRangeDescription": "勤務日の開始と終了時刻、および1日の見積もりを設定",
+  "dayStartTime": "日の開始時刻",
+  "dayEndTime": "日の終了時刻",
+  "dailyEstimate": "1日の見積もり",
+  "dailyEstimateDescription": "1日に何分働くことを見積もりますか？",
+  "editDayRange": "日の範囲を編集",
+  "saveDayRange": "日の範囲を保存",
+  "dayRangeSaved": "日の範囲が正常に保存されました",
+  "dayRangeNotSet": "設定されていません",
+  "activeHoursCardTitle": "Aleviにあなたの1日をより良く理解してもらいたいですか？",
+  "activeHoursCardMessage": "アクティブな時間を設定してください（10秒かかります）。",
+  "setActiveHours": "アクティブな時間を設定",
+  "notNow": "今はしない",
+  "pleaseSelectDateAndTime": "日付と時刻の両方を選択してください",
+  "reminderMustBeInFuture": "リマインダーは将来の日付と時刻に設定する必要があります",
+  "tomorrow": "明日",
+  "reminderEnabled": "リマインダー有効",
+  "noReminder": "リマインダーなし",
+  "selectDate": "日付を選択",
+  "selectTime": "時刻を選択",
+  "selectADateRange": "日付範囲を選択",
+  "selected": "選択済み: {start} → {end}",
+  "@selected": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planSelectedDays": "選択した日を計画",
+  "previewPlan": "プランをプレビュー",
+  "applyPlan": "プランを適用",
+  "clearSelection": "選択をクリア",
+  "overbookedBy": "{time}超過予約",
+  "@overbookedBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moveLeftoversToNextDay": "残りを翌日に移動しますか？",
+  "days": "{count}日",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
 

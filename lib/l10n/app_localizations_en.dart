@@ -672,4 +672,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectTime => 'Select Time';
+
+  @override
+  String get selectADateRange => 'Select a date range';
+
+  @override
+  String selected(String start, String end) {
+    return 'Selected: $start → $end';
+  }
+
+  @override
+  String get planSelectedDays => 'Plan selected days';
+
+  @override
+  String get previewPlan => 'Preview plan';
+
+  @override
+  String get applyPlan => 'Apply plan';
+
+  @override
+  String get clearSelection => 'Clear selection';
+
+  @override
+  String overbookedBy(String time) {
+    return 'Overbooked by $time';
+  }
+
+  @override
+  String get moveLeftoversToNextDay => 'Move leftovers to next day?';
+
+  @override
+  String days(int count) {
+    return '$count days';
+  }
 }

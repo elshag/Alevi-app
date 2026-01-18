@@ -168,6 +168,202 @@ class AiPlanningService {
     return plannedTasks;
   }
 
+  Future<MultiDayDraftPlan> createDraftPlanForRange({
+    required List<Task> allTasks,
+    required int? dayStartTime,
+    required int? dayEndTime,
+    required List<DateTime> dateRange,
+  }) async {
+    final flexibleTasks = allTasks.where((t) => t.isUnplanned && t.status != TaskStatus.completed).toList();
+    
+    if (flexibleTasks.isEmpty) {
+      return MultiDayDraftPlan(
+        plansByDate: {},
+        unplannedTasks: [],
+        explanations: ['No unplanned tasks to distribute.'],
+      );
+    }
+
+    final startHour = dayStartTime ?? 6;
+    final endHour = dayEndTime ?? 22;
+    final totalAvailableMinutes = (endHour - startHour) * 60;
+    final bufferMinutes = (totalAvailableMinutes * 0.15).round();
+    final usableMinutesPerDay = totalAvailableMinutes - bufferMinutes;
+
+    flexibleTasks.sort((a, b) {
+      final priorityOrder = {'high': 0, 'medium': 1, 'low': 2};
+      final aPriority = priorityOrder[a.priority] ?? 1;
+      final bPriority = priorityOrder[b.priority] ?? 1;
+      if (aPriority != bPriority) return aPriority.compareTo(bPriority);
+      
+      final aEstimate = a.estimate ?? 60;
+      final bEstimate = b.estimate ?? 60;
+      return bEstimate.compareTo(aEstimate);
+    });
+
+    final plansByDate = <DateTime, DraftPlan>{};
+    final explanations = <String>[];
+    final unplannedTasks = <Task>[];
+    
+    final tasksPerDay = (flexibleTasks.length / dateRange.length).ceil();
+    var taskIndex = 0;
+    var totalPlannedMinutes = 0;
+    var totalOverbookedMinutes = 0;
+
+    for (final date in dateRange) {
+      final dateKey = DateTime(date.year, date.month, date.day);
+      final tasksForDay = <Task>[];
+      var dayPlannedMinutes = 0;
+      
+      while (taskIndex < flexibleTasks.length && tasksForDay.length < tasksPerDay * 2) {
+        final task = flexibleTasks[taskIndex];
+        final taskEstimate = task.estimate ?? 60;
+        
+        if (dayPlannedMinutes + taskEstimate <= usableMinutesPerDay) {
+          tasksForDay.add(task);
+          dayPlannedMinutes += taskEstimate;
+          totalPlannedMinutes += taskEstimate;
+          taskIndex++;
+        } else if (tasksForDay.isEmpty) {
+          tasksForDay.add(task);
+          final overbooked = (dayPlannedMinutes + taskEstimate) - usableMinutesPerDay;
+          dayPlannedMinutes += taskEstimate;
+          totalPlannedMinutes += taskEstimate;
+          totalOverbookedMinutes += overbooked;
+          taskIndex++;
+          break;
+        } else {
+          break;
+        }
+      }
+
+      if (tasksForDay.isEmpty) {
+        continue;
+      }
+
+      final dayPlan = await _createPlanForDay(
+        tasks: tasksForDay,
+        dayStartTime: startHour,
+        dayEndTime: endHour,
+        plannedMinutes: dayPlannedMinutes,
+        usableMinutes: usableMinutesPerDay,
+      );
+
+      plansByDate[dateKey] = dayPlan;
+      
+      if (dayPlannedMinutes > usableMinutesPerDay) {
+        final overbooked = dayPlannedMinutes - usableMinutesPerDay;
+        explanations.add('${_formatDate(date)}: Overbooked by ${_formatMinutes(overbooked)}');
+      }
+    }
+
+    while (taskIndex < flexibleTasks.length) {
+      unplannedTasks.add(flexibleTasks[taskIndex]);
+      taskIndex++;
+    }
+
+    if (totalOverbookedMinutes > 0) {
+      explanations.insert(0, 'Overbooked by ${_formatMinutes(totalOverbookedMinutes)}');
+    }
+
+    if (plansByDate.isEmpty) {
+      explanations.add('No tasks could be planned for the selected range.');
+    } else {
+      explanations.insert(0, 'Planned ${totalPlannedMinutes} minutes across ${plansByDate.length} day${plansByDate.length > 1 ? 's' : ''}');
+    }
+
+    return MultiDayDraftPlan(
+      plansByDate: plansByDate,
+      unplannedTasks: unplannedTasks,
+      explanations: explanations,
+    );
+  }
+
+  Future<DraftPlan> _createPlanForDay({
+    required List<Task> tasks,
+    required int dayStartTime,
+    required int dayEndTime,
+    required int plannedMinutes,
+    required int usableMinutes,
+  }) async {
+    final tasksByBlock = <PlannedBlock, List<PlannedTaskItem>>{
+      PlannedBlock.morning: [],
+      PlannedBlock.afternoon: [],
+      PlannedBlock.evening: [],
+    };
+
+    final morningCapacity = ((dayEndTime - dayStartTime) / 3 * 60).round();
+    final afternoonCapacity = ((dayEndTime - dayStartTime) / 3 * 60).round();
+    final eveningCapacity = ((dayEndTime - dayStartTime) / 3 * 60).round();
+
+    int morningMinutes = 0;
+    int afternoonMinutes = 0;
+    int eveningMinutes = 0;
+
+    for (final task in tasks) {
+      final taskEstimate = task.estimate ?? 60;
+      PlannedBlock? selectedBlock;
+
+      if (task.priority == 'high' && morningMinutes + taskEstimate <= morningCapacity) {
+        selectedBlock = PlannedBlock.morning;
+        morningMinutes += taskEstimate;
+      } else if (afternoonMinutes + taskEstimate <= afternoonCapacity) {
+        selectedBlock = PlannedBlock.afternoon;
+        afternoonMinutes += taskEstimate;
+      } else if (eveningMinutes + taskEstimate <= eveningCapacity) {
+        selectedBlock = PlannedBlock.evening;
+        eveningMinutes += taskEstimate;
+      } else if (morningMinutes + taskEstimate <= morningCapacity) {
+        selectedBlock = PlannedBlock.morning;
+        morningMinutes += taskEstimate;
+      } else {
+        selectedBlock = PlannedBlock.afternoon;
+        afternoonMinutes += taskEstimate;
+      }
+
+      final order = tasksByBlock[selectedBlock]!.length;
+      tasksByBlock[selectedBlock]!.add(PlannedTaskItem(
+        task: task,
+        plannedBlock: selectedBlock,
+        order: order,
+      ));
+    }
+
+    final explanations = <String>[];
+    if (tasksByBlock[PlannedBlock.morning]!.isNotEmpty) {
+      explanations.add('${tasksByBlock[PlannedBlock.morning]!.length} task${tasksByBlock[PlannedBlock.morning]!.length > 1 ? 's' : ''} in morning');
+    }
+    if (tasksByBlock[PlannedBlock.afternoon]!.isNotEmpty) {
+      explanations.add('${tasksByBlock[PlannedBlock.afternoon]!.length} task${tasksByBlock[PlannedBlock.afternoon]!.length > 1 ? 's' : ''} in afternoon');
+    }
+    if (tasksByBlock[PlannedBlock.evening]!.isNotEmpty) {
+      explanations.add('${tasksByBlock[PlannedBlock.evening]!.length} task${tasksByBlock[PlannedBlock.evening]!.length > 1 ? 's' : ''} in evening');
+    }
+
+    return DraftPlan(
+      tasksByBlock: tasksByBlock,
+      unplannedTasks: [],
+      explanations: explanations,
+    );
+  }
+
+  String _formatDate(DateTime date) {
+    final months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return '${months[date.month - 1]} ${date.day}';
+  }
+
+  String _formatMinutes(int minutes) {
+    if (minutes < 60) {
+      return '$minutes min';
+    }
+    final hours = minutes ~/ 60;
+    final mins = minutes % 60;
+    if (mins == 0) {
+      return '$hours ${hours == 1 ? 'hour' : 'hours'}';
+    }
+    return '$hours ${hours == 1 ? 'hour' : 'hours'} $mins min';
+  }
+
   bool get canUseAiPlanning => _subscriptionStore.isSubscribed;
 }
 

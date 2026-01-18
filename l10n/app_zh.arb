@@ -58,6 +58,9 @@
   "settings": "设置",
   "managePreferences": "管理偏好设置",
   "settingsComingSoon": "设置即将推出！",
+  "languages": "语言",
+  "notifications": "通知",
+  "manageNotifications": "管理通知偏好设置",
   "logout": "退出登录",
   "signOut": "退出您的账户",
   "logoutConfirm": "您确定要退出登录吗？",
@@ -174,6 +177,7 @@
   "aiCoachResponse": "我理解。让我们一起分解问题。今天您需要完成的最重要的任务是什么？",
   "aiCoachGenericResponse": "这是一个很好的问题！让我帮您解决...",
   "stayFocused": "保持专注",
+  "takeABreak": "休息一下",
   "breakMode": "休息",
   "aiConversation": "AI对话",
   "whatShouldIDoNow": "我现在应该做什么？",
@@ -199,6 +203,11 @@
   "priorityLow": "低",
   "priorityMedium": "中",
   "priorityHigh": "高",
+  "statusTodo": "待办",
+  "statusPlanned": "已计划",
+  "statusInProgress": "进行中",
+  "statusCompleted": "已完成",
+  "statusPartial": "部分",
   "todaysProgress": "今日进度",
   "tasksCompleted": "已完成 {completed}/{total} 个任务",
   "@tasksCompleted": {
@@ -218,6 +227,61 @@
   "customEstimate": "自定义",
   "minutes": "分钟",
   "hours": "小时",
-  "setEstimate": "设置估算"
+  "setEstimate": "设置估算",
+  "dayRange": "日期范围",
+  "setYourDayRange": "设置您的日期范围",
+  "dayRangeDescription": "配置您的工作日开始和结束时间，以及您的每日估算",
+  "dayStartTime": "日开始时间",
+  "dayEndTime": "日结束时间",
+  "dailyEstimate": "每日估算",
+  "dailyEstimateDescription": "您估计每天工作多少分钟？",
+  "editDayRange": "编辑日期范围",
+  "saveDayRange": "保存日期范围",
+  "dayRangeSaved": "日期范围已成功保存",
+  "dayRangeNotSet": "未设置",
+  "activeHoursCardTitle": "想让Alevi更好地了解您的一天吗？",
+  "activeHoursCardMessage": "设置您的活跃时间（需要10秒）。",
+  "setActiveHours": "设置活跃时间",
+  "notNow": "稍后",
+  "pleaseSelectDateAndTime": "请同时选择日期和时间",
+  "reminderMustBeInFuture": "提醒必须设置为未来的日期和时间",
+  "tomorrow": "明天",
+  "reminderEnabled": "提醒已启用",
+  "noReminder": "无提醒",
+  "selectDate": "选择日期",
+  "selectTime": "选择时间",
+  "selectADateRange": "选择日期范围",
+  "selected": "已选择: {start} → {end}",
+  "@selected": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "planSelectedDays": "计划选定的日期",
+  "previewPlan": "预览计划",
+  "applyPlan": "应用计划",
+  "clearSelection": "清除选择",
+  "overbookedBy": "超额预定 {time}",
+  "@overbookedBy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moveLeftoversToNextDay": "将剩余任务移到第二天？",
+  "days": "{count} 天",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
 

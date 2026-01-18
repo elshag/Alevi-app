@@ -28,19 +28,89 @@ abstract class _PlannerStore with Store {
   DateTime selectedDate = DateTime.now();
 
   @observable
+  DateTime? rangeStart;
+
+  @observable
+  DateTime? rangeEnd;
+
+  @observable
   ObservableList<SchedulePeriod> schedule = ObservableList<SchedulePeriod>.of([]);
+
+  @observable
+  ObservableMap<DateTime, ObservableList<SchedulePeriod>> plannedByDate = ObservableMap<DateTime, ObservableList<SchedulePeriod>>.of({});
 
   @observable
   bool isLoading = false;
 
+  @computed
+  List<DateTime> get selectedRangeDays {
+    if (rangeStart == null || rangeEnd == null) {
+      return [selectedDate];
+    }
+    final start = rangeStart!.isBefore(rangeEnd!) ? rangeStart! : rangeEnd!;
+    final end = rangeStart!.isBefore(rangeEnd!) ? rangeEnd! : rangeStart!;
+    final days = <DateTime>[];
+    var current = DateTime(start.year, start.month, start.day);
+    final endDate = DateTime(end.year, end.month, end.day);
+    while (!current.isAfter(endDate)) {
+      days.add(current);
+      current = current.add(const Duration(days: 1));
+    }
+    return days;
+  }
+
+  @computed
+  bool get hasRange => rangeStart != null && rangeEnd != null;
+
   @action
   void setSelectedDate(DateTime date) {
     selectedDate = date;
+    if (hasRange) {
+      rangeStart = null;
+      rangeEnd = null;
+    }
+    _updateSchedule();
+  }
+
+  @action
+  void handleDateTap(DateTime date) {
+    if (rangeStart == null) {
+      rangeStart = date;
+      rangeEnd = null;
+    } else if (rangeEnd == null) {
+      rangeEnd = date;
+      if (rangeEnd!.isBefore(rangeStart!)) {
+        final temp = rangeStart;
+        rangeStart = rangeEnd;
+        rangeEnd = temp;
+      }
+      selectedDate = rangeStart!;
+      _updateSchedule();
+    } else {
+      rangeStart = date;
+      rangeEnd = null;
+      selectedDate = date;
+      _updateSchedule();
+    }
+  }
+
+  @action
+  void clearRange() {
+    rangeStart = null;
+    rangeEnd = null;
     _updateSchedule();
   }
 
   @action
   void _updateSchedule() {
+    if (hasRange) {
+      _updateMultiDaySchedule();
+    } else {
+      _updateSingleDaySchedule();
+    }
+  }
+
+  void _updateSingleDaySchedule() {
     final allTasks = _taskStore.tasks;
     
     final morningTasks = allTasks
@@ -101,6 +171,93 @@ abstract class _PlannerStore with Store {
     ]);
   }
 
+  void _updateMultiDaySchedule() {
+    final newPlannedByDate = <DateTime, ObservableList<SchedulePeriod>>{};
+    
+    for (final date in selectedRangeDays) {
+      final dateKey = DateTime(date.year, date.month, date.day);
+      final tasksForDate = _getTasksForDate(date);
+      
+      final morningTasks = tasksForDate
+          .where((t) => t.plannedBlock == PlannedBlock.morning && t.status != TaskStatus.completed)
+          .map((t) => ScheduleTask(
+                title: t.title,
+                time: _formatTime(t.startTime),
+                duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+                taskId: t.id,
+                task: t,
+              ))
+          .toList();
+
+      final afternoonTasks = tasksForDate
+          .where((t) => t.plannedBlock == PlannedBlock.afternoon && t.status != TaskStatus.completed)
+          .map((t) => ScheduleTask(
+                title: t.title,
+                time: _formatTime(t.startTime),
+                duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+                taskId: t.id,
+                task: t,
+              ))
+          .toList();
+
+      final eveningTasks = tasksForDate
+          .where((t) => t.plannedBlock == PlannedBlock.evening && t.status != TaskStatus.completed)
+          .map((t) => ScheduleTask(
+                title: t.title,
+                time: _formatTime(t.startTime),
+                duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+                taskId: t.id,
+                task: t,
+              ))
+          .toList();
+
+      newPlannedByDate[dateKey] = ObservableList<SchedulePeriod>.of([
+        SchedulePeriod(
+          period: "Morning",
+          time: "6:00 AM - 12:00 PM",
+          color: "#FCD34D",
+          plannedBlock: PlannedBlock.morning,
+          tasks: morningTasks,
+        ),
+        SchedulePeriod(
+          period: "Afternoon",
+          time: "12:00 PM - 6:00 PM",
+          color: "#FB923C",
+          plannedBlock: PlannedBlock.afternoon,
+          tasks: afternoonTasks,
+        ),
+        SchedulePeriod(
+          period: "Evening",
+          time: "6:00 PM - 11:00 PM",
+          color: "#818CF8",
+          plannedBlock: PlannedBlock.evening,
+          tasks: eveningTasks,
+        ),
+      ]);
+    }
+    
+    plannedByDate = ObservableMap<DateTime, ObservableList<SchedulePeriod>>.of(newPlannedByDate);
+    
+    if (selectedRangeDays.isNotEmpty) {
+      final firstDay = selectedRangeDays.first;
+      final firstDayKey = DateTime(firstDay.year, firstDay.month, firstDay.day);
+      schedule = plannedByDate[firstDayKey] ?? ObservableList<SchedulePeriod>.of([]);
+    }
+  }
+
+  List<Task> _getTasksForDate(DateTime date) {
+    final allTasks = _taskStore.tasks;
+    final dateKey = DateTime(date.year, date.month, date.day);
+    
+    if (plannedByDate.containsKey(dateKey)) {
+      final periods = plannedByDate[dateKey]!;
+      final taskIds = periods.expand((p) => p.tasks.map((t) => t.taskId)).whereType<String>().toSet();
+      return allTasks.where((t) => taskIds.contains(t.id)).toList();
+    }
+    
+    return allTasks;
+  }
+
   String _formatTime(DateTime? time) {
     if (time == null) return 'Not scheduled';
     final hour = time.hour;
@@ -108,6 +265,76 @@ abstract class _PlannerStore with Store {
     final period = hour >= 12 ? 'PM' : 'AM';
     final displayHour = hour > 12 ? hour - 12 : (hour == 0 ? 12 : hour);
     return '$displayHour:$minute $period';
+  }
+
+  @action
+  void setPlannedTasksForDate(DateTime date, Map<String, PlannedBlock> taskBlocks) {
+    final dateKey = DateTime(date.year, date.month, date.day);
+    final tasksForDate = <Task>[];
+    
+    for (final entry in taskBlocks.entries) {
+      final task = _taskStore.tasks.firstWhere((t) => t.id == entry.key, orElse: () => throw Exception('Task not found'));
+      tasksForDate.add(task);
+    }
+    
+    final morningTasks = tasksForDate
+        .where((t) => taskBlocks[t.id] == PlannedBlock.morning)
+        .map((t) => ScheduleTask(
+              title: t.title,
+              time: _formatTime(t.startTime),
+              duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+              taskId: t.id,
+              task: t,
+            ))
+        .toList();
+
+    final afternoonTasks = tasksForDate
+        .where((t) => taskBlocks[t.id] == PlannedBlock.afternoon)
+        .map((t) => ScheduleTask(
+              title: t.title,
+              time: _formatTime(t.startTime),
+              duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+              taskId: t.id,
+              task: t,
+            ))
+        .toList();
+
+    final eveningTasks = tasksForDate
+        .where((t) => taskBlocks[t.id] == PlannedBlock.evening)
+        .map((t) => ScheduleTask(
+              title: t.title,
+              time: _formatTime(t.startTime),
+              duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+              taskId: t.id,
+              task: t,
+            ))
+        .toList();
+
+    plannedByDate[dateKey] = ObservableList<SchedulePeriod>.of([
+      SchedulePeriod(
+        period: "Morning",
+        time: "6:00 AM - 12:00 PM",
+        color: "#FCD34D",
+        plannedBlock: PlannedBlock.morning,
+        tasks: morningTasks,
+      ),
+      SchedulePeriod(
+        period: "Afternoon",
+        time: "12:00 PM - 6:00 PM",
+        color: "#FB923C",
+        plannedBlock: PlannedBlock.afternoon,
+        tasks: afternoonTasks,
+      ),
+      SchedulePeriod(
+        period: "Evening",
+        time: "6:00 PM - 11:00 PM",
+        color: "#818CF8",
+        plannedBlock: PlannedBlock.evening,
+        tasks: eveningTasks,
+      ),
+    ]);
+    
+    _updateSchedule();
   }
 
   @computed

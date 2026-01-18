@@ -1361,6 +1361,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Time'**
   String get selectTime;
+
+  /// No description provided for @selectADateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a date range'**
+  String get selectADateRange;
+
+  /// Selected date range label
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {start} → {end}'**
+  String selected(String start, String end);
+
+  /// No description provided for @planSelectedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan selected days'**
+  String get planSelectedDays;
+
+  /// No description provided for @previewPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview plan'**
+  String get previewPlan;
+
+  /// No description provided for @applyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply plan'**
+  String get applyPlan;
+
+  /// No description provided for @clearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get clearSelection;
+
+  /// Overbooked time warning
+  ///
+  /// In en, this message translates to:
+  /// **'Overbooked by {time}'**
+  String overbookedBy(String time);
+
+  /// No description provided for @moveLeftoversToNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Move leftovers to next day?'**
+  String get moveLeftoversToNextDay;
+
+  /// Number of days in range
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String days(int count);
 }
 
 class _AppLocalizationsDelegate
