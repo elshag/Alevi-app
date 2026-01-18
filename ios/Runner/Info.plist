@@ -47,5 +47,18 @@
 	<true/>
 	<key>FirebaseAppDelegateProxyEnabled</key>
 	<false/>
+	<key>GIDClientID</key>
+	<string>94595859096-9e20vcok2eegtjado3ivc6t87svd2dur.apps.googleusercontent.com</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.94595859096-9e20vcok2eegtjado3ivc6t87svd2dur</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

@@ -13,7 +13,6 @@ import '../theme/app_colors.dart';
 import '../widgets/coach/coach_header.dart';
 import '../widgets/coach/message_bubble.dart';
 import '../widgets/coach/message_input.dart';
-import '../widgets/auth/login_modal.dart';
 
 class CoachScreen extends StatefulWidget {
   final CoachStore coachStore;
@@ -34,7 +33,6 @@ class _CoachScreenState extends State<CoachScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkAuthentication();
       _initializeMessages();
     });
   }
@@ -53,20 +51,8 @@ class _CoachScreenState extends State<CoachScreen> {
     super.dispose();
   }
 
-  void _checkAuthentication() {
-    if (!_authStore.isAuthenticated && mounted) {
-      showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (context) => const LoginModal(),
-      );
-    }
-  }
-
   void _sendMessage() {
     if (!_authStore.isAuthenticated) {
-      _checkAuthentication();
       return;
     }
 

@@ -7,8 +7,6 @@ import '../screens/coach_screen.dart';
 import '../screens/focus_screen.dart';
 import '../screens/planner_screen.dart';
 import '../screens/login_screen.dart';
-import '../screens/register_screen.dart';
-import '../screens/forgot_password_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/tasks_story_screen.dart';
 import '../screens/onboarding_screen.dart';
@@ -74,7 +72,7 @@ class AppRouter {
         path: AppRoutes.addTask,
         pageBuilder: (context, state) => _buildModalScalePage(
           state: state,
-          child: AddTaskScreen(taskStore: getIt<TaskStore>()),
+          child: const AddTaskScreen(),
         ),
       ),
       GoRoute(
@@ -88,18 +86,6 @@ class AppRouter {
         path: AppRoutes.login,
         pageBuilder: (context, state) =>
             _buildModalScalePage(state: state, child: const LoginScreen()),
-      ),
-      GoRoute(
-        path: AppRoutes.register,
-        pageBuilder: (context, state) =>
-            _buildModalScalePage(state: state, child: const RegisterScreen()),
-      ),
-      GoRoute(
-        path: AppRoutes.forgotPassword,
-        pageBuilder: (context, state) => _buildModalScalePage(
-          state: state,
-          child: const ForgotPasswordScreen(),
-        ),
       ),
       GoRoute(
         path: AppRoutes.onboarding,

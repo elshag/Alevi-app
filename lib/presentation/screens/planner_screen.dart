@@ -31,6 +31,7 @@ import '../widgets/planner/multi_day_plan_preview_modal.dart';
 import '../widgets/planner/plan_success_celebration.dart';
 import '../widgets/planner/no_tasks_modal.dart';
 import '../widgets/auth/login_modal.dart';
+import '../widgets/common/create_task_fab.dart';
 
 class PlannerScreen extends HookWidget {
   final PlannerStore plannerStore;
@@ -69,21 +70,7 @@ class PlannerScreen extends HookWidget {
     }, [authStore.isAuthenticated, authStore.auth?.user.id]);
 
     useEffect(() {
-      void checkAuth() {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!authStore.isAuthenticated) {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) => const LoginModal(),
-            );
-          }
-        });
-      }
-
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        checkAuth();
         checkActiveHoursCardVisibility(
           authStore: authStore,
           activeHoursService: activeHoursService,
@@ -587,6 +574,8 @@ class PlannerScreen extends HookWidget {
               ],
             ),
           ),
+          floatingActionButton: const CreateTaskFAB(),
+          floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
         );
       },
     );

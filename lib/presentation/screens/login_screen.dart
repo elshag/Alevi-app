@@ -9,8 +9,6 @@ import '../../core/utils/responsive.dart';
 import '../../core/constants/app_routes.dart';
 import '../../core/services/onboarding_service.dart';
 import '../theme/app_colors.dart';
-import '../widgets/common/app_text_field.dart';
-import '../widgets/common/submit_button.dart';
 import '../widgets/common/screen_header.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -21,29 +19,13 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
   final _authStore = getIt<AuthStore>();
   final _navigationService = getIt<NavigationService>();
   final _onboardingService = getIt<OnboardingService>();
   final _activeHoursService = getIt<ActiveHoursService>();
-  bool _obscurePassword = true;
 
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _handleLogin() async {
-    if (!_formKey.currentState!.validate()) return;
-
-    final success = await _authStore.login(
-      _emailController.text.trim(),
-      _passwordController.text,
-    );
+  Future<void> _handleGoogleSignIn() async {
+    final success = await _authStore.signInWithGoogle();
 
     if (success && mounted) {
       if (_authStore.auth != null) {
@@ -74,154 +56,127 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             child: SingleChildScrollView(
               padding: Responsive.horizontalPadding(context),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(height: Responsive.spacing(context, 40)),
-                    ScreenHeader(
-                      title: context.l10n.welcomeBack,
-                      onClose: () => _navigationService.pop(),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(height: Responsive.spacing(context, 40)),
+                  ScreenHeader(
+                    title: context.l10n.welcomeBack,
+                    onClose: () => _navigationService.pop(),
+                  ),
+                  SizedBox(height: Responsive.spacing(context, 60)),
+                  Text(
+                    context.l10n.loginToAccessProfile,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: Responsive.fontSize(context, 16),
+                      color: AppColors.textSecondary,
                     ),
-                    SizedBox(height: Responsive.spacing(context, 40)),
-                    AppTextField(
-                      controller: _emailController,
-                      hintText: context.l10n.email,
-                    ),
-                    SizedBox(height: Responsive.spacing(context, 16)),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: Responsive.spacing(context, 16),
-                        vertical: Responsive.spacing(context, 8),
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.cardBackground,
-                        borderRadius: BorderRadius.circular(
-                          Responsive.borderRadius(context, 16),
-                        ),
-                        border: Border.all(
-                          color: _passwordController.text.isNotEmpty
-                              ? AppColors.primary
-                              : AppColors.border,
-                          width: 2,
-                        ),
-                      ),
-                      child: TextField(
-                        controller: _passwordController,
-                        obscureText: _obscurePassword,
-                        decoration: InputDecoration(
-                          hintText: context.l10n.password,
-                          hintStyle: const TextStyle(
-                            color: AppColors.textSecondary,
+                  ),
+                  SizedBox(height: Responsive.spacing(context, 48)),
+                  Observer(
+                    builder: (_) => _buildGoogleSignInButton(),
+                  ),
+                  SizedBox(height: Responsive.spacing(context, 24)),
+                  Observer(
+                    builder: (_) {
+                      if (_authStore.errorMessage != null) {
+                        return Container(
+                          padding: EdgeInsets.all(
+                            Responsive.spacing(context, 12),
                           ),
-                          border: InputBorder.none,
-                          contentPadding: EdgeInsets.all(
-                            Responsive.spacing(context, 16),
-                          ),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscurePassword
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
-                              color: AppColors.textSecondary,
+                          decoration: BoxDecoration(
+                            color: AppColors.priorityHigh.withValues(
+                              alpha: 0.1,
                             ),
-                            onPressed: () {
-                              setState(() {
-                                _obscurePassword = !_obscurePassword;
-                              });
-                            },
-                          ),
-                        ),
-                        style: TextStyle(
-                          fontSize: Responsive.fontSize(context, 16),
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: Responsive.spacing(context, 12)),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: GestureDetector(
-                        onTap: () =>
-                            _navigationService.push(AppRoutes.forgotPassword),
-                        child: Text(
-                          context.l10n.forgotPassword,
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 14),
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: Responsive.spacing(context, 32)),
-                    Observer(
-                      builder: (_) => SubmitButton(
-                        text: context.l10n.login,
-                        enabled: !_authStore.isLoading,
-                        onPressed: _handleLogin,
-                      ),
-                    ),
-                    SizedBox(height: Responsive.spacing(context, 24)),
-                    Observer(
-                      builder: (_) {
-                        if (_authStore.errorMessage != null) {
-                          return Container(
-                            padding: EdgeInsets.all(
-                              Responsive.spacing(context, 12),
+                            borderRadius: BorderRadius.circular(
+                              Responsive.borderRadius(context, 12),
                             ),
-                            decoration: BoxDecoration(
-                              color: AppColors.priorityHigh.withValues(
-                                alpha: 0.1,
-                              ),
-                              borderRadius: BorderRadius.circular(
-                                Responsive.borderRadius(context, 12),
-                              ),
-                            ),
-                            child: Text(
-                              _authStore.errorMessage!,
-                              style: TextStyle(
-                                fontSize: Responsive.fontSize(context, 14),
-                                color: AppColors.priorityHigh,
-                              ),
-                            ),
-                          );
-                        }
-                        return const SizedBox.shrink();
-                      },
-                    ),
-                    SizedBox(height: Responsive.spacing(context, 24)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          context.l10n.dontHaveAccount,
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 14),
-                            color: AppColors.textSecondary,
                           ),
-                        ),
-                        GestureDetector(
-                          onTap: () =>
-                              _navigationService.push(AppRoutes.register),
                           child: Text(
-                            context.l10n.signUp,
+                            _authStore.errorMessage!,
+                            textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: Responsive.fontSize(context, 14),
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.w700,
+                              color: AppColors.priorityHigh,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: Responsive.spacing(context, 40)),
-                  ],
-                ),
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                  SizedBox(height: Responsive.spacing(context, 40)),
+                ],
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGoogleSignInButton() {
+    return GestureDetector(
+      onTap: _authStore.isLoading ? null : _handleGoogleSignIn,
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          vertical: Responsive.spacing(context, 18),
+          horizontal: Responsive.spacing(context, 24),
+        ),
+        decoration: BoxDecoration(
+          color: AppColors.cardBackground,
+          borderRadius: BorderRadius.circular(
+            Responsive.borderRadius(context, 16),
+          ),
+          border: Border.all(
+            color: AppColors.border,
+            width: 2,
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (_authStore.isLoading)
+              SizedBox(
+                width: Responsive.spacing(context, 20),
+                height: Responsive.spacing(context, 20),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                ),
+              )
+            else ...[
+              Container(
+                width: Responsive.spacing(context, 24),
+                height: Responsive.spacing(context, 24),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Image.network(
+                  'https://www.google.com/favicon.ico',
+                  width: Responsive.spacing(context, 24),
+                  height: Responsive.spacing(context, 24),
+                  errorBuilder: (context, error, stackTrace) {
+                    return Icon(
+                      Icons.g_mobiledata,
+                      size: Responsive.spacing(context, 24),
+                      color: AppColors.primary,
+                    );
+                  },
+                ),
+              ),
+              SizedBox(width: Responsive.spacing(context, 12)),
+              Text(
+                'Continue with Google',
+                style: TextStyle(
+                  fontSize: Responsive.fontSize(context, 16),
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );

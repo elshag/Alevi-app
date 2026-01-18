@@ -3,7 +3,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:intl/intl.dart';
 import '../../domain/stores/task_store.dart';
-import '../../domain/stores/auth_store.dart';
 import '../../domain/entities/task_status.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
@@ -16,14 +15,13 @@ import '../widgets/common/section_title.dart';
 import '../widgets/home/progress_card.dart';
 import '../widgets/home/task_item.dart';
 import '../widgets/home/quick_action_card.dart';
-import '../widgets/auth/login_modal.dart';
 import '../widgets/task/task_estimate_modal.dart';
 import '../widgets/custom_icons.dart';
+import '../widgets/common/create_task_fab.dart';
 
 class HomeScreen extends StatelessWidget {
   final TaskStore taskStore;
   final _navigationService = getIt<NavigationService>();
-  final _authStore = getIt<AuthStore>();
 
   HomeScreen({super.key, required this.taskStore});
 
@@ -74,32 +72,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
-      floatingActionButton: Observer(
-        builder: (_) {
-          final isAuthenticated = _authStore.isAuthenticated;
-          return FloatingActionButton(
-            onPressed: () {
-              if (isAuthenticated) {
-                _navigationService.go(AppRoutes.addTask);
-              } else {
-                showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  backgroundColor: Colors.transparent,
-                  builder: (context) => const LoginModal(),
-                );
-              }
-            },
-            backgroundColor: AppColors.primary,
-            elevation: 8,
-            child: Icon(
-              CustomIcons.plus,
-              color: Colors.white,
-              size: Responsive.iconSize(context, 32),
-            ),
-          );
-        },
-      ),
+      floatingActionButton: const CreateTaskFAB(),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }

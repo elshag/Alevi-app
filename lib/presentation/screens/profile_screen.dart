@@ -5,6 +5,7 @@ import '../../domain/stores/task_store.dart';
 import '../../domain/stores/language_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
+import '../../core/services/active_hours_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../../core/constants/app_routes.dart';
@@ -82,6 +83,21 @@ class _UnauthenticatedView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authStore = getIt<AuthStore>();
+    final activeHoursService = getIt<ActiveHoursService>();
+
+    Future<void> handleGoogleSignIn() async {
+      final success = await authStore.signInWithGoogle();
+
+      if (success && context.mounted) {
+        if (authStore.auth != null) {
+          await activeHoursService.resetActiveHoursCardDismissalForUser(
+            authStore.auth!.user.id,
+          );
+        }
+      }
+    }
+
     return SingleChildScrollView(
       padding: Responsive.horizontalPadding(context),
       child: Column(
@@ -111,25 +127,108 @@ class _UnauthenticatedView extends StatelessWidget {
             ),
           ),
           SizedBox(height: Responsive.spacing(context, 48)),
-          _ActionButton(
-            text: context.l10n.login,
-            icon: CustomIcons.person,
-            onPressed: () {
-              navigationService.push(AppRoutes.login);
-            },
-            isPrimary: true,
+          Observer(
+            builder: (_) => _buildGoogleSignInButton(context, authStore, handleGoogleSignIn),
           ),
           SizedBox(height: Responsive.spacing(context, 16)),
-          _ActionButton(
-            text: context.l10n.createAccountAction,
-            icon: CustomIcons.person,
-            onPressed: () {
-              navigationService.push(AppRoutes.register);
+          Observer(
+            builder: (_) {
+              if (authStore.errorMessage != null) {
+                return Container(
+                  padding: EdgeInsets.all(
+                    Responsive.spacing(context, 12),
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.priorityHigh.withValues(
+                      alpha: 0.1,
+                    ),
+                    borderRadius: BorderRadius.circular(
+                      Responsive.borderRadius(context, 12),
+                    ),
+                  ),
+                  child: Text(
+                    authStore.errorMessage!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: Responsive.fontSize(context, 14),
+                      color: AppColors.priorityHigh,
+                    ),
+                  ),
+                );
+              }
+              return const SizedBox.shrink();
             },
-            isPrimary: false,
           ),
           SizedBox(height: Responsive.spacing(context, 40)),
         ],
+      ),
+    );
+  }
+
+  Widget _buildGoogleSignInButton(
+    BuildContext context,
+    AuthStore authStore,
+    VoidCallback onPressed,
+  ) {
+    return GestureDetector(
+      onTap: authStore.isLoading ? null : onPressed,
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(
+          vertical: Responsive.spacing(context, 18),
+          horizontal: Responsive.spacing(context, 24),
+        ),
+        decoration: BoxDecoration(
+          color: AppColors.primary,
+          borderRadius: BorderRadius.circular(
+            Responsive.borderRadius(context, 16),
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (authStore.isLoading)
+              SizedBox(
+                width: Responsive.spacing(context, 20),
+                height: Responsive.spacing(context, 20),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                ),
+              )
+            else ...[
+              Container(
+                width: Responsive.spacing(context, 24),
+                height: Responsive.spacing(context, 24),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(4),
+                  color: Colors.white,
+                ),
+                child: Image.network(
+                  'https://www.google.com/favicon.ico',
+                  width: Responsive.spacing(context, 24),
+                  height: Responsive.spacing(context, 24),
+                  errorBuilder: (context, error, stackTrace) {
+                    return Icon(
+                      Icons.g_mobiledata,
+                      size: Responsive.spacing(context, 24),
+                      color: AppColors.primary,
+                    );
+                  },
+                ),
+              ),
+              SizedBox(width: Responsive.spacing(context, 12)),
+              Text(
+                'Continue with Google',
+                style: TextStyle(
+                  fontSize: Responsive.fontSize(context, 16),
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -143,7 +242,7 @@ class _ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final initials = user?.name != null && user!.name.isNotEmpty
-        ? user.name
+        ? user!.name
             .split(' ')
             .map((n) => n[0])
             .take(2)
@@ -472,55 +571,6 @@ class _MenuCard extends StatelessWidget {
               color: AppColors.textSecondary,
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ActionButton extends StatelessWidget {
-  final String text;
-  final IconData icon;
-  final VoidCallback onPressed;
-  final bool isPrimary;
-
-  const _ActionButton({
-    required this.text,
-    required this.icon,
-    required this.onPressed,
-    required this.isPrimary,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.symmetric(
-          vertical: Responsive.spacing(context, 18),
-        ),
-        decoration: BoxDecoration(
-          color: isPrimary ? AppColors.primary : AppColors.cardBackground,
-          borderRadius: BorderRadius.circular(
-            Responsive.borderRadius(context, 16),
-          ),
-          border: isPrimary
-              ? null
-              : Border.all(
-                  color: AppColors.border,
-                  width: 2,
-                ),
-        ),
-        child: Center(
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 16),
-              fontWeight: FontWeight.w700,
-              color: isPrimary ? Colors.white : AppColors.primary,
-            ),
-          ),
         ),
       ),
     );
@@ -957,7 +1007,7 @@ class _NotificationCard extends StatelessWidget {
     return Observer(
       builder: (_) {
         final currentAuth = authStore.auth;
-        final notificationsEnabled = currentAuth?.user?.notificationsEnabled ?? true;
+        final notificationsEnabled = currentAuth?.user.notificationsEnabled ?? true;
         
         return Container(
           padding: EdgeInsets.all(Responsive.spacing(context, 20)),

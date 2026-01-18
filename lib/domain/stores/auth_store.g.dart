@@ -101,36 +101,14 @@ mixin _$AuthStore on _AuthStore, Store {
     return _$initiateAsyncAction.run(() => super.initiate());
   }
 
-  late final _$loginAsyncAction = AsyncAction(
-    '_AuthStore.login',
+  late final _$signInWithGoogleAsyncAction = AsyncAction(
+    '_AuthStore.signInWithGoogle',
     context: context,
   );
 
   @override
-  Future<bool> login(String email, String password) {
-    return _$loginAsyncAction.run(() => super.login(email, password));
-  }
-
-  late final _$registerAsyncAction = AsyncAction(
-    '_AuthStore.register',
-    context: context,
-  );
-
-  @override
-  Future<bool> register(String email, String password, String name) {
-    return _$registerAsyncAction.run(
-      () => super.register(email, password, name),
-    );
-  }
-
-  late final _$forgotPasswordAsyncAction = AsyncAction(
-    '_AuthStore.forgotPassword',
-    context: context,
-  );
-
-  @override
-  Future<bool> forgotPassword(String email) {
-    return _$forgotPasswordAsyncAction.run(() => super.forgotPassword(email));
+  Future<bool> signInWithGoogle() {
+    return _$signInWithGoogleAsyncAction.run(() => super.signInWithGoogle());
   }
 
   late final _$signOutAsyncAction = AsyncAction(

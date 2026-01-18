@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:firebase_auth/firebase_auth.dart' hide User;
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth show User;
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import '../entities/auth.dart';
 import '../entities/user_type.dart';
 import 'subscription_store.dart';
@@ -177,17 +178,45 @@ abstract class _AuthStore with Store {
   }
 
   @action
-  Future<bool> login(String email, String password) async {
+  Future<bool> signInWithGoogle() async {
     isLoading = true;
     errorMessage = null;
     try {
-      final userCredential = await _firebaseAuth.signInWithEmailAndPassword(
-        email: email.trim(),
-        password: password,
+      final GoogleSignIn googleSignIn = GoogleSignIn(
+        scopes: ['email', 'profile'],
+      );
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+      
+      if (googleUser == null) {
+        isLoading = false;
+        return false;
+      }
+
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
       );
 
+      final userCredential = await _firebaseAuth.signInWithCredential(credential);
+
       if (userCredential.user != null) {
-        await _loadUserData(userCredential.user!);
+        final firebaseUser = userCredential.user!;
+        final userDoc = await _firestore
+            .collection('users')
+            .doc(firebaseUser.uid)
+            .get();
+
+        if (!userDoc.exists) {
+          await _firestore.collection('users').doc(firebaseUser.uid).set({
+            'name': firebaseUser.displayName ?? googleUser.displayName ?? '',
+            'email': firebaseUser.email ?? googleUser.email,
+            'notificationsEnabled': true,
+            'createdAt': FieldValue.serverTimestamp(),
+          });
+        }
+
+        await _loadUserData(firebaseUser);
       }
 
       isLoading = false;
@@ -198,63 +227,8 @@ abstract class _AuthStore with Store {
       isLoading = false;
       return false;
     } catch (e, stackTrace) {
-      debugPrint('Login Error: $e');
+      debugPrint('Google Sign-In Error: $e');
       debugPrint('Stack Trace: $stackTrace');
-      errorMessage = e.toString().replaceAll('Exception: ', '');
-      isLoading = false;
-      return false;
-    }
-  }
-
-  @action
-  Future<bool> register(String email, String password, String name) async {
-    isLoading = true;
-    errorMessage = null;
-    try {
-      final userCredential = await _firebaseAuth.createUserWithEmailAndPassword(
-        email: email.trim(),
-        password: password,
-      );
-
-      if (userCredential.user != null) {
-        await userCredential.user!.updateDisplayName(name.trim());
-
-        await _firestore.collection('users').doc(userCredential.user!.uid).set({
-          'name': name.trim(),
-          'email': email.trim(),
-          'notificationsEnabled': true,
-          'createdAt': FieldValue.serverTimestamp(),
-        });
-
-        await _loadUserData(userCredential.user!);
-      }
-
-      isLoading = false;
-      return true;
-    } on FirebaseAuthException catch (e) {
-      errorMessage = _getFirebaseErrorMessage(e.code, e.message);
-      isLoading = false;
-      return false;
-    } catch (e) {
-      errorMessage = e.toString().replaceAll('Exception: ', '');
-      isLoading = false;
-      return false;
-    }
-  }
-
-  @action
-  Future<bool> forgotPassword(String email) async {
-    isLoading = true;
-    errorMessage = null;
-    try {
-      await _firebaseAuth.sendPasswordResetEmail(email: email.trim());
-      isLoading = false;
-      return true;
-    } on FirebaseAuthException catch (e) {
-      errorMessage = _getFirebaseErrorMessage(e.code, e.message);
-      isLoading = false;
-      return false;
-    } catch (e) {
       errorMessage = e.toString().replaceAll('Exception: ', '');
       isLoading = false;
       return false;
@@ -264,9 +238,12 @@ abstract class _AuthStore with Store {
   @action
   Future<void> signOut() async {
     try {
+      final GoogleSignIn googleSignIn = GoogleSignIn();
+      await googleSignIn.signOut();
       await _firebaseAuth.signOut();
       auth = null;
     } catch (e) {
+      await _firebaseAuth.signOut();
       auth = null;
     }
   }
@@ -336,45 +313,27 @@ abstract class _AuthStore with Store {
 
   String _getFirebaseErrorMessage(String code, [String? message]) {
     switch (code) {
-      case 'user-not-found':
-        return 'No user found with this email.';
-      case 'wrong-password':
-        return 'Wrong password provided.';
-      case 'invalid-credential':
-        return 'Invalid email or password.';
-      case 'invalid-email':
-        return 'Invalid email address.';
       case 'user-disabled':
         return 'This user account has been disabled.';
       case 'too-many-requests':
         return 'Too many requests. Please try again later.';
       case 'operation-not-allowed':
         return 'This operation is not allowed.';
-      case 'email-already-in-use':
-        return 'An account already exists with this email.';
-      case 'weak-password':
-        return 'Password is too weak.';
       case 'network-request-failed':
         return 'Network error. Please check your connection.';
       case 'requires-recent-login':
         return 'Please log out and log in again to perform this action.';
       case 'credential-already-in-use':
         return 'This credential is already associated with another account.';
-      case 'invalid-verification-code':
-        return 'Invalid verification code.';
-      case 'invalid-verification-id':
-        return 'Invalid verification ID.';
-      case 'missing-verification-code':
-        return 'Verification code is required.';
-      case 'missing-verification-id':
-        return 'Verification ID is required.';
+      case 'account-exists-with-different-credential':
+        return 'An account already exists with the same email address but different sign-in credentials.';
       case 'quota-exceeded':
         return 'Quota exceeded. Please try again later.';
       default:
         if (message != null && message.isNotEmpty) {
           return message;
         }
-        return 'An error occurred: $code. Please try again.';
+        return 'An error occurred. Please try again.';
     }
   }
 }
