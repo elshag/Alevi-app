@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'dart:async';
 import '../../domain/stores/auth_store.dart';
 import '../../domain/stores/task_store.dart';
 import '../../domain/stores/language_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/services/active_hours_service.dart';
+import '../../core/services/onboarding_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../../core/constants/app_routes.dart';
@@ -23,54 +26,59 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: Responsive.maxContentWidth(context),
-            ),
-            child: Observer(
-              builder: (_) {
-                if (!authStore.isAuthenticated) {
-                  return _UnauthenticatedView(
-                    navigationService: navigationService,
-                  );
-                }
+      body: Observer(
+        builder: (_) {
+          if (!authStore.isAuthenticated) {
+            return _UnauthenticatedView(
+              navigationService: navigationService,
+            );
+          }
+          
+          return SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: Responsive.maxContentWidth(context),
+                ),
+                child: Observer(
+                  builder: (_) {
 
-                final user = authStore.auth?.user;
-                final completedCount = taskStore.completedCount;
-                final totalTasks = taskStore.tasks.length;
+                    final user = authStore.auth?.user;
+                    final completedCount = taskStore.completedCount;
+                    final totalTasks = taskStore.tasks.length;
 
-                return SingleChildScrollView(
-                  padding: Responsive.horizontalPadding(context),
-                  child: Column(
-                    children: [
-                      SizedBox(height: Responsive.spacing(context, 24)),
-                      _ProfileHeader(user: user),
-                      SizedBox(height: Responsive.spacing(context, 32)),
-                      _StatsCard(
-                        completedCount: completedCount,
-                        totalTasks: totalTasks,
+                    return SingleChildScrollView(
+                      padding: Responsive.horizontalPadding(context),
+                      child: Column(
+                        children: [
+                          SizedBox(height: Responsive.spacing(context, 24)),
+                          _ProfileHeader(user: user),
+                          SizedBox(height: Responsive.spacing(context, 32)),
+                          _StatsCard(
+                            completedCount: completedCount,
+                            totalTasks: totalTasks,
+                          ),
+                          SizedBox(height: Responsive.spacing(context, 24)),
+                          _DayRangeSection(
+                            authStore: authStore,
+                            navigationService: navigationService,
+                          ),
+                          SizedBox(height: Responsive.spacing(context, 24)),
+                          _MenuSection(
+                            navigationService: navigationService,
+                            authStore: authStore,
+                            taskStore: taskStore,
+                          ),
+                          SizedBox(height: Responsive.spacing(context, 40)),
+                        ],
                       ),
-                      SizedBox(height: Responsive.spacing(context, 24)),
-                      _DayRangeSection(
-                        authStore: authStore,
-                        navigationService: navigationService,
-                      ),
-                      SizedBox(height: Responsive.spacing(context, 24)),
-                      _MenuSection(
-                        navigationService: navigationService,
-                        authStore: authStore,
-                        taskStore: taskStore,
-                      ),
-                      SizedBox(height: Responsive.spacing(context, 40)),
-                    ],
-                  ),
-                );
-              },
+                    );
+                  },
+                ),
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
@@ -85,6 +93,7 @@ class _UnauthenticatedView extends StatelessWidget {
   Widget build(BuildContext context) {
     final authStore = getIt<AuthStore>();
     final activeHoursService = getIt<ActiveHoursService>();
+    final onboardingService = getIt<OnboardingService>();
 
     Future<void> handleGoogleSignIn() async {
       final success = await authStore.signInWithGoogle();
@@ -95,42 +104,177 @@ class _UnauthenticatedView extends StatelessWidget {
             authStore.auth!.user.id,
           );
         }
+        
+        final isOnboardingCompleted = await onboardingService.isOnboardingCompleted();
+        if (!isOnboardingCompleted) {
+          navigationService.push(AppRoutes.onboarding);
+        }
       }
     }
-
-    return SingleChildScrollView(
-      padding: Responsive.horizontalPadding(context),
-      child: Column(
-        children: [
-          SizedBox(height: Responsive.spacing(context, 80)),
-          Icon(
-            CustomIcons.person,
-            size: Responsive.iconSize(context, 100),
-            color: AppColors.textSecondary,
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.gradientIndigo,
+            AppColors.gradientPurple,
+            AppColors.gradientPurpleDark,
+          ],
+        ),
+      ),
+      child: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: Responsive.spacing(context, 24),
+            ),
+            child: Column(
+              children: [
+                SizedBox(height: Responsive.spacing(context, 60)),
+                _buildLogo(context),
+                SizedBox(height: Responsive.spacing(context, 16)),
+                Text(
+                  context.l10n.appTitle,
+                  style: TextStyle(
+                    fontSize: Responsive.fontSize(context, 40),
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.white,
+                    letterSpacing: -1,
+                  ),
+                ),
+                SizedBox(height: Responsive.spacing(context, 8)),
+                // Tagline with typing animation
+                _TypingText(
+                  text: context.l10n.appTagline,
+                  textStyle: TextStyle(
+                    fontSize: Responsive.fontSize(context, 16),
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.white.withOpacity(0.9),
+                  ),
+                ),
+                SizedBox(height: Responsive.spacing(context, 60)),
+                // White Card
+                _buildLoginCard(context, authStore, handleGoogleSignIn),
+                SizedBox(height: Responsive.spacing(context, 32)),
+                // Terms Text
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Responsive.spacing(context, 16),
+                  ),
+                  child: Text(
+                    context.l10n.termsAndPrivacy,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: Responsive.fontSize(context, 12),
+                      color: AppColors.white.withOpacity(0.7),
+                      height: 1.4,
+                    ),
+                  ),
+                ),
+                SizedBox(height: Responsive.spacing(context, 40)),
+              ],
+            ),
           ),
-          SizedBox(height: Responsive.spacing(context, 24)),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLogo(BuildContext context) {
+    return Container(
+      width: Responsive.spacing(context, 120),
+      height: Responsive.spacing(context, 120),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.cardBackground.withOpacity(0),
+      ),
+      child: ClipOval(
+        child: Image.asset(
+          'assets/images/logo.png',
+          width: Responsive.spacing(context, 120),
+          height: Responsive.spacing(context, 120),
+          fit: BoxFit.cover,
+          color: null,
+          colorBlendMode: BlendMode.dst,
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              color: AppColors.cardBackground.withOpacity(0),
+              child: Icon(
+                Icons.lightbulb_outline,
+                size: Responsive.spacing(context, 80),
+                color: AppColors.white,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLoginCard(
+    BuildContext context,
+    AuthStore authStore,
+    VoidCallback onPressed,
+  ) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(Responsive.spacing(context, 32)),
+      decoration: BoxDecoration(
+        color: AppColors.loginCardBackground,
+        borderRadius: BorderRadius.circular(
+          Responsive.borderRadius(context, 24),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.shadowBlackOpacity(0.1),
+            blurRadius: 30,
+            offset: Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           Text(
-            context.l10n.welcome,
+            context.l10n.welcomeBack,
             style: TextStyle(
-              fontSize: Responsive.fontSize(context, 24),
+              fontSize: Responsive.fontSize(context, 28),
               fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+              color: AppColors.loginTextDark,
+              letterSpacing: -0.5,
             ),
           ),
           SizedBox(height: Responsive.spacing(context, 8)),
+          // Subtitle
           Text(
-            context.l10n.loginToAccessProfile,
-            textAlign: TextAlign.center,
+            context.l10n.signInToContinue,
             style: TextStyle(
               fontSize: Responsive.fontSize(context, 16),
-              color: AppColors.textSecondary,
+              fontWeight: FontWeight.w400,
+              color: AppColors.loginTextGray,
             ),
           ),
-          SizedBox(height: Responsive.spacing(context, 48)),
+          SizedBox(height: Responsive.spacing(context, 32)),
+          // Google Sign In Button
           Observer(
-            builder: (_) => _buildGoogleSignInButton(context, authStore, handleGoogleSignIn),
+            builder: (_) => _buildGoogleSignInButton(context, authStore, onPressed),
           ),
           SizedBox(height: Responsive.spacing(context, 16)),
+          // Secure Authentication Text
+          Center(
+            child: Text(
+              context.l10n.secureAuthentication,
+              style: TextStyle(
+                fontSize: Responsive.fontSize(context, 12),
+                color: AppColors.loginTextLightGray,
+              ),
+            ),
+          ),
+          SizedBox(height: Responsive.spacing(context, 16)),
+          // Error Message
           Observer(
             builder: (_) {
               if (authStore.errorMessage != null) {
@@ -139,9 +283,7 @@ class _UnauthenticatedView extends StatelessWidget {
                     Responsive.spacing(context, 12),
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.priorityHigh.withValues(
-                      alpha: 0.1,
-                    ),
+                    color: AppColors.priorityHigh.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(
                       Responsive.borderRadius(context, 12),
                     ),
@@ -159,7 +301,6 @@ class _UnauthenticatedView extends StatelessWidget {
               return const SizedBox.shrink();
             },
           ),
-          SizedBox(height: Responsive.spacing(context, 40)),
         ],
       ),
     );
@@ -175,13 +316,17 @@ class _UnauthenticatedView extends StatelessWidget {
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.symmetric(
-          vertical: Responsive.spacing(context, 18),
-          horizontal: Responsive.spacing(context, 24),
+          vertical: Responsive.spacing(context, 16),
+          horizontal: Responsive.spacing(context, 20),
         ),
         decoration: BoxDecoration(
-          color: AppColors.primary,
+          color: AppColors.loginButtonBackground,
           borderRadius: BorderRadius.circular(
-            Responsive.borderRadius(context, 16),
+            Responsive.borderRadius(context, 12),
+          ),
+          border: Border.all(
+            color: AppColors.loginButtonBorder,
+            width: 1,
           ),
         ),
         child: Row(
@@ -193,37 +338,39 @@ class _UnauthenticatedView extends StatelessWidget {
                 height: Responsive.spacing(context, 20),
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.loginLoadingIndicator),
                 ),
               )
             else ...[
               Container(
-                width: Responsive.spacing(context, 24),
-                height: Responsive.spacing(context, 24),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4),
-                  color: Colors.white,
-                ),
+                width: Responsive.spacing(context, 20),
+                height: Responsive.spacing(context, 20),
                 child: Image.network(
                   'https://www.google.com/favicon.ico',
-                  width: Responsive.spacing(context, 24),
-                  height: Responsive.spacing(context, 24),
+                  width: Responsive.spacing(context, 20),
+                  height: Responsive.spacing(context, 20),
                   errorBuilder: (context, error, stackTrace) {
-                    return Icon(
-                      Icons.g_mobiledata,
-                      size: Responsive.spacing(context, 24),
-                      color: AppColors.primary,
+                    return Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.g_mobiledata,
+                        size: Responsive.spacing(context, 20),
+                        color: AppColors.googleBlue,
+                      ),
                     );
                   },
                 ),
               ),
               SizedBox(width: Responsive.spacing(context, 12)),
+              // Button Text
               Text(
-                'Continue with Google',
+                context.l10n.continueWithGoogle,
                 style: TextStyle(
                   fontSize: Responsive.fontSize(context, 16),
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.loginButtonText,
                 ),
               ),
             ],
@@ -231,6 +378,107 @@ class _UnauthenticatedView extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _TypingText extends HookWidget {
+  final String text;
+  final TextStyle textStyle;
+  final Duration typingDuration;
+
+  const _TypingText({
+    required this.text,
+    required this.textStyle,
+    this.typingDuration = const Duration(milliseconds: 50),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final displayText = useState<String>('');
+    final currentIndex = useRef<int>(0);
+    final dotCount = useRef<int>(0);
+    final isTyping = useRef<bool>(true);
+    final timerRef = useRef<Timer?>(null);
+
+    useEffect(() {
+      // Start typing animation
+      Future.delayed(const Duration(milliseconds: 500), () {
+        _startTyping(
+          displayText,
+          currentIndex,
+          dotCount,
+          isTyping,
+          timerRef,
+        );
+      });
+
+      return () {
+        timerRef.value?.cancel();
+      };
+    }, []);
+
+    return Text(
+      displayText.value,
+      style: textStyle,
+    );
+  }
+
+  void _startTyping(
+    ValueNotifier<String> displayText,
+    ObjectRef<int> currentIndex,
+    ObjectRef<int> dotCount,
+    ObjectRef<bool> isTyping,
+    ObjectRef<Timer?> timerRef,
+  ) {
+    currentIndex.value = 0;
+    displayText.value = '';
+    dotCount.value = 0;
+    isTyping.value = true;
+    _typeNextChar(displayText, currentIndex, dotCount, isTyping, timerRef);
+  }
+
+  void _typeNextChar(
+    ValueNotifier<String> displayText,
+    ObjectRef<int> currentIndex,
+    ObjectRef<int> dotCount,
+    ObjectRef<bool> isTyping,
+    ObjectRef<Timer?> timerRef,
+  ) {
+    if (currentIndex.value < text.length && isTyping.value) {
+      displayText.value = text.substring(0, currentIndex.value + 1);
+      currentIndex.value++;
+      
+      timerRef.value?.cancel();
+      timerRef.value = Timer(typingDuration, () {
+        _typeNextChar(displayText, currentIndex, dotCount, isTyping, timerRef);
+      });
+    } else if (isTyping.value) {
+      _showDots(displayText, dotCount, currentIndex, isTyping, timerRef);
+    }
+  }
+
+  void _showDots(
+    ValueNotifier<String> displayText,
+    ObjectRef<int> dotCount,
+    ObjectRef<int> currentIndex,
+    ObjectRef<bool> isTyping,
+    ObjectRef<Timer?> timerRef,
+  ) {
+    if (dotCount.value < 3) {
+      displayText.value = text + '.' * (dotCount.value + 1);
+      dotCount.value++;
+      
+      timerRef.value?.cancel();
+      timerRef.value = Timer(const Duration(milliseconds: 500), () {
+        _showDots(displayText, dotCount, currentIndex, isTyping, timerRef);
+      });
+    } else {
+      // Dots complete, restart typing
+      timerRef.value?.cancel();
+      timerRef.value = Timer(const Duration(milliseconds: 800), () {
+        _startTyping(displayText, currentIndex, dotCount, isTyping, timerRef);
+      });
+    }
   }
 }
 
@@ -279,7 +527,7 @@ class _ProfileHeader extends StatelessWidget {
               style: TextStyle(
                 fontSize: Responsive.fontSize(context, 36),
                 fontWeight: FontWeight.w700,
-                color: Colors.white,
+                color: AppColors.white,
               ),
             ),
           ),
@@ -652,7 +900,7 @@ class _LanguageCard extends StatelessWidget {
   void _showLanguageSelector(BuildContext context, LanguageStore languageStore) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.cardBackground.withOpacity(0),
       isScrollControlled: true,
       builder: (context) => _LanguageSelectorSheet(languageStore: languageStore),
     );

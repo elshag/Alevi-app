@@ -282,6 +282,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "appTagline": "您的AI生产力伴侣",
+  "signInToContinue": "登录以继续您的旅程",
+  "continueWithGoogle": "使用Google继续",
+  "secureAuthentication": "安全认证",
+  "termsAndPrivacy": "继续即表示您同意Alevi的服务条款和隐私政策。"
 }
 

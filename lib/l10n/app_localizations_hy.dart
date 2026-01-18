@@ -717,4 +717,31 @@ class AppLocalizationsHy extends AppLocalizations {
   String days(int count) {
     return '$count օր';
   }
+
+  @override
+  String get appTagline => 'Ձեր AI արտադրողականության ուղեկիցը';
+
+  @override
+  String get signInToContinue =>
+      'Մուտք գործեք՝ ձեր ճանապարհը շարունակելու համար';
+
+  @override
+  String get continueWithGoogle => 'Շարունակել Google-ով';
+
+  @override
+  String get secureAuthentication => 'Անվտանգ վավերացում';
+
+  @override
+  String get termsAndPrivacy =>
+      'Շարունակելով՝ դուք համաձայնում եք Alevi-ի ծառայությունների պայմաններին և գաղտնիության քաղաքականությանը:';
+
+  @override
+  String get unfinishedTasks => 'Unfinished Tasks';
+
+  @override
+  String get unfinishedTasksFromPreviousDays =>
+      'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.';
+
+  @override
+  String get done => 'Done';
 }

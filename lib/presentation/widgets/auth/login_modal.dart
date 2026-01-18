@@ -162,7 +162,7 @@ class LoginModal extends StatelessWidget {
               ),
               SizedBox(width: Responsive.spacing(context, 12)),
               Text(
-                'Continue with Google',
+                context.l10n.continueWithGoogle,
                 style: TextStyle(
                   fontSize: Responsive.fontSize(context, 16),
                   fontWeight: FontWeight.w700,

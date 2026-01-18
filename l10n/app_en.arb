@@ -293,6 +293,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "appTagline": "Your AI productivity companion",
+  "signInToContinue": "Sign in to continue your journey",
+  "continueWithGoogle": "Continue with Google",
+  "secureAuthentication": "Secure authentication",
+  "termsAndPrivacy": "By continuing, you agree to Alevi's Terms of Service and Privacy Policy.",
+  "unfinishedTasks": "Unfinished Tasks",
+  "unfinishedTasksFromPreviousDays": "You have tasks from previous days that weren't completed. Mark them as finished to add them to your task history.",
+  "done": "Done"
 }
 

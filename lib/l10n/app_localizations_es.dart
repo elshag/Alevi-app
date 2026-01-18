@@ -716,4 +716,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String days(int count) {
     return '$count días';
   }
+
+  @override
+  String get appTagline => 'Tu compañero de productividad con IA';
+
+  @override
+  String get signInToContinue => 'Inicia sesión para continuar tu viaje';
+
+  @override
+  String get continueWithGoogle => 'Continuar con Google';
+
+  @override
+  String get secureAuthentication => 'Autenticación segura';
+
+  @override
+  String get termsAndPrivacy =>
+      'Al continuar, aceptas los Términos de Servicio y la Política de Privacidad de Alevi.';
+
+  @override
+  String get unfinishedTasks => 'Unfinished Tasks';
+
+  @override
+  String get unfinishedTasksFromPreviousDays =>
+      'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.';
+
+  @override
+  String get done => 'Done';
 }

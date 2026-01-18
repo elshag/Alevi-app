@@ -1415,6 +1415,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} days'**
   String days(int count);
+
+  /// No description provided for @appTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI productivity companion'**
+  String get appTagline;
+
+  /// No description provided for @signInToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue your journey'**
+  String get signInToContinue;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @secureAuthentication.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure authentication'**
+  String get secureAuthentication;
+
+  /// No description provided for @termsAndPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to Alevi\'s Terms of Service and Privacy Policy.'**
+  String get termsAndPrivacy;
+
+  /// No description provided for @unfinishedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished Tasks'**
+  String get unfinishedTasks;
+
+  /// No description provided for @unfinishedTasksFromPreviousDays.
+  ///
+  /// In en, this message translates to:
+  /// **'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.'**
+  String get unfinishedTasksFromPreviousDays;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
 }
 
 class _AppLocalizationsDelegate

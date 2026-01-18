@@ -71,6 +71,21 @@ mixin _$TaskStore on _TaskStore, Store {
         () => super.tasksByEvening,
         name: '_TaskStore.tasksByEvening',
       )).value;
+  Computed<List<Task>>? _$todayTasksComputed;
+
+  @override
+  List<Task> get todayTasks => (_$todayTasksComputed ??= Computed<List<Task>>(
+    () => super.todayTasks,
+    name: '_TaskStore.todayTasks',
+  )).value;
+  Computed<List<Task>>? _$unfinishedPreviousDayTasksComputed;
+
+  @override
+  List<Task> get unfinishedPreviousDayTasks =>
+      (_$unfinishedPreviousDayTasksComputed ??= Computed<List<Task>>(
+        () => super.unfinishedPreviousDayTasks,
+        name: '_TaskStore.unfinishedPreviousDayTasks',
+      )).value;
 
   late final _$tasksAtom = Atom(name: '_TaskStore.tasks', context: context);
 
@@ -278,7 +293,9 @@ plannedTasks: ${plannedTasks},
 tasksForHome: ${tasksForHome},
 tasksByMorning: ${tasksByMorning},
 tasksByAfternoon: ${tasksByAfternoon},
-tasksByEvening: ${tasksByEvening}
+tasksByEvening: ${tasksByEvening},
+todayTasks: ${todayTasks},
+unfinishedPreviousDayTasks: ${unfinishedPreviousDayTasks}
     ''';
   }
 }

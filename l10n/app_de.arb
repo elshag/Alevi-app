@@ -282,6 +282,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "appTagline": "Ihr KI-Produktivitätsbegleiter",
+  "signInToContinue": "Melden Sie sich an, um Ihre Reise fortzusetzen",
+  "continueWithGoogle": "Mit Google fortfahren",
+  "secureAuthentication": "Sichere Authentifizierung",
+  "termsAndPrivacy": "Durch Fortfahren stimmen Sie den Alevi-Nutzungsbedingungen und der Datenschutzrichtlinie zu."
 }
 

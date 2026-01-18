@@ -282,6 +282,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "appTagline": "あなたのAI生産性コンパニオン",
+  "signInToContinue": "サインインして旅を続けましょう",
+  "continueWithGoogle": "Googleで続行",
+  "secureAuthentication": "安全な認証",
+  "termsAndPrivacy": "続行すると、Aleviの利用規約およびプライバシーポリシーに同意したことになります。"
 }
 

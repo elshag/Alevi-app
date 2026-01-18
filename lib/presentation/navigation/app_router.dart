@@ -6,7 +6,6 @@ import '../screens/add_task_screen.dart';
 import '../screens/coach_screen.dart';
 import '../screens/focus_screen.dart';
 import '../screens/planner_screen.dart';
-import '../screens/login_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/tasks_story_screen.dart';
 import '../screens/onboarding_screen.dart';
@@ -81,11 +80,6 @@ class AppRouter {
           state: state,
           child: FocusScreen(focusStore: getIt<FocusStore>()),
         ),
-      ),
-      GoRoute(
-        path: AppRoutes.login,
-        pageBuilder: (context, state) =>
-            _buildModalScalePage(state: state, child: const LoginScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboarding,

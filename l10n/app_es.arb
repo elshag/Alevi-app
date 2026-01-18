@@ -282,6 +282,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "appTagline": "Tu compañero de productividad con IA",
+  "signInToContinue": "Inicia sesión para continuar tu viaje",
+  "continueWithGoogle": "Continuar con Google",
+  "secureAuthentication": "Autenticación segura",
+  "termsAndPrivacy": "Al continuar, aceptas los Términos de Servicio y la Política de Privacidad de Alevi."
 }
 

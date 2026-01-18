@@ -5,6 +5,7 @@ import '../entities/task.dart';
 import '../entities/task_status.dart';
 import '../../data/datasources/task_firestore_service.dart';
 import '../../core/services/task_timer_service.dart';
+import '../../core/services/app_date_service.dart';
 import 'auth_store.dart';
 import 'dart:async';
 
@@ -17,9 +18,10 @@ abstract class _TaskStore with Store {
   final TaskFirestoreService _taskFirestoreService;
   final AuthStore _authStore;
   final TaskTimerService _taskTimerService;
+  final AppDateService _appDateService;
   StreamSubscription<List<Task>>? _tasksSubscription;
 
-  _TaskStore(this._taskFirestoreService, this._authStore, this._taskTimerService) {
+  _TaskStore(this._taskFirestoreService, this._authStore, this._taskTimerService, this._appDateService) {
     _init();
   }
 
@@ -393,6 +395,26 @@ abstract class _TaskStore with Store {
 
   @computed
   List<Task> get tasksByEvening => tasks.where((t) => t.plannedBlock == PlannedBlock.evening).toList();
+
+  @computed
+  List<Task> get todayTasks {
+    return tasks.where((task) {
+      if (task.createdAt == null) return false;
+      if (task.status == TaskStatus.completed) return false;
+      return _appDateService.isToday(task.createdAt!);
+    }).toList();
+  }
+
+  @computed
+  List<Task> get unfinishedPreviousDayTasks {
+    return tasks.where((task) {
+      if (task.createdAt == null) return false;
+      if (task.status == TaskStatus.completed) return false;
+      if (task.status == TaskStatus.inProgress) return false;
+      if (task.plannedBlock == null) return false;
+      return _appDateService.isBeforeToday(task.createdAt!);
+    }).toList();
+  }
 
   @action
   Future<void> handleNotificationAction(String taskId, String actionId) async {

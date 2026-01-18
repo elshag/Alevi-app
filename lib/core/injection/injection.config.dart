@@ -12,6 +12,7 @@
 import 'package:alevi/core/modules/dio_module.dart' as _i275;
 import 'package:alevi/core/services/active_hours_service.dart' as _i670;
 import 'package:alevi/core/services/ai_planning_service.dart' as _i593;
+import 'package:alevi/core/services/app_date_service.dart' as _i847;
 import 'package:alevi/core/services/coaching_message_service.dart' as _i820;
 import 'package:alevi/core/services/focus_statistics_service.dart' as _i146;
 import 'package:alevi/core/services/language_service.dart' as _i764;
@@ -44,6 +45,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
     gh.singleton<_i978.NavigationService>(() => _i978.NavigationService());
+    gh.singleton<_i847.AppDateService>(() => _i847.AppDateService());
     gh.singleton<_i820.CoachingMessageService>(
       () => _i820.CoachingMessageService(),
     );
@@ -74,13 +76,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i516.TaskTimerService>(
       () => _i516.TaskTimerService(gh<_i284.PushNotificationService>()),
     );
-    gh.singleton<_i226.TaskStore>(
-      () => _i226.TaskStore(
-        gh<_i303.TaskFirestoreService>(),
-        gh<_i505.AuthStore>(),
-        gh<_i516.TaskTimerService>(),
-      ),
-    );
     gh.singleton<_i350.PaywallService>(
       () => _i350.PaywallService(
         gh<_i978.NavigationService>(),
@@ -93,9 +88,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i238.LanguageStore>(
       () => _i238.LanguageStore(gh<_i764.LanguageService>()),
     );
-    gh.singleton<_i925.PlannerStore>(
-      () => _i925.PlannerStore(gh<_i226.TaskStore>()),
-    );
     gh.singleton<_i146.FocusStatisticsService>(
       () => _i146.FocusStatisticsService(
         gh<_i53.FocusFirestoreService>(),
@@ -107,6 +99,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i53.FocusFirestoreService>(),
         gh<_i505.AuthStore>(),
       ),
+    );
+    gh.singleton<_i226.TaskStore>(
+      () => _i226.TaskStore(
+        gh<_i303.TaskFirestoreService>(),
+        gh<_i505.AuthStore>(),
+        gh<_i516.TaskTimerService>(),
+        gh<_i847.AppDateService>(),
+      ),
+    );
+    gh.singleton<_i925.PlannerStore>(
+      () => _i925.PlannerStore(gh<_i226.TaskStore>()),
     );
     return this;
   }

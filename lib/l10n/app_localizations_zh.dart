@@ -677,4 +677,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String days(int count) {
     return '$count 天';
   }
+
+  @override
+  String get appTagline => '您的AI生产力伴侣';
+
+  @override
+  String get signInToContinue => '登录以继续您的旅程';
+
+  @override
+  String get continueWithGoogle => '使用Google继续';
+
+  @override
+  String get secureAuthentication => '安全认证';
+
+  @override
+  String get termsAndPrivacy => '继续即表示您同意Alevi的服务条款和隐私政策。';
+
+  @override
+  String get unfinishedTasks => 'Unfinished Tasks';
+
+  @override
+  String get unfinishedTasksFromPreviousDays =>
+      'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.';
+
+  @override
+  String get done => 'Done';
 }

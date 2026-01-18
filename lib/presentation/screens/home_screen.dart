@@ -6,6 +6,7 @@ import '../../domain/stores/task_store.dart';
 import '../../domain/entities/task_status.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
+import '../../core/services/app_date_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../../core/constants/app_routes.dart';
@@ -16,18 +17,66 @@ import '../widgets/home/progress_card.dart';
 import '../widgets/home/task_item.dart';
 import '../widgets/home/quick_action_card.dart';
 import '../widgets/task/task_estimate_modal.dart';
+import '../widgets/task/unfinished_tasks_modal.dart';
 import '../widgets/custom_icons.dart';
 import '../widgets/common/create_task_fab.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends HookWidget {
   final TaskStore taskStore;
   final _navigationService = getIt<NavigationService>();
+  final _appDateService = getIt<AppDateService>();
 
   HomeScreen({super.key, required this.taskStore});
 
   @override
   Widget build(BuildContext context) {
     final dateStr = DateFormat('EEEE, MMM d').format(DateTime.now());
+    final hasShownModal = useRef<bool>(false);
+
+    useEffect(() {
+      Future.microtask(() async {
+        if (hasShownModal.value) return;
+
+        final now = DateTime.now();
+        await _appDateService.updateLastAppOpenDate(now);
+
+        Future.delayed(const Duration(minutes: 1), () {
+          if (!context.mounted || hasShownModal.value) return;
+          
+          final allUnfinishedTasks = taskStore.tasks.where((task) {
+            if (task.createdAt == null) return false;
+            if (task.status == TaskStatus.completed) return false;
+            if (task.status == TaskStatus.inProgress) return false;
+            if (task.plannedBlock == null) return false;
+            final taskDate = DateTime(
+              task.createdAt!.year,
+              task.createdAt!.month,
+              task.createdAt!.day,
+            );
+            final today = DateTime(now.year, now.month, now.day);
+            return taskDate.isBefore(today) || 
+                   (task.createdAt!.isBefore(now.subtract(const Duration(minutes: 1))));
+          }).toList();
+
+          if (allUnfinishedTasks.isNotEmpty && context.mounted) {
+            hasShownModal.value = true;
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Colors.transparent,
+              builder: (modalContext) => UnfinishedTasksModal(
+                tasks: allUnfinishedTasks,
+                taskStore: taskStore,
+                onDismiss: () {
+                  Navigator.of(modalContext).pop();
+                },
+              ),
+            );
+          }
+        });
+      });
+      return null;
+    }, []);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -201,7 +250,7 @@ class _ActiveTasksTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Observer(
       builder: (_) {
-        final activeTasks = taskStore.tasks.where((task) =>
+        final activeTasks = taskStore.todayTasks.where((task) =>
           (task.status == TaskStatus.todo ||
            task.status == TaskStatus.planned ||
            task.status == TaskStatus.inProgress) &&
@@ -273,7 +322,7 @@ class _CompletedTasksTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Observer(
       builder: (_) {
-        final completedTasks = taskStore.tasks
+        final completedTasks = taskStore.todayTasks
             .where((task) => task.status == TaskStatus.completed)
             .toList();
 
