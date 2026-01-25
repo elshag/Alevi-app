@@ -20,6 +20,7 @@ import 'package:alevi/core/services/navigation_service.dart' as _i978;
 import 'package:alevi/core/services/onboarding_service.dart' as _i392;
 import 'package:alevi/core/services/paywall_service.dart' as _i350;
 import 'package:alevi/core/services/push_notification_service.dart' as _i284;
+import 'package:alevi/core/services/reminder_service.dart' as _i773;
 import 'package:alevi/core/services/task_timer_service.dart' as _i516;
 import 'package:alevi/data/datasources/api_service.dart' as _i57;
 import 'package:alevi/data/datasources/focus_firestore_service.dart' as _i53;
@@ -45,6 +46,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
     gh.singleton<_i978.NavigationService>(() => _i978.NavigationService());
+    gh.singleton<_i773.ReminderService>(() => _i773.ReminderService());
     gh.singleton<_i847.AppDateService>(() => _i847.AppDateService());
     gh.singleton<_i820.CoachingMessageService>(
       () => _i820.CoachingMessageService(),
@@ -106,6 +108,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i505.AuthStore>(),
         gh<_i516.TaskTimerService>(),
         gh<_i847.AppDateService>(),
+        gh<_i773.ReminderService>(),
       ),
     );
     gh.singleton<_i925.PlannerStore>(

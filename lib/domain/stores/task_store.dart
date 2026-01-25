@@ -6,6 +6,7 @@ import '../entities/task_status.dart';
 import '../../data/datasources/task_firestore_service.dart';
 import '../../core/services/task_timer_service.dart';
 import '../../core/services/app_date_service.dart';
+import '../../core/services/reminder_service.dart';
 import 'auth_store.dart';
 import 'dart:async';
 
@@ -19,9 +20,10 @@ abstract class _TaskStore with Store {
   final AuthStore _authStore;
   final TaskTimerService _taskTimerService;
   final AppDateService _appDateService;
+  final ReminderService _reminderService;
   StreamSubscription<List<Task>>? _tasksSubscription;
 
-  _TaskStore(this._taskFirestoreService, this._authStore, this._taskTimerService, this._appDateService) {
+  _TaskStore(this._taskFirestoreService, this._authStore, this._taskTimerService, this._appDateService, this._reminderService) {
     _init();
   }
 
@@ -90,9 +92,30 @@ abstract class _TaskStore with Store {
   @computed
   int get completedCount => tasks.where((t) => t.completed).length;
 
+  bool _isTaskForToday(Task task) {
+    if (task.plannedForDate != null && _appDateService.isToday(task.plannedForDate!)) {
+      return true;
+    }
+    if (task.createdAt != null && _appDateService.isToday(task.createdAt!)) {
+      return true;
+    }
+    return false;
+  }
+
   @computed
-  double get progress =>
-      tasks.isEmpty ? 0.0 : (completedCount / tasks.length) * 100;
+  List<Task> get todayTasksForProgress {
+    return tasks.where(_isTaskForToday).toList();
+  }
+
+  @computed
+  int get todayCompletedCount => todayTasksForProgress.where((t) => t.completed).length;
+
+  @computed
+  double get progress {
+    final todayTasks = todayTasksForProgress;
+    if (todayTasks.isEmpty) return 0.0;
+    return (todayCompletedCount / todayTasks.length) * 100;
+  }
 
 
   @action
@@ -176,7 +199,15 @@ abstract class _TaskStore with Store {
     try {
       isLoading = true;
       errorMessage = null;
-      await _taskFirestoreService.createTask(userId, task);
+      final createdTask = await _taskFirestoreService.createTask(userId, task);
+      
+      if (createdTask.reminder != null) {
+        await _reminderService.scheduleReminder(
+          taskId: createdTask.id,
+          taskTitle: createdTask.title,
+          reminderTime: createdTask.reminder!,
+        );
+      }
     } catch (e) {
       debugPrint('Error adding task: $e');
       errorMessage = 'Failed to add task';
@@ -192,6 +223,7 @@ abstract class _TaskStore with Store {
     final userId = auth.user.id;
 
     try {
+      await _reminderService.cancelReminder(id);
       await _taskFirestoreService.deleteTask(userId, id);
     } catch (e) {
       debugPrint('Error removing task: $e');
@@ -206,7 +238,22 @@ abstract class _TaskStore with Store {
     final userId = auth.user.id;
 
     try {
+      final oldTask = tasks.firstWhere((t) => t.id == task.id, orElse: () => task);
+      
       await _taskFirestoreService.updateTask(userId, task);
+      
+      if (oldTask.reminder != task.reminder) {
+        if (oldTask.reminder != null) {
+          await _reminderService.cancelReminder(task.id);
+        }
+        if (task.reminder != null) {
+          await _reminderService.scheduleReminder(
+            taskId: task.id,
+            taskTitle: task.title,
+            reminderTime: task.reminder!,
+          );
+        }
+      }
     } catch (e) {
       debugPrint('Error updating task: $e');
       errorMessage = 'Failed to update task';
@@ -282,6 +329,32 @@ abstract class _TaskStore with Store {
   }
 
   @action
+  Future<void> planTaskForToday(String id, PlannedBlock plannedBlock) async {
+    final auth = _authStore.auth;
+    if (auth == null) return;
+    final userId = auth.user.id;
+
+    final index = tasks.indexWhere((t) => t.id == id);
+    if (index != -1) {
+      final task = tasks[index];
+      final today = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
+      final updatedTask = task.copyWith(
+        status: TaskStatus.planned,
+        plannedBlock: plannedBlock,
+        plannedForDate: today,
+        clearStartedAt: true,
+      );
+      try {
+        await _taskFirestoreService.updateTask(userId, updatedTask);
+        debugPrint('Moved task "$id" to today\'s plan (${plannedBlock.name})');
+      } catch (e) {
+        debugPrint('Error moving task to today: $e');
+        errorMessage = 'Failed to add task to today\'s plan';
+      }
+    }
+  }
+
+  @action
   Future<void> unplanTask(String id) async {
     final auth = _authStore.auth;
     if (auth == null) return;
@@ -293,6 +366,7 @@ abstract class _TaskStore with Store {
       final updatedTask = task.copyWith(
         status: TaskStatus.todo,
         plannedBlock: null,
+        clearPlannedForDate: true,
       );
       try {
         await _taskFirestoreService.updateTask(userId, updatedTask);
@@ -399,9 +473,8 @@ abstract class _TaskStore with Store {
   @computed
   List<Task> get todayTasks {
     return tasks.where((task) {
-      if (task.createdAt == null) return false;
       if (task.status == TaskStatus.completed) return false;
-      return _appDateService.isToday(task.createdAt!);
+      return _isTaskForToday(task);
     }).toList();
   }
 
@@ -412,6 +485,10 @@ abstract class _TaskStore with Store {
       if (task.status == TaskStatus.completed) return false;
       if (task.status == TaskStatus.inProgress) return false;
       if (task.plannedBlock == null) return false;
+      if (task.plannedForDate != null &&
+          _appDateService.isToday(task.plannedForDate!)) {
+        return false;
+      }
       return _appDateService.isBeforeToday(task.createdAt!);
     }).toList();
   }

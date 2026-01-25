@@ -300,7 +300,56 @@
   "secureAuthentication": "Secure authentication",
   "termsAndPrivacy": "By continuing, you agree to Alevi's Terms of Service and Privacy Policy.",
   "unfinishedTasks": "Unfinished Tasks",
-  "unfinishedTasksFromPreviousDays": "You have tasks from previous days that weren't completed. Mark them as finished to add them to your task history.",
-  "done": "Done"
+  "unfinishedTasksFromPreviousDays": "You have tasks from previous days that weren't completed. Choose an action for each task.",
+  "done": "Done",
+  "restart": "Restart",
+  "addToTodaysPlan": "Add to today's plan",
+  "markComplete": "Mark complete",
+  "failedToCreateNewPlan": "Failed to create new plan: {error}",
+  "@failedToCreateNewPlan": {
+    "description": "Error message when creating a new plan fails",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToCreatePlan": "Failed to create plan: {error}",
+  "@failedToCreatePlan": {
+    "description": "Error message when creating a plan fails",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noTasksToPlan": "No tasks to plan",
+  "createTasksFirstMessage": "Create some tasks first, then AI can help you plan your day",
+  "unscheduledTasks": "Unscheduled Tasks",
+  "tapToExpand": "Tap to expand",
+  "noEstimate": "No estimate",
+  "schedule": "Schedule",
+  "addTask": "+ Add task",
+  "failedToSaveDayRange": "Failed to save day range",
+  "editManually": "Edit manually",
+  "tryAnother": "Try another",
+  "notPlanned": "Not planned",
+  "unplanned": "Unplanned",
+  "youCanNowFocus": "You can now focus on what matters",
+  "tasksAcrossDays": "{count} tasks across {days} day{plural}",
+  "@tasksAcrossDays": {
+    "description": "Message showing tasks across multiple days",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  }
 }
 

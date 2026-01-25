@@ -1455,7 +1455,7 @@ abstract class AppLocalizations {
   /// No description provided for @unfinishedTasksFromPreviousDays.
   ///
   /// In en, this message translates to:
-  /// **'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.'**
+  /// **'You have tasks from previous days that weren\'t completed. Choose an action for each task.'**
   String get unfinishedTasksFromPreviousDays;
 
   /// No description provided for @done.
@@ -1463,6 +1463,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
+
+  /// No description provided for @restart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get restart;
+
+  /// No description provided for @addToTodaysPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to today\'s plan'**
+  String get addToTodaysPlan;
+
+  /// No description provided for @markComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark complete'**
+  String get markComplete;
+
+  /// Error message when creating a new plan fails
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create new plan: {error}'**
+  String failedToCreateNewPlan(String error);
+
+  /// Error message when creating a plan fails
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to create plan: {error}'**
+  String failedToCreatePlan(String error);
+
+  /// No description provided for @noTasksToPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks to plan'**
+  String get noTasksToPlan;
+
+  /// No description provided for @createTasksFirstMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create some tasks first, then AI can help you plan your day'**
+  String get createTasksFirstMessage;
+
+  /// No description provided for @unscheduledTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Unscheduled Tasks'**
+  String get unscheduledTasks;
+
+  /// No description provided for @tapToExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to expand'**
+  String get tapToExpand;
+
+  /// No description provided for @noEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'No estimate'**
+  String get noEstimate;
+
+  /// No description provided for @schedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get schedule;
+
+  /// No description provided for @addTask.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add task'**
+  String get addTask;
+
+  /// No description provided for @failedToSaveDayRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save day range'**
+  String get failedToSaveDayRange;
+
+  /// No description provided for @editManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit manually'**
+  String get editManually;
+
+  /// No description provided for @tryAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another'**
+  String get tryAnother;
+
+  /// No description provided for @notPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not planned'**
+  String get notPlanned;
+
+  /// No description provided for @unplanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unplanned'**
+  String get unplanned;
+
+  /// No description provided for @youCanNowFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'You can now focus on what matters'**
+  String get youCanNowFocus;
+
+  /// Message showing tasks across multiple days
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tasks across {days} day{plural}'**
+  String tasksAcrossDays(int count, int days, String plural);
 }
 
 class _AppLocalizationsDelegate

@@ -74,7 +74,7 @@ class PlannerHeader extends StatelessWidget {
                     ),
                     SizedBox(width: Responsive.spacing(context, 8)),
                     Text(
-                      'AI Plan My Day',
+                      context.l10n.aiPlanMyDay,
                       style: context.responsiveTextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,

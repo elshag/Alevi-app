@@ -287,6 +287,49 @@
   "signInToContinue": "Inicia sesión para continuar tu viaje",
   "continueWithGoogle": "Continuar con Google",
   "secureAuthentication": "Autenticación segura",
-  "termsAndPrivacy": "Al continuar, aceptas los Términos de Servicio y la Política de Privacidad de Alevi."
+  "termsAndPrivacy": "Al continuar, aceptas los Términos de Servicio y la Política de Privacidad de Alevi.",
+  "failedToCreateNewPlan": "Error al crear nuevo plan: {error}",
+  "@failedToCreateNewPlan": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToCreatePlan": "Error al crear plan: {error}",
+  "@failedToCreatePlan": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noTasksToPlan": "No hay tareas para planificar",
+  "createTasksFirstMessage": "Crea algunas tareas primero, luego la IA puede ayudarte a planificar tu día",
+  "unscheduledTasks": "Tareas no programadas",
+  "tapToExpand": "Toca para expandir",
+  "noEstimate": "Sin estimación",
+  "schedule": "Programar",
+  "addTask": "+ Agregar tarea",
+  "failedToSaveDayRange": "Error al guardar el rango del día",
+  "editManually": "Editar manualmente",
+  "tryAnother": "Probar otro",
+  "notPlanned": "No planificado",
+  "unplanned": "Sin planificar",
+  "youCanNowFocus": "Ahora puedes concentrarte en lo que importa",
+  "tasksAcrossDays": "{count} tareas en {days} día{plural}",
+  "@tasksAcrossDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  }
 }
 

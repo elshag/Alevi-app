@@ -4,6 +4,7 @@ import '../../../domain/entities/draft_plan.dart';
 import '../../../domain/entities/task_status.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -74,7 +75,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Preview plan',
+                              context.l10n.previewPlan,
                               style: context.responsiveTextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
@@ -83,7 +84,11 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                             ),
                             SizedBox(height: Responsive.spacing(context, 4)),
                             Text(
-                              '${multiDayPlan.totalPlannedTasks} tasks across ${dates.length} day${dates.length > 1 ? 's' : ''}',
+                              context.l10n.tasksAcrossDays(
+                                multiDayPlan.totalPlannedTasks,
+                                dates.length,
+                                dates.length > 1 ? 's' : '',
+                              ),
                               style: context.responsiveTextStyle(
                                 fontSize: 14,
                                 color: AppColors.textSecondary,
@@ -151,7 +156,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Unplanned (${multiDayPlan.unplannedTasks.length})',
+                            '${context.l10n.unplanned} (${multiDayPlan.unplannedTasks.length})',
                             style: context.responsiveTextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
@@ -193,7 +198,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                             ),
                           ),
                           child: Text(
-                            'Edit manually',
+                            context.l10n.editManually,
                             style: context.responsiveTextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -218,7 +223,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                             ),
                           ),
                           child: Text(
-                            'Try another',
+                            context.l10n.tryAnother,
                             style: context.responsiveTextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -247,7 +252,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        'Apply plan',
+                        context.l10n.applyPlan,
                         style: context.responsiveTextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -321,14 +326,14 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 12)),
           if (morningTasks.isNotEmpty)
-            _buildPeriodSection(context, 'Morning', morningTasks, AppColors.morningColor),
+            _buildPeriodSection(context, context.l10n.morning, morningTasks, AppColors.morningColor),
           if (afternoonTasks.isNotEmpty) ...[
             SizedBox(height: Responsive.spacing(context, 8)),
-            _buildPeriodSection(context, 'Afternoon', afternoonTasks, AppColors.afternoonColor),
+            _buildPeriodSection(context, context.l10n.afternoon, afternoonTasks, AppColors.afternoonColor),
           ],
           if (eveningTasks.isNotEmpty) ...[
             SizedBox(height: Responsive.spacing(context, 8)),
-            _buildPeriodSection(context, 'Evening', eveningTasks, AppColors.eveningColor),
+            _buildPeriodSection(context, context.l10n.evening, eveningTasks, AppColors.eveningColor),
           ],
         ],
       ),

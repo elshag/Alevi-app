@@ -33,7 +33,7 @@ class ProgressCard extends StatelessWidget {
                   ),
                   SizedBox(height: Responsive.spacing(context, 8)),
                   Text(
-                    context.l10n.tasksCompleted(taskStore.completedCount, taskStore.tasks.length),
+                    context.l10n.tasksCompleted(taskStore.todayCompletedCount, taskStore.todayTasksForProgress.length),
                     style: context.responsiveTextStyle(
                       fontSize: 14,
                       color: AppColors.textSecondary,

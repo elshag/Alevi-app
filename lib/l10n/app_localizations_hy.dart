@@ -740,8 +740,72 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get unfinishedTasksFromPreviousDays =>
-      'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.';
+      'You have tasks from previous days that weren\'t completed. Choose an action for each task.';
 
   @override
   String get done => 'Done';
+
+  @override
+  String get restart => 'Restart';
+
+  @override
+  String get addToTodaysPlan => 'Add to today\'s plan';
+
+  @override
+  String get markComplete => 'Mark complete';
+
+  @override
+  String failedToCreateNewPlan(String error) {
+    return 'Նոր պլան ստեղծելիս սխալ: $error';
+  }
+
+  @override
+  String failedToCreatePlan(String error) {
+    return 'Պլան ստեղծելիս սխալ: $error';
+  }
+
+  @override
+  String get noTasksToPlan => 'Պլանավորելու առաջադրանքներ չկան';
+
+  @override
+  String get createTasksFirstMessage =>
+      'Նախ ստեղծեք որոշ առաջադրանքներ, ապա AI-ն կարող է օգնել ձեզ պլանավորել ձեր օրը';
+
+  @override
+  String get unscheduledTasks => 'Չպլանավորված առաջադրանքներ';
+
+  @override
+  String get tapToExpand => 'Ընդլայնելու համար սեղմեք';
+
+  @override
+  String get noEstimate => 'Գնահատական չկա';
+
+  @override
+  String get schedule => 'Պլանավորել';
+
+  @override
+  String get addTask => '+ Ավելացնել առաջադրանք';
+
+  @override
+  String get failedToSaveDayRange => 'Օրվա միջակայքը պահպանելիս սխալ';
+
+  @override
+  String get editManually => 'Ձեռքով խմբագրել';
+
+  @override
+  String get tryAnother => 'Փորձել մեկ այլ';
+
+  @override
+  String get notPlanned => 'Չպլանավորված';
+
+  @override
+  String get unplanned => 'Անպլան';
+
+  @override
+  String get youCanNowFocus => 'Այժմ կարող եք կենտրոնանալ կարևորի վրա';
+
+  @override
+  String tasksAcrossDays(int count, int days, String plural) {
+    return '$count առաջադրանք $days օր$plural';
+  }
 }

@@ -735,8 +735,72 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get unfinishedTasksFromPreviousDays =>
-      'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.';
+      'You have tasks from previous days that weren\'t completed. Choose an action for each task.';
 
   @override
   String get done => 'Done';
+
+  @override
+  String get restart => 'Restart';
+
+  @override
+  String get addToTodaysPlan => 'Add to today\'s plan';
+
+  @override
+  String get markComplete => 'Mark complete';
+
+  @override
+  String failedToCreateNewPlan(String error) {
+    return 'Не удалось создать новый план: $error';
+  }
+
+  @override
+  String failedToCreatePlan(String error) {
+    return 'Не удалось создать план: $error';
+  }
+
+  @override
+  String get noTasksToPlan => 'Нет задач для планирования';
+
+  @override
+  String get createTasksFirstMessage =>
+      'Сначала создайте несколько задач, затем ИИ поможет вам спланировать день';
+
+  @override
+  String get unscheduledTasks => 'Незапланированные задачи';
+
+  @override
+  String get tapToExpand => 'Нажмите, чтобы развернуть';
+
+  @override
+  String get noEstimate => 'Нет оценки';
+
+  @override
+  String get schedule => 'Запланировать';
+
+  @override
+  String get addTask => '+ Добавить задачу';
+
+  @override
+  String get failedToSaveDayRange => 'Не удалось сохранить диапазон дня';
+
+  @override
+  String get editManually => 'Редактировать вручную';
+
+  @override
+  String get tryAnother => 'Попробовать другой';
+
+  @override
+  String get notPlanned => 'Не запланировано';
+
+  @override
+  String get unplanned => 'Незапланированные';
+
+  @override
+  String get youCanNowFocus => 'Теперь вы можете сосредоточиться на важном';
+
+  @override
+  String tasksAcrossDays(int count, int days, String plural) {
+    return '$count задач за $days день$plural';
+  }
 }

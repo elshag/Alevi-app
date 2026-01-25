@@ -82,6 +82,11 @@ class TaskFirestoreService {
       createdAt: data['createdAt']?.toDate(),
       updatedAt: data['updatedAt']?.toDate(),
       startedAt: data['startedAt']?.toDate(),
+      plannedForDate: data['plannedForDate'] != null
+          ? (data['plannedForDate'] is Timestamp
+              ? (data['plannedForDate'] as Timestamp).toDate()
+              : data['plannedForDate'] as DateTime?)
+          : null,
       extendedMinutes: data['extendedMinutes'] ?? 0,
     );
   }
@@ -99,6 +104,9 @@ class TaskFirestoreService {
       'dueDate': task.dueDate,
       'reminder': task.reminder,
       'startedAt': task.startedAt,
+      'plannedForDate': task.plannedForDate != null
+          ? Timestamp.fromDate(task.plannedForDate!)
+          : null,
       'extendedMinutes': task.extendedMinutes,
     };
   }

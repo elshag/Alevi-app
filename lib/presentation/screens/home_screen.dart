@@ -266,38 +266,34 @@ class _ActiveTasksTab extends StatelessWidget {
           );
         }
 
-        return ListView(
-          shrinkWrap: true,
+        return ListView.builder(
           padding: EdgeInsets.zero,
-          physics: const NeverScrollableScrollPhysics(),
-          children: activeTasks
-              .asMap()
-              .entries
-              .map(
-                (entry) => TaskItem(
-                  task: entry.value,
-                  onTap: () {},
-                  onStart: () async {
-                    final success = await taskStore.startTask(entry.value.id);
-                    if (!success && context.mounted) {
-                      showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        backgroundColor: Colors.transparent,
-                        builder: (modalContext) => TaskEstimateModal(
-                          onEstimateSelected: (estimate) async {
-                            await taskStore.updateTaskEstimate(entry.value.id, estimate);
-                            await taskStore.startTask(entry.value.id);
-                          },
-                        ),
-                      );
-                    }
-                  },
-                  onComplete: () => taskStore.completeTask(entry.value.id),
-                  index: entry.key,
-                ),
-              )
-              .toList(),
+          itemCount: activeTasks.length,
+          itemBuilder: (context, index) {
+            final task = activeTasks[index];
+            return TaskItem(
+              task: task,
+              onTap: () {},
+              onStart: () async {
+                final success = await taskStore.startTask(task.id);
+                if (!success && context.mounted) {
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    backgroundColor: Colors.transparent,
+                    builder: (modalContext) => TaskEstimateModal(
+                      onEstimateSelected: (estimate) async {
+                        await taskStore.updateTaskEstimate(task.id, estimate);
+                        await taskStore.startTask(task.id);
+                      },
+                    ),
+                  );
+                }
+              },
+              onComplete: () => taskStore.completeTask(task.id),
+              index: index,
+            );
+          },
         );
       },
     );
@@ -313,7 +309,7 @@ class _CompletedTasksTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Observer(
       builder: (_) {
-        final completedTasks = taskStore.todayTasks
+        final completedTasks = taskStore.todayTasksForProgress
             .where((task) => task.status == TaskStatus.completed)
             .toList();
 
@@ -335,22 +331,18 @@ class _CompletedTasksTab extends StatelessWidget {
           );
         }
 
-        return ListView(
-          physics: const NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
+        return ListView.builder(
           padding: EdgeInsets.zero,
-          children: completedTasks
-              .asMap()
-              .entries
-              .map(
-                (entry) => TaskItem(
-                  task: entry.value,
-                  onTap: () {},
-                  onStart: null,
-                  index: entry.key,
-                ),
-              )
-              .toList(),
+          itemCount: completedTasks.length,
+          itemBuilder: (context, index) {
+            final task = completedTasks[index];
+            return TaskItem(
+              task: task,
+              onTap: () {},
+              onStart: null,
+              index: index,
+            );
+          },
         );
       },
     );

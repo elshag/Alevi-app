@@ -738,8 +738,72 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get unfinishedTasksFromPreviousDays =>
-      'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.';
+      'You have tasks from previous days that weren\'t completed. Choose an action for each task.';
 
   @override
   String get done => 'Done';
+
+  @override
+  String get restart => 'Restart';
+
+  @override
+  String get addToTodaysPlan => 'Add to today\'s plan';
+
+  @override
+  String get markComplete => 'Mark complete';
+
+  @override
+  String failedToCreateNewPlan(String error) {
+    return 'Error al crear nuevo plan: $error';
+  }
+
+  @override
+  String failedToCreatePlan(String error) {
+    return 'Error al crear plan: $error';
+  }
+
+  @override
+  String get noTasksToPlan => 'No hay tareas para planificar';
+
+  @override
+  String get createTasksFirstMessage =>
+      'Crea algunas tareas primero, luego la IA puede ayudarte a planificar tu día';
+
+  @override
+  String get unscheduledTasks => 'Tareas no programadas';
+
+  @override
+  String get tapToExpand => 'Toca para expandir';
+
+  @override
+  String get noEstimate => 'Sin estimación';
+
+  @override
+  String get schedule => 'Programar';
+
+  @override
+  String get addTask => '+ Agregar tarea';
+
+  @override
+  String get failedToSaveDayRange => 'Error al guardar el rango del día';
+
+  @override
+  String get editManually => 'Editar manualmente';
+
+  @override
+  String get tryAnother => 'Probar otro';
+
+  @override
+  String get notPlanned => 'No planificado';
+
+  @override
+  String get unplanned => 'Sin planificar';
+
+  @override
+  String get youCanNowFocus => 'Ahora puedes concentrarte en lo que importa';
+
+  @override
+  String tasksAcrossDays(int count, int days, String plural) {
+    return '$count tareas en $days día$plural';
+  }
 }

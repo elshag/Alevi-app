@@ -39,7 +39,7 @@ class DayRangeSetupScreen extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            dayRangeStore.errorMessage ?? 'Failed to save day range',
+            dayRangeStore.errorMessage ?? context.l10n.failedToSaveDayRange,
           ),
           backgroundColor: AppColors.priorityHigh,
         ),

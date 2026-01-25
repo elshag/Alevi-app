@@ -727,8 +727,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unfinishedTasksFromPreviousDays =>
-      'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.';
+      'You have tasks from previous days that weren\'t completed. Choose an action for each task.';
 
   @override
   String get done => 'Done';
+
+  @override
+  String get restart => 'Restart';
+
+  @override
+  String get addToTodaysPlan => 'Add to today\'s plan';
+
+  @override
+  String get markComplete => 'Mark complete';
+
+  @override
+  String failedToCreateNewPlan(String error) {
+    return 'Failed to create new plan: $error';
+  }
+
+  @override
+  String failedToCreatePlan(String error) {
+    return 'Failed to create plan: $error';
+  }
+
+  @override
+  String get noTasksToPlan => 'No tasks to plan';
+
+  @override
+  String get createTasksFirstMessage =>
+      'Create some tasks first, then AI can help you plan your day';
+
+  @override
+  String get unscheduledTasks => 'Unscheduled Tasks';
+
+  @override
+  String get tapToExpand => 'Tap to expand';
+
+  @override
+  String get noEstimate => 'No estimate';
+
+  @override
+  String get schedule => 'Schedule';
+
+  @override
+  String get addTask => '+ Add task';
+
+  @override
+  String get failedToSaveDayRange => 'Failed to save day range';
+
+  @override
+  String get editManually => 'Edit manually';
+
+  @override
+  String get tryAnother => 'Try another';
+
+  @override
+  String get notPlanned => 'Not planned';
+
+  @override
+  String get unplanned => 'Unplanned';
+
+  @override
+  String get youCanNowFocus => 'You can now focus on what matters';
+
+  @override
+  String tasksAcrossDays(int count, int days, String plural) {
+    return '$count tasks across $days day$plural';
+  }
 }

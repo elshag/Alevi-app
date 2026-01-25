@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -52,7 +53,7 @@ class NoTasksModal extends StatelessWidget {
               ),
               SizedBox(height: Responsive.spacing(context, 24)),
               Text(
-                'No tasks to plan',
+                context.l10n.noTasksToPlan,
                 style: context.responsiveTextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
@@ -62,7 +63,7 @@ class NoTasksModal extends StatelessWidget {
               ),
               SizedBox(height: Responsive.spacing(context, 12)),
               Text(
-                'Create some tasks first, then AI can help you plan your day',
+                context.l10n.createTasksFirstMessage,
                 style: context.responsiveTextStyle(
                   fontSize: 16,
                   color: AppColors.textSecondary,
@@ -98,7 +99,7 @@ class NoTasksModal extends StatelessWidget {
                       ),
                       SizedBox(width: Responsive.spacing(context, 8)),
                       Text(
-                        'Create Task',
+                        context.l10n.createTask,
                         style: context.responsiveTextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -126,7 +127,7 @@ class NoTasksModal extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    'Cancel',
+                    context.l10n.cancel,
                     style: context.responsiveTextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,

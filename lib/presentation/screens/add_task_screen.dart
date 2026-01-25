@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:intl/intl.dart';
 import '../../domain/stores/task_store.dart';
 import '../../domain/entities/task.dart';
 import '../../domain/entities/task_status.dart';
@@ -15,6 +16,7 @@ import '../widgets/common/form_field_label.dart';
 import '../widgets/common/submit_button.dart';
 import '../widgets/task/priority_selector.dart';
 import '../widgets/task/quick_option_item.dart';
+import '../widgets/task/reminder_picker_modal.dart';
 import '../widgets/custom_icons.dart';
 
 class AddTaskScreen extends HookWidget {
@@ -28,6 +30,7 @@ class AddTaskScreen extends HookWidget {
     final _navigationService = useMemoized(() => getIt<NavigationService>());
     final _taskStore = useMemoized(() => getIt<TaskStore>());
     final _priority = useState<String>("medium");
+    final _reminder = useState<DateTime?>(null);
     final hasTitleText = useValueNotifier(false);
 
     useEffect(() {
@@ -37,6 +40,54 @@ class AddTaskScreen extends HookWidget {
       _titleController.addListener(listener);
       return () => _titleController.removeListener(listener);
     }, [_titleController]);
+
+    PlannedBlock? _getPlannedBlockFromReminder(DateTime reminder) {
+      final hour = reminder.hour;
+      if (hour >= 6 && hour < 12) {
+        return PlannedBlock.morning;
+      } else if (hour >= 12 && hour < 17) {
+        return PlannedBlock.afternoon;
+      } else if (hour >= 17 && hour < 22) {
+        return PlannedBlock.evening;
+      }
+      return PlannedBlock.morning;
+    }
+
+    void _openReminderPicker() {
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (modalContext) => ReminderPickerModal(
+          initialReminder: _reminder.value,
+          onReminderSelected: (reminder) {
+            _reminder.value = reminder;
+          },
+        ),
+      );
+    }
+
+    String _getReminderDisplayText() {
+      if (_reminder.value == null) {
+        return context.l10n.none;
+      }
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final tomorrow = today.add(const Duration(days: 1));
+      final reminderDay = DateTime(_reminder.value!.year, _reminder.value!.month, _reminder.value!.day);
+
+      String dateStr;
+      if (reminderDay == today) {
+        dateStr = context.l10n.today;
+      } else if (reminderDay == tomorrow) {
+        dateStr = context.l10n.tomorrow;
+      } else {
+        dateStr = DateFormat('MMM d, yyyy').format(_reminder.value!);
+      }
+
+      final timeStr = DateFormat('h:mm a').format(_reminder.value!);
+      return '$dateStr at $timeStr';
+    }
 
     void _createTask() async {
       if (_titleController.text.trim().isEmpty) return;
@@ -57,15 +108,25 @@ class AddTaskScreen extends HookWidget {
         if (estimate != null && estimate <= 0) estimate = null;
       }
 
+      PlannedBlock? plannedBlock;
+      TaskStatus status = TaskStatus.todo;
+      
+      if (_reminder.value != null) {
+        plannedBlock = _getPlannedBlockFromReminder(_reminder.value!);
+        status = TaskStatus.planned;
+      }
+
       final newTask = Task(
         id: '',
         title: _titleController.text.trim(),
         description: _descriptionController.text.trim().isEmpty
             ? null
             : _descriptionController.text.trim(),
-        status: TaskStatus.todo,
+        status: status,
         priority: _priority.value,
         estimate: estimate,
+        reminder: _reminder.value,
+        plannedBlock: plannedBlock,
       );
 
       await _taskStore.addTask(newTask);
@@ -127,7 +188,8 @@ class AddTaskScreen extends HookWidget {
                     QuickOptionItem(
                       icon: CustomIcons.clock,
                       title: context.l10n.setReminder,
-                      subtitle: context.l10n.none,
+                      subtitle: _getReminderDisplayText(),
+                      onTap: _openReminderPicker,
                     ),
                   ],
                 ),

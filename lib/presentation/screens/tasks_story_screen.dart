@@ -41,16 +41,14 @@ class TasksStoryScreen extends StatelessWidget {
       ),
       body: Observer(
         builder: (_) {
-          final completedTasks = taskStore.tasks
-              .where((task) => task.completed)
-              .toList()
+          final allTasks = taskStore.tasks.toList()
             ..sort((a, b) {
               final aDate = a.updatedAt ?? a.createdAt ?? DateTime(1970);
               final bDate = b.updatedAt ?? b.createdAt ?? DateTime(1970);
               return bDate.compareTo(aDate);
             });
 
-          if (completedTasks.isEmpty) {
+          if (allTasks.isEmpty) {
             return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -87,9 +85,9 @@ class TasksStoryScreen extends StatelessWidget {
               top: Responsive.spacing(context, 16),
               bottom: Responsive.spacing(context, 40),
             ),
-            itemCount: completedTasks.length,
+            itemCount: allTasks.length,
             itemBuilder: (context, index) {
-              final task = completedTasks[index];
+              final task = allTasks[index];
               return _TaskStoryCard(task: task);
             },
           );
@@ -165,7 +163,7 @@ class _TaskStoryCard extends StatelessWidget {
                   ),
                 ),
                 child: Icon(
-                  CustomIcons.checkCircle,
+                  task.completed ? CustomIcons.checkCircle : CustomIcons.circle,
                   color: priorityColor,
                   size: Responsive.iconSize(context, 20),
                 ),

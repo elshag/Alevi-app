@@ -23,6 +23,7 @@ Task _$TaskFromJson(Map<String, dynamic> json) => Task(
   createdAt: Task._dateTimeFromJson(json['createdAt'] as String?),
   updatedAt: Task._dateTimeFromJson(json['updatedAt'] as String?),
   startedAt: Task._dateTimeFromJson(json['startedAt'] as String?),
+  plannedForDate: Task._dateTimeFromJson(json['plannedForDate'] as String?),
   extendedMinutes: (json['extendedMinutes'] as num?)?.toInt() ?? 0,
 );
 
@@ -41,5 +42,6 @@ Map<String, dynamic> _$TaskToJson(Task instance) => <String, dynamic>{
   'createdAt': Task._dateTimeToJson(instance.createdAt),
   'updatedAt': Task._dateTimeToJson(instance.updatedAt),
   'startedAt': Task._dateTimeToJson(instance.startedAt),
+  'plannedForDate': Task._dateTimeToJson(instance.plannedForDate),
   'extendedMinutes': instance.extendedMinutes,
 };

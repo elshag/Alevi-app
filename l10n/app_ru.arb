@@ -287,6 +287,49 @@
   "signInToContinue": "Войдите, чтобы продолжить свой путь",
   "continueWithGoogle": "Продолжить с Google",
   "secureAuthentication": "Безопасная аутентификация",
-  "termsAndPrivacy": "Продолжая, вы соглашаетесь с Условиями обслуживания и Политикой конфиденциальности Alevi."
+  "termsAndPrivacy": "Продолжая, вы соглашаетесь с Условиями обслуживания и Политикой конфиденциальности Alevi.",
+  "failedToCreateNewPlan": "Не удалось создать новый план: {error}",
+  "@failedToCreateNewPlan": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToCreatePlan": "Не удалось создать план: {error}",
+  "@failedToCreatePlan": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noTasksToPlan": "Нет задач для планирования",
+  "createTasksFirstMessage": "Сначала создайте несколько задач, затем ИИ поможет вам спланировать день",
+  "unscheduledTasks": "Незапланированные задачи",
+  "tapToExpand": "Нажмите, чтобы развернуть",
+  "noEstimate": "Нет оценки",
+  "schedule": "Запланировать",
+  "addTask": "+ Добавить задачу",
+  "failedToSaveDayRange": "Не удалось сохранить диапазон дня",
+  "editManually": "Редактировать вручную",
+  "tryAnother": "Попробовать другой",
+  "notPlanned": "Не запланировано",
+  "unplanned": "Незапланированные",
+  "youCanNowFocus": "Теперь вы можете сосредоточиться на важном",
+  "tasksAcrossDays": "{count} задач за {days} день{plural}",
+  "@tasksAcrossDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  }
 }
 

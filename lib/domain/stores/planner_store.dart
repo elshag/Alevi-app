@@ -111,10 +111,10 @@ abstract class _PlannerStore with Store {
   }
 
   void _updateSingleDaySchedule() {
-    final allTasks = _taskStore.tasks;
+    final todayTasks = _taskStore.todayTasks;
     
-    final morningTasks = allTasks
-        .where((t) => t.plannedBlock == PlannedBlock.morning && t.status != TaskStatus.completed)
+    final morningTasks = todayTasks
+        .where((t) => t.plannedBlock == PlannedBlock.morning)
         .map((t) => ScheduleTask(
               title: t.title,
               time: _formatTime(t.startTime),
@@ -124,8 +124,8 @@ abstract class _PlannerStore with Store {
             ))
         .toList();
 
-    final afternoonTasks = allTasks
-        .where((t) => t.plannedBlock == PlannedBlock.afternoon && t.status != TaskStatus.completed)
+    final afternoonTasks = todayTasks
+        .where((t) => t.plannedBlock == PlannedBlock.afternoon)
         .map((t) => ScheduleTask(
               title: t.title,
               time: _formatTime(t.startTime),
@@ -135,8 +135,8 @@ abstract class _PlannerStore with Store {
             ))
         .toList();
 
-    final eveningTasks = allTasks
-        .where((t) => t.plannedBlock == PlannedBlock.evening && t.status != TaskStatus.completed)
+    final eveningTasks = todayTasks
+        .where((t) => t.plannedBlock == PlannedBlock.evening)
         .map((t) => ScheduleTask(
               title: t.title,
               time: _formatTime(t.startTime),
@@ -342,4 +342,85 @@ abstract class _PlannerStore with Store {
 
   @computed
   bool get hasUnplannedTasks => unplannedTasks.isNotEmpty;
+
+  @action
+  Future<void> scheduleTask(Task task, int hour) async {
+    final scheduleHour = hour.clamp(6, 23);
+    
+    final scheduledTasksForDate = _taskStore.tasks.where((t) {
+      if (t.id == task.id) return false;
+      
+      if (t.startTime == null || t.endTime == null) return false;
+      if (t.status != TaskStatus.planned && t.status != TaskStatus.inProgress) return false;
+      
+      final taskDate = DateTime(
+        t.startTime!.year,
+        t.startTime!.month,
+        t.startTime!.day,
+      );
+      final selectedDateOnly = DateTime(
+        selectedDate.year,
+        selectedDate.month,
+        selectedDate.day,
+      );
+      return taskDate.isAtSameMomentAs(selectedDateOnly);
+    }).toList();
+    
+    DateTime? latestEndTime;
+    for (final scheduledTask in scheduledTasksForDate) {
+      if (scheduledTask.endTime != null) {
+        if (latestEndTime == null || 
+            scheduledTask.endTime!.isAfter(latestEndTime)) {
+          latestEndTime = scheduledTask.endTime;
+        }
+      }
+    }
+    
+    DateTime scheduleDate;
+    if (latestEndTime != null) {
+      scheduleDate = latestEndTime;
+      
+      if (scheduleDate.hour >= 24) {
+        scheduleDate = DateTime(
+          selectedDate.year,
+          selectedDate.month,
+          selectedDate.day,
+          23,
+          0,
+        );
+      }
+    } else {
+      scheduleDate = DateTime(
+        selectedDate.year,
+        selectedDate.month,
+        selectedDate.day,
+        scheduleHour,
+        0,
+      );
+    }
+    
+    PlannedBlock plannedBlock;
+    final finalHour = scheduleDate.hour;
+    if (finalHour < 12) {
+      plannedBlock = PlannedBlock.morning;
+    } else if (finalHour < 18) {
+      plannedBlock = PlannedBlock.afternoon;
+    } else {
+      plannedBlock = PlannedBlock.evening;
+    }
+    
+    final estimate = task.estimate ?? 30;
+    final endTime = scheduleDate.add(Duration(minutes: estimate));
+    
+    final updatedTask = task.copyWith(
+      startTime: scheduleDate,
+      endTime: endTime,
+      plannedBlock: plannedBlock,
+      plannedForDate: selectedDate,
+      estimate: estimate,
+      status: TaskStatus.planned,
+    );
+    
+    await _taskStore.updateTask(updatedTask);
+  }
 }

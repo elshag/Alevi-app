@@ -743,8 +743,73 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get unfinishedTasksFromPreviousDays =>
-      'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.';
+      'You have tasks from previous days that weren\'t completed. Choose an action for each task.';
 
   @override
   String get done => 'Done';
+
+  @override
+  String get restart => 'Restart';
+
+  @override
+  String get addToTodaysPlan => 'Add to today\'s plan';
+
+  @override
+  String get markComplete => 'Mark complete';
+
+  @override
+  String failedToCreateNewPlan(String error) {
+    return 'Fehler beim Erstellen eines neuen Plans: $error';
+  }
+
+  @override
+  String failedToCreatePlan(String error) {
+    return 'Fehler beim Erstellen des Plans: $error';
+  }
+
+  @override
+  String get noTasksToPlan => 'Keine Aufgaben zum Planen';
+
+  @override
+  String get createTasksFirstMessage =>
+      'Erstellen Sie zuerst einige Aufgaben, dann kann die KI Ihnen bei der Tagesplanung helfen';
+
+  @override
+  String get unscheduledTasks => 'Nicht geplante Aufgaben';
+
+  @override
+  String get tapToExpand => 'Zum Erweitern tippen';
+
+  @override
+  String get noEstimate => 'Keine Schätzung';
+
+  @override
+  String get schedule => 'Planen';
+
+  @override
+  String get addTask => '+ Aufgabe hinzufügen';
+
+  @override
+  String get failedToSaveDayRange => 'Fehler beim Speichern des Tagesbereichs';
+
+  @override
+  String get editManually => 'Manuell bearbeiten';
+
+  @override
+  String get tryAnother => 'Anderen versuchen';
+
+  @override
+  String get notPlanned => 'Nicht geplant';
+
+  @override
+  String get unplanned => 'Ungeplant';
+
+  @override
+  String get youCanNowFocus =>
+      'Sie können sich jetzt auf das Wesentliche konzentrieren';
+
+  @override
+  String tasksAcrossDays(int count, int days, String plural) {
+    return '$count Aufgaben über $days Tag$plural';
+  }
 }

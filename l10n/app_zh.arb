@@ -287,6 +287,49 @@
   "signInToContinue": "登录以继续您的旅程",
   "continueWithGoogle": "使用Google继续",
   "secureAuthentication": "安全认证",
-  "termsAndPrivacy": "继续即表示您同意Alevi的服务条款和隐私政策。"
+  "termsAndPrivacy": "继续即表示您同意Alevi的服务条款和隐私政策。",
+  "failedToCreateNewPlan": "创建新计划失败: {error}",
+  "@failedToCreateNewPlan": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToCreatePlan": "创建计划失败: {error}",
+  "@failedToCreatePlan": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noTasksToPlan": "没有要计划的任务",
+  "createTasksFirstMessage": "请先创建一些任务，然后AI可以帮助您计划您的一天",
+  "unscheduledTasks": "未安排的任务",
+  "tapToExpand": "点击展开",
+  "noEstimate": "无估算",
+  "schedule": "安排",
+  "addTask": "+ 添加任务",
+  "failedToSaveDayRange": "保存日期范围失败",
+  "editManually": "手动编辑",
+  "tryAnother": "尝试另一个",
+  "notPlanned": "未计划",
+  "unplanned": "未计划",
+  "youCanNowFocus": "现在您可以专注于重要的事情",
+  "tasksAcrossDays": "{count} 个任务，跨越 {days} 天{plural}",
+  "@tasksAcrossDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  }
 }
 

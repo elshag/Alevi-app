@@ -287,6 +287,49 @@
   "signInToContinue": "Մուտք գործեք՝ ձեր ճանապարհը շարունակելու համար",
   "continueWithGoogle": "Շարունակել Google-ով",
   "secureAuthentication": "Անվտանգ վավերացում",
-  "termsAndPrivacy": "Շարունակելով՝ դուք համաձայնում եք Alevi-ի ծառայությունների պայմաններին և գաղտնիության քաղաքականությանը:"
+  "termsAndPrivacy": "Շարունակելով՝ դուք համաձայնում եք Alevi-ի ծառայությունների պայմաններին և գաղտնիության քաղաքականությանը:",
+  "failedToCreateNewPlan": "Նոր պլան ստեղծելիս սխալ: {error}",
+  "@failedToCreateNewPlan": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToCreatePlan": "Պլան ստեղծելիս սխալ: {error}",
+  "@failedToCreatePlan": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noTasksToPlan": "Պլանավորելու առաջադրանքներ չկան",
+  "createTasksFirstMessage": "Նախ ստեղծեք որոշ առաջադրանքներ, ապա AI-ն կարող է օգնել ձեզ պլանավորել ձեր օրը",
+  "unscheduledTasks": "Չպլանավորված առաջադրանքներ",
+  "tapToExpand": "Ընդլայնելու համար սեղմեք",
+  "noEstimate": "Գնահատական չկա",
+  "schedule": "Պլանավորել",
+  "addTask": "+ Ավելացնել առաջադրանք",
+  "failedToSaveDayRange": "Օրվա միջակայքը պահպանելիս սխալ",
+  "editManually": "Ձեռքով խմբագրել",
+  "tryAnother": "Փորձել մեկ այլ",
+  "notPlanned": "Չպլանավորված",
+  "unplanned": "Անպլան",
+  "youCanNowFocus": "Այժմ կարող եք կենտրոնանալ կարևորի վրա",
+  "tasksAcrossDays": "{count} առաջադրանք {days} օր{plural}",
+  "@tasksAcrossDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  }
 }
 

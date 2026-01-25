@@ -16,6 +16,22 @@ mixin _$TaskStore on _TaskStore, Store {
     () => super.completedCount,
     name: '_TaskStore.completedCount',
   )).value;
+  Computed<List<Task>>? _$todayTasksForProgressComputed;
+
+  @override
+  List<Task> get todayTasksForProgress =>
+      (_$todayTasksForProgressComputed ??= Computed<List<Task>>(
+        () => super.todayTasksForProgress,
+        name: '_TaskStore.todayTasksForProgress',
+      )).value;
+  Computed<int>? _$todayCompletedCountComputed;
+
+  @override
+  int get todayCompletedCount =>
+      (_$todayCompletedCountComputed ??= Computed<int>(
+        () => super.todayCompletedCount,
+        name: '_TaskStore.todayCompletedCount',
+      )).value;
   Computed<double>? _$progressComputed;
 
   @override
@@ -224,6 +240,18 @@ mixin _$TaskStore on _TaskStore, Store {
     );
   }
 
+  late final _$planTaskForTodayAsyncAction = AsyncAction(
+    '_TaskStore.planTaskForToday',
+    context: context,
+  );
+
+  @override
+  Future<void> planTaskForToday(String id, PlannedBlock plannedBlock) {
+    return _$planTaskForTodayAsyncAction.run(
+      () => super.planTaskForToday(id, plannedBlock),
+    );
+  }
+
   late final _$unplanTaskAsyncAction = AsyncAction(
     '_TaskStore.unplanTask',
     context: context,
@@ -287,6 +315,8 @@ tasks: ${tasks},
 isLoading: ${isLoading},
 errorMessage: ${errorMessage},
 completedCount: ${completedCount},
+todayTasksForProgress: ${todayTasksForProgress},
+todayCompletedCount: ${todayCompletedCount},
 progress: ${progress},
 unplannedTasks: ${unplannedTasks},
 plannedTasks: ${plannedTasks},

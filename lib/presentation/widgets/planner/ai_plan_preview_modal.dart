@@ -3,6 +3,7 @@ import '../../../domain/entities/draft_plan.dart';
 import '../../../domain/entities/task_status.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -122,21 +123,21 @@ class AiPlanPreviewModal extends StatelessWidget {
                   SizedBox(height: Responsive.spacing(context, 24)),
                   _buildSection(
                     context,
-                    'Morning',
+                    context.l10n.morning,
                     draftPlan.tasksByBlock[PlannedBlock.morning] ?? [],
                     AppColors.morningColor,
                   ),
                   SizedBox(height: Responsive.spacing(context, 16)),
                   _buildSection(
                     context,
-                    'Afternoon',
+                    context.l10n.afternoon,
                     draftPlan.tasksByBlock[PlannedBlock.afternoon] ?? [],
                     AppColors.afternoonColor,
                   ),
                   SizedBox(height: Responsive.spacing(context, 16)),
                   _buildSection(
                     context,
-                    'Evening',
+                    context.l10n.evening,
                     draftPlan.tasksByBlock[PlannedBlock.evening] ?? [],
                     AppColors.eveningColor,
                   ),
@@ -154,7 +155,7 @@ class AiPlanPreviewModal extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Not planned (${draftPlan.unplannedTasks.length})',
+                            '${context.l10n.notPlanned} (${draftPlan.unplannedTasks.length})',
                             style: context.responsiveTextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
@@ -196,7 +197,7 @@ class AiPlanPreviewModal extends StatelessWidget {
                             ),
                           ),
                           child: Text(
-                            'Edit manually',
+                            context.l10n.editManually,
                             style: context.responsiveTextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -221,7 +222,7 @@ class AiPlanPreviewModal extends StatelessWidget {
                             ),
                           ),
                           child: Text(
-                            'Try another',
+                            context.l10n.tryAnother,
                             style: context.responsiveTextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -250,7 +251,7 @@ class AiPlanPreviewModal extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        'Apply plan',
+                        context.l10n.applyPlan,
                         style: context.responsiveTextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,

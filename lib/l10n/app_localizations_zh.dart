@@ -698,8 +698,71 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get unfinishedTasksFromPreviousDays =>
-      'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.';
+      'You have tasks from previous days that weren\'t completed. Choose an action for each task.';
 
   @override
   String get done => 'Done';
+
+  @override
+  String get restart => 'Restart';
+
+  @override
+  String get addToTodaysPlan => 'Add to today\'s plan';
+
+  @override
+  String get markComplete => 'Mark complete';
+
+  @override
+  String failedToCreateNewPlan(String error) {
+    return '创建新计划失败: $error';
+  }
+
+  @override
+  String failedToCreatePlan(String error) {
+    return '创建计划失败: $error';
+  }
+
+  @override
+  String get noTasksToPlan => '没有要计划的任务';
+
+  @override
+  String get createTasksFirstMessage => '请先创建一些任务，然后AI可以帮助您计划您的一天';
+
+  @override
+  String get unscheduledTasks => '未安排的任务';
+
+  @override
+  String get tapToExpand => '点击展开';
+
+  @override
+  String get noEstimate => '无估算';
+
+  @override
+  String get schedule => '安排';
+
+  @override
+  String get addTask => '+ 添加任务';
+
+  @override
+  String get failedToSaveDayRange => '保存日期范围失败';
+
+  @override
+  String get editManually => '手动编辑';
+
+  @override
+  String get tryAnother => '尝试另一个';
+
+  @override
+  String get notPlanned => '未计划';
+
+  @override
+  String get unplanned => '未计划';
+
+  @override
+  String get youCanNowFocus => '现在您可以专注于重要的事情';
+
+  @override
+  String tasksAcrossDays(int count, int days, String plural) {
+    return '$count 个任务，跨越 $days 天$plural';
+  }
 }

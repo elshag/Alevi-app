@@ -72,6 +72,7 @@ class TaskItem extends HookWidget {
 
     final progress = useState<double>(0.0);
     final hasCompleted = useRef<bool>(false);
+    final enterAnimationActive = useRef<bool>(true);
     final isInProgress = task.status == TaskStatus.inProgress && 
                          task.startedAt != null && 
                          task.totalTimeMinutes > 0;
@@ -123,10 +124,22 @@ class TaskItem extends HookWidget {
     }, [isInProgress, task.id, task.status]);
 
     useEffect(() {
-      Future.delayed(Duration(milliseconds: index * 50), () {
-        enterAnimationController.forward();
+      enterAnimationActive.value = true;
+      Timer? delayTimer;
+      delayTimer = Timer(Duration(milliseconds: index * 50), () {
+        // Only call forward if the effect is still active (widget not disposed)
+        if (enterAnimationActive.value) {
+          try {
+            enterAnimationController.forward();
+          } catch (e) {
+            // Controller was disposed, ignore the error
+          }
+        }
       });
-      return null;
+      return () {
+        enterAnimationActive.value = false;
+        delayTimer?.cancel();
+      };
     }, [index]);
 
     useEffect(() {

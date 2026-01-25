@@ -287,6 +287,49 @@
   "signInToContinue": "サインインして旅を続けましょう",
   "continueWithGoogle": "Googleで続行",
   "secureAuthentication": "安全な認証",
-  "termsAndPrivacy": "続行すると、Aleviの利用規約およびプライバシーポリシーに同意したことになります。"
+  "termsAndPrivacy": "続行すると、Aleviの利用規約およびプライバシーポリシーに同意したことになります。",
+  "failedToCreateNewPlan": "新しいプランの作成に失敗しました: {error}",
+  "@failedToCreateNewPlan": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "failedToCreatePlan": "プランの作成に失敗しました: {error}",
+  "@failedToCreatePlan": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "noTasksToPlan": "計画するタスクがありません",
+  "createTasksFirstMessage": "まずタスクを作成してください。その後、AIがあなたの一日を計画するのを手伝います",
+  "unscheduledTasks": "未スケジュールのタスク",
+  "tapToExpand": "タップして展開",
+  "noEstimate": "見積もりなし",
+  "schedule": "スケジュール",
+  "addTask": "+ タスクを追加",
+  "failedToSaveDayRange": "日の範囲の保存に失敗しました",
+  "editManually": "手動で編集",
+  "tryAnother": "別のものを試す",
+  "notPlanned": "未計画",
+  "unplanned": "未計画",
+  "youCanNowFocus": "今、重要なことに集中できます",
+  "tasksAcrossDays": "{count} タスク、{days} 日{plural}",
+  "@tasksAcrossDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "plural": {
+        "type": "String"
+      }
+    }
+  }
 }
 

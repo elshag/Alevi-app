@@ -705,8 +705,72 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get unfinishedTasksFromPreviousDays =>
-      'You have tasks from previous days that weren\'t completed. Mark them as finished to add them to your task history.';
+      'You have tasks from previous days that weren\'t completed. Choose an action for each task.';
 
   @override
   String get done => 'Done';
+
+  @override
+  String get restart => 'Restart';
+
+  @override
+  String get addToTodaysPlan => 'Add to today\'s plan';
+
+  @override
+  String get markComplete => 'Mark complete';
+
+  @override
+  String failedToCreateNewPlan(String error) {
+    return '新しいプランの作成に失敗しました: $error';
+  }
+
+  @override
+  String failedToCreatePlan(String error) {
+    return 'プランの作成に失敗しました: $error';
+  }
+
+  @override
+  String get noTasksToPlan => '計画するタスクがありません';
+
+  @override
+  String get createTasksFirstMessage =>
+      'まずタスクを作成してください。その後、AIがあなたの一日を計画するのを手伝います';
+
+  @override
+  String get unscheduledTasks => '未スケジュールのタスク';
+
+  @override
+  String get tapToExpand => 'タップして展開';
+
+  @override
+  String get noEstimate => '見積もりなし';
+
+  @override
+  String get schedule => 'スケジュール';
+
+  @override
+  String get addTask => '+ タスクを追加';
+
+  @override
+  String get failedToSaveDayRange => '日の範囲の保存に失敗しました';
+
+  @override
+  String get editManually => '手動で編集';
+
+  @override
+  String get tryAnother => '別のものを試す';
+
+  @override
+  String get notPlanned => '未計画';
+
+  @override
+  String get unplanned => '未計画';
+
+  @override
+  String get youCanNowFocus => '今、重要なことに集中できます';
+
+  @override
+  String tasksAcrossDays(int count, int days, String plural) {
+    return '$count タスク、$days 日$plural';
+  }
 }

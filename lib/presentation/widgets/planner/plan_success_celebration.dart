@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
+import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -161,7 +162,7 @@ class _PlanSuccessCelebrationState extends State<PlanSuccessCelebration>
                       ),
                       SizedBox(height: Responsive.spacing(context, 8)),
                       Text(
-                        'You can now focus on what matters',
+                        context.l10n.youCanNowFocus,
                         style: context.responsiveTextStyle(
                           fontSize: 14,
                           color: AppColors.textSecondary,

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -6,26 +5,19 @@ import 'package:intl/intl.dart';
 import '../../domain/stores/planner_store.dart';
 import '../../domain/stores/auth_store.dart';
 import '../../domain/stores/task_store.dart';
-import '../../domain/stores/active_hours_card_store.dart';
 import '../../domain/entities/draft_plan.dart';
-import 'dart:core';
 import '../../domain/entities/task_status.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/ai_planning_service.dart';
-import '../../core/services/active_hours_service.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/constants/app_routes.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
 import '../widgets/planner/planner_header.dart';
-import '../widgets/planner/calendar_strip.dart';
-import '../widgets/planner/ai_insight_card.dart';
-import '../widgets/planner/schedule_section.dart';
-import '../widgets/planner/unplanned_tasks_banner.dart';
-import '../widgets/planner/unplanned_tasks_section.dart';
-import '../widgets/planner/drag_scroll_listener.dart';
-import '../widgets/planner/active_hours_card.dart';
+import '../widgets/planner/timeline_view.dart';
+import '../widgets/planner/unscheduled_tasks_card.dart';
+import '../widgets/home/date_range_selector.dart';
 import '../widgets/planner/ai_plan_preview_modal.dart';
 import '../widgets/planner/multi_day_plan_preview_modal.dart';
 import '../widgets/planner/plan_success_celebration.dart';
@@ -43,65 +35,36 @@ class PlannerScreen extends HookWidget {
     final authStore = getIt<AuthStore>();
     final taskStore = getIt<TaskStore>();
     final aiPlanningService = getIt<AiPlanningService>();
-    final activeHoursService = getIt<ActiveHoursService>();
     final navigationService = getIt<NavigationService>();
-    final cardStore = useMemoized(() => ActiveHoursCardStore());
     final scrollController = useScrollController();
-    final dates = useMemoized(() => List.generate(7, (i) {
-      return DateTime.now().subtract(Duration(days: 3 - i));
-    }));
     final isLoadingPlan = useState(false);
     final currentDraftPlan = useState<DraftPlan?>(null);
     final currentMultiDayDraftPlan = useState<MultiDayDraftPlan?>(null);
-
+    final isDragging = useMemoized(() => ValueNotifier<bool>(false));
+    
     useEffect(() {
-      void resetOnLogin() {
-        if (authStore.isAuthenticated && authStore.auth != null) {
-          final userId = authStore.auth!.user.id;
-          activeHoursService.resetActiveHoursCardDismissalForUser(userId);
-        }
-      }
-
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        resetOnLogin();
-      });
-
-      return null;
-    }, [authStore.isAuthenticated, authStore.auth?.user.id]);
-
-    useEffect(() {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        checkActiveHoursCardVisibility(
-          authStore: authStore,
-          activeHoursService: activeHoursService,
-          cardStore: cardStore,
-        );
-      });
-
-      return null;
+      return () => isDragging.dispose();
     }, []);
 
     useEffect(() {
-      Timer? timer;
-      
-      if (cardStore.shouldRecheck && authStore.isAuthenticated && !authStore.hasDayRangeConfigured) {
-        timer = Timer(const Duration(minutes: 1), () {
-          checkActiveHoursCardVisibility(
-            authStore: authStore,
-            activeHoursService: activeHoursService,
-            cardStore: cardStore,
-          );
-        });
-      }
+      Future.delayed(const Duration(milliseconds: 300), () {
+        if (scrollController.hasClients) {
+          final now = DateTime.now();
+          final currentHour = now.hour;
+          if (currentHour >= 6 && currentHour <= 23) {
+            final scrollOffset = (currentHour - 6) * 70.0 + (now.minute / 60) * 70.0;
+            scrollController.animateTo(
+              scrollOffset.clamp(0.0, scrollController.position.maxScrollExtent),
+              duration: const Duration(milliseconds: 500),
+              curve: Curves.easeOutCubic,
+            );
+          }
+        }
+      });
+      return null;
+    }, []);
 
-      return () => timer?.cancel();
-    }, [cardStore.shouldRecheck, authStore.isAuthenticated, authStore.hasDayRangeConfigured]);
 
-    final handleDismiss = useMemoized(() => () async {
-      final userId = authStore.auth?.user.id;
-      await activeHoursService.dismissActiveHoursCard(userId);
-      cardStore.dismiss();
-    }, [activeHoursService, cardStore, authStore.auth?.user.id]);
 
     void _showCelebration(BuildContext context, int tasksPlanned) {
       showDialog(
@@ -179,7 +142,7 @@ class PlannerScreen extends HookWidget {
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Failed to create new plan: $e'),
+                    content: Text(context.l10n.failedToCreateNewPlan(e.toString())),
                     backgroundColor: AppColors.priorityHigh,
                   ),
                 );
@@ -244,7 +207,7 @@ class PlannerScreen extends HookWidget {
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Failed to create new plan: $e'),
+                    content: Text(context.l10n.failedToCreateNewPlan(e.toString())),
                     backgroundColor: AppColors.priorityHigh,
                   ),
                 );
@@ -322,7 +285,7 @@ class PlannerScreen extends HookWidget {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Failed to create plan: $e'),
+              content: Text(context.l10n.failedToCreatePlan(e.toString())),
               backgroundColor: AppColors.priorityHigh,
             ),
           );
@@ -381,195 +344,134 @@ class PlannerScreen extends HookWidget {
         return Scaffold(
           backgroundColor: AppColors.background,
           body: SafeArea(
-            child: Column(
+            child: Stack(
               children: [
-                PlannerHeader(
-                  onAiPlanMyDay: handleAiPlanMyDay,
+                Column(
+                  children: [
+                    PlannerHeader(
+                      onAiPlanMyDay: handleAiPlanMyDay,
+                    ),
+                    Padding(
+                      padding: Responsive.horizontalPadding(context),
+                      child: DateRangeSelector(plannerStore: plannerStore),
+                    ),
+                    SizedBox(height: Responsive.spacing(context, 24)),
+                    Expanded(
+                      child: ValueListenableBuilder<bool>(
+                        valueListenable: isDragging,
+                        builder: (context, isDraggingValue, child) {
+                          return SingleChildScrollView(
+                            controller: scrollController,
+                            physics: isDraggingValue 
+                                ? const NeverScrollableScrollPhysics() 
+                                : const ClampingScrollPhysics(),
+                            padding: EdgeInsets.only(
+                              bottom: Responsive.spacing(context, 200),
+                            ),
+                            child: child!,
+                          );
+                        },
+                        child: Observer(
+                          builder: (_) {
+                            if (plannerStore.hasRange) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: plannerStore.selectedRangeDays.map((date) {
+                                  final dateKey = DateTime(date.year, date.month, date.day);
+                                  final daySchedule = plannerStore.plannedByDate[dateKey];
+                                  if (daySchedule == null || daySchedule.isEmpty) {
+                                    return Padding(
+                                      padding: Responsive.horizontalPadding(context),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Padding(
+                                            padding: EdgeInsets.only(
+                                              bottom: Responsive.spacing(context, 16),
+                                              top: Responsive.spacing(context, 8),
+                                            ),
+                                            child: Text(
+                                              DateFormat('MMM d, yyyy').format(date),
+                                              style: TextStyle(
+                                                fontSize: Responsive.fontSize(context, 20),
+                                                fontWeight: FontWeight.w700,
+                                                color: AppColors.textPrimary,
+                                              ),
+                                            ),
+                                          ),
+                                          TimelineView(
+                                            schedule: [],
+                                            taskStore: taskStore,
+                                            selectedDate: date,
+                                            scrollController: scrollController,
+                                            isDraggingNotifier: isDragging,
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }
+                                  return Padding(
+                                    padding: Responsive.horizontalPadding(context),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                            bottom: Responsive.spacing(context, 16),
+                                            top: Responsive.spacing(context, 8),
+                                          ),
+                                          child: Text(
+                                            DateFormat('MMM d, yyyy').format(date),
+                                            style: TextStyle(
+                                              fontSize: Responsive.fontSize(context, 20),
+                                              fontWeight: FontWeight.w700,
+                                              color: AppColors.textPrimary,
+                                            ),
+                                          ),
+                                        ),
+                                        TimelineView(
+                                          schedule: daySchedule,
+                                          taskStore: taskStore,
+                                          selectedDate: date,
+                                          scrollController: scrollController,
+                                          isDraggingNotifier: isDragging,
+                                        ),
+                                        SizedBox(height: Responsive.spacing(context, 24)),
+                                      ],
+                                    ),
+                                  );
+                                }).toList(),
+                              );
+                            }
+                             else {
+                              return Padding(
+                                padding: Responsive.horizontalPadding(context),
+                                child:  TimelineView(
+                                  schedule: plannerStore.schedule,
+                                  taskStore: taskStore,
+                                  selectedDate: plannerStore.selectedDate,
+                                  scrollController: scrollController,
+                                  isDraggingNotifier: isDragging,
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                CalendarStrip(plannerStore: plannerStore, dates: dates),
                 Observer(
                   builder: (_) {
-                    if (plannerStore.hasRange || plannerStore.rangeStart != null) {
-                      return Padding(
-                        padding: Responsive.horizontalPadding(context),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: OutlinedButton(
-                                onPressed: () => plannerStore.clearRange(),
-                                style: OutlinedButton.styleFrom(
-                                  padding: EdgeInsets.symmetric(
-                                    vertical: Responsive.spacing(context, 12),
-                                  ),
-                                  side: BorderSide(color: AppColors.border),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      Responsive.borderRadius(context, 12),
-                                    ),
-                                  ),
-                                ),
-                                child: Text(
-                                  'Clear selection',
-                                  style: TextStyle(
-                                    fontSize: Responsive.fontSize(context, 14),
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.textPrimary,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            SizedBox(width: Responsive.spacing(context, 12)),
-                            Expanded(
-                              child: ElevatedButton(
-                                onPressed: plannerStore.hasRange ? handleAiPlanMyDay : null,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.primary,
-                                  foregroundColor: Colors.white,
-                                  padding: EdgeInsets.symmetric(
-                                    vertical: Responsive.spacing(context, 12),
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      Responsive.borderRadius(context, 12),
-                                    ),
-                                  ),
-                                ),
-                                child: Text(
-                                  'Plan selected days',
-                                  style: TextStyle(
-                                    fontSize: Responsive.fontSize(context, 14),
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }
-                    return const SizedBox.shrink();
+                    final unplannedTasks = plannerStore.unplannedTasks;
+                    return UnscheduledTasksCard(
+                      tasks: unplannedTasks,
+                      taskStore: taskStore,
+                      onQuickSchedule: (task, hour) async {
+                        await plannerStore.scheduleTask(task, hour);
+                      },
+                    );
                   },
-                ),
-                SizedBox(height: Responsive.spacing(context, 24)),
-                Expanded(
-                  child: DragScrollListener(
-                    scrollController: scrollController,
-                    scrollThreshold: 80.0,
-                    scrollSpeed: 15.0,
-                    child: CustomScrollView(
-                      controller: scrollController,
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      slivers: [
-                        SliverPadding(
-                          padding: Responsive.horizontalPadding(context),
-                          sliver: SliverList(
-                            delegate: SliverChildListDelegate([
-                              Observer(
-                                builder: (_) {
-                                  final unplannedTasks = plannerStore.unplannedTasks;
-                                  return Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      if (unplannedTasks.isNotEmpty)
-                                        UnplannedTasksBanner(
-                                          unplannedTasks: unplannedTasks,
-                                        ),
-                                      if (unplannedTasks.isNotEmpty)
-                                        UnplannedTasksSection(
-                                          tasks: unplannedTasks,
-                                          taskStore: taskStore,
-                                        ),
-                                    ],
-                                  );
-                                },
-                              ),
-                              Observer(
-                                builder: (_) {
-                                  final hasDayRangeConfigured = authStore.hasDayRangeConfigured;
-                                  
-                                  if (hasDayRangeConfigured && cardStore.showCard) {
-                                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                                      checkActiveHoursCardVisibility(
-                                        authStore: authStore,
-                                        activeHoursService: activeHoursService,
-                                        cardStore: cardStore,
-                                      );
-                                    });
-                                  }
-                                  
-                                  if (!cardStore.isCheckingVisibility && 
-                                      cardStore.showCard && 
-                                      !hasDayRangeConfigured) {
-                                    return ActiveHoursCard(
-                                      onDismiss: handleDismiss,
-                                    );
-                                  }
-                                  return const SizedBox.shrink();
-                                },
-                              ),
-                              const AiInsightCard(),
-                              Observer(
-                                builder: (_) {
-                                  if (plannerStore.hasRange) {
-                                    return Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: plannerStore.selectedRangeDays.map((date) {
-                                        final dateKey = DateTime(date.year, date.month, date.day);
-                                        final daySchedule = plannerStore.plannedByDate[dateKey];
-                                        if (daySchedule == null || daySchedule.isEmpty) {
-                                          return const SizedBox.shrink();
-                                        }
-                                        return Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding: EdgeInsets.only(
-                                                bottom: Responsive.spacing(context, 16),
-                                                top: Responsive.spacing(context, 8),
-                                              ),
-                                              child: Text(
-                                                DateFormat('MMM d, yyyy').format(date),
-                                                style: TextStyle(
-                                                  fontSize: Responsive.fontSize(context, 20),
-                                                  fontWeight: FontWeight.w700,
-                                                  color: AppColors.textPrimary,
-                                                ),
-                                              ),
-                                            ),
-                                            ...daySchedule.map(
-                                              (section) => ScheduleSection(
-                                                section: section,
-                                                taskStore: taskStore,
-                                              ),
-                                            ),
-                                            SizedBox(height: Responsive.spacing(context, 24)),
-                                          ],
-                                        );
-                                      }).toList(),
-                                    );
-                                  } else {
-                                    return Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: plannerStore.schedule
-                                          .map(
-                                            (section) => ScheduleSection(
-                                              section: section,
-                                              taskStore: taskStore,
-                                            ),
-                                          )
-                                          .toList(),
-                                    );
-                                  }
-                                },
-                              ),
-                              SizedBox(height: Responsive.spacing(context, 100)),
-                            ]),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                 ),
               ],
             ),
@@ -582,32 +484,3 @@ class PlannerScreen extends HookWidget {
   }
 }
 
-Future<void> checkActiveHoursCardVisibility({
-  required AuthStore authStore,
-  required ActiveHoursService activeHoursService,
-  required ActiveHoursCardStore cardStore,
-}) async {
-  if (!authStore.isAuthenticated || authStore.auth == null) {
-    cardStore.setIsCheckingVisibility(false);
-    cardStore.setShowCard(false);
-    return;
-  }
-
-  final userId = authStore.auth!.user.id;
-  final hasDayRangeConfigured = authStore.hasDayRangeConfigured;
-
-  if (hasDayRangeConfigured) {
-    cardStore.updateVisibility(
-      hasDismissed: true,
-      hasDayRangeConfigured: true,
-    );
-    return;
-  }
-
-  final hasDismissed = await activeHoursService.hasDismissedActiveHoursCard(userId);
-
-  cardStore.updateVisibility(
-    hasDismissed: hasDismissed,
-    hasDayRangeConfigured: false,
-  );
-}

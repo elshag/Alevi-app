@@ -39,6 +39,9 @@ class Task {
   @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   final DateTime? startedAt;
 
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
+  final DateTime? plannedForDate;
+
   final int extendedMinutes;
 
   Task({
@@ -56,6 +59,7 @@ class Task {
     this.createdAt,
     this.updatedAt,
     this.startedAt,
+    this.plannedForDate,
     this.extendedMinutes = 0,
   });
 
@@ -140,6 +144,9 @@ class Task {
     DateTime? createdAt,
     DateTime? updatedAt,
     DateTime? startedAt,
+    bool clearStartedAt = false,
+    DateTime? plannedForDate,
+    bool clearPlannedForDate = false,
     int? extendedMinutes,
   }) {
     return Task(
@@ -156,7 +163,8 @@ class Task {
       reminder: reminder ?? this.reminder,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
-      startedAt: startedAt ?? this.startedAt,
+      startedAt: clearStartedAt ? null : (startedAt ?? this.startedAt),
+      plannedForDate: clearPlannedForDate ? null : (plannedForDate ?? this.plannedForDate),
       extendedMinutes: extendedMinutes ?? this.extendedMinutes,
     );
   }
