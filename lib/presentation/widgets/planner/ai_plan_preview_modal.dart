@@ -23,7 +23,11 @@ class AiPlanPreviewModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final maxHeight = screenHeight * 0.7;
+
     return Container(
+      constraints: BoxConstraints(maxHeight: maxHeight),
       decoration: BoxDecoration(
         color: AppColors.background,
         borderRadius: BorderRadius.vertical(
@@ -39,16 +43,17 @@ class AiPlanPreviewModal extends StatelessWidget {
               width: Responsive.spacing(context, 40),
               height: 4,
               decoration: BoxDecoration(
-                color: AppColors.border,
+                color: AppColors.textSecondary,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.all(Responsive.spacing(context, 24)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.all(Responsive.spacing(context, 24)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
                   Row(
                     children: [
                       Container(
@@ -179,7 +184,22 @@ class AiPlanPreviewModal extends StatelessWidget {
                       ),
                     ),
                   ],
-                  SizedBox(height: Responsive.spacing(context, 24)),
+                ]),
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.all(Responsive.spacing(context, 24)),
+              decoration: BoxDecoration(
+                color: AppColors.background,
+                border: Border(
+                  top: BorderSide(
+                    color: AppColors.border,
+                    width: 1,
+                  ),
+                ),
+              ),
+              child: Column(
+                children: [
                   Row(
                     children: [
                       Expanded(

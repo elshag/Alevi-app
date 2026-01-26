@@ -27,39 +27,82 @@ mixin _$CoachStore on _CoachStore, Store {
     });
   }
 
-  late final _$_CoachStoreActionController = ActionController(
-    name: '_CoachStore',
+  late final _$isLoadingAtom = Atom(
+    name: '_CoachStore.isLoading',
     context: context,
   );
 
   @override
-  void initializeMessages(AppLocalizations l10n) {
-    final _$actionInfo = _$_CoachStoreActionController.startAction(
-      name: '_CoachStore.initializeMessages',
-    );
-    try {
-      return super.initializeMessages(l10n);
-    } finally {
-      _$_CoachStoreActionController.endAction(_$actionInfo);
-    }
+  bool get isLoading {
+    _$isLoadingAtom.reportRead();
+    return super.isLoading;
   }
 
   @override
-  void sendMessage(String text) {
-    final _$actionInfo = _$_CoachStoreActionController.startAction(
-      name: '_CoachStore.sendMessage',
+  set isLoading(bool value) {
+    _$isLoadingAtom.reportWrite(value, super.isLoading, () {
+      super.isLoading = value;
+    });
+  }
+
+  late final _$errorMessageAtom = Atom(
+    name: '_CoachStore.errorMessage',
+    context: context,
+  );
+
+  @override
+  String? get errorMessage {
+    _$errorMessageAtom.reportRead();
+    return super.errorMessage;
+  }
+
+  @override
+  set errorMessage(String? value) {
+    _$errorMessageAtom.reportWrite(value, super.errorMessage, () {
+      super.errorMessage = value;
+    });
+  }
+
+  late final _$initializeMessagesAsyncAction = AsyncAction(
+    '_CoachStore.initializeMessages',
+    context: context,
+  );
+
+  @override
+  Future<void> initializeMessages(AppLocalizations l10n) {
+    return _$initializeMessagesAsyncAction.run(
+      () => super.initializeMessages(l10n),
     );
-    try {
-      return super.sendMessage(text);
-    } finally {
-      _$_CoachStoreActionController.endAction(_$actionInfo);
-    }
+  }
+
+  late final _$createTaskFromSuggestionAsyncAction = AsyncAction(
+    '_CoachStore.createTaskFromSuggestion',
+    context: context,
+  );
+
+  @override
+  Future<void> createTaskFromSuggestion(TaskSuggestion suggestion) {
+    return _$createTaskFromSuggestionAsyncAction.run(
+      () => super.createTaskFromSuggestion(suggestion),
+    );
+  }
+
+  late final _$sendMessageAsyncAction = AsyncAction(
+    '_CoachStore.sendMessage',
+    context: context,
+  );
+
+  @override
+  Future<void> sendMessage(String text) {
+    return _$sendMessageAsyncAction.run(() => super.sendMessage(text));
   }
 
   @override
   String toString() {
     return '''
-messages: ${messages}
+messages: ${messages},
+isLoading: ${isLoading},
+errorMessage: ${errorMessage}
     ''';
   }
 }

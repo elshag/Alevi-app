@@ -3,12 +3,16 @@ import 'package:injectable/injectable.dart';
 
 part 'subscription_store.g.dart';
 
+// TESTING: Set to true to enable all pro features for testing
+// Set to false for production or when testing free tier
+const bool _testingMode = true;
+
 @singleton
 class SubscriptionStore = _SubscriptionStore with _$SubscriptionStore;
 
 abstract class _SubscriptionStore with Store {
   @observable
-  bool isSubscribed = false;
+  bool isSubscribed = _testingMode;
 
   @observable
   String? subscriptionType;
@@ -30,7 +34,15 @@ abstract class _SubscriptionStore with Store {
     isLoading = true;
     try {
       await Future.delayed(const Duration(milliseconds: 500));
-      isSubscribed = false;
+      // TESTING: Enable all features when in testing mode
+      if (_testingMode) {
+        isSubscribed = true;
+        subscriptionType = 'pro';
+      } else {
+        // Production: Check actual subscription status
+        isSubscribed = false;
+        subscriptionType = null;
+      }
     } catch (e) {
       errorMessage = 'Failed to check subscription status';
     } finally {

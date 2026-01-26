@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/responsive_text_styles.dart';
 import '../../core/utils/localization_extension.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
+import '../../domain/stores/focus_reflection_store.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/screen_header.dart';
 import '../widgets/common/app_card.dart';
+import '../widgets/custom_icons.dart';
 
 class FocusReflectionScreen extends HookWidget {
   final String intention;
@@ -46,13 +50,17 @@ class FocusReflectionScreen extends HookWidget {
       [animationController],
     );
     final navigationService = getIt<NavigationService>();
-
+    final reflectionStore = getIt<FocusReflectionStore>();
+    
     final hasTextNotifier = useValueNotifier(textController.text.trim().isNotEmpty);
     final hasFocusNotifier = useValueNotifier(false);
 
     useEffect(() {
       animationController.forward();
       Future.microtask(() => focusNode.requestFocus());
+      
+      // Reset store when screen is initialized
+      reflectionStore.reset();
 
       void textListener() {
         hasTextNotifier.value = textController.text.trim().isNotEmpty;
@@ -67,18 +75,36 @@ class FocusReflectionScreen extends HookWidget {
       return () {
         textController.removeListener(textListener);
         focusNode.removeListener(focusListener);
+        // Clean up store state when screen is disposed
+        reflectionStore.reset();
       };
     }, []);
 
     void handleComplete() {
       if (textController.text.trim().isNotEmpty) {
-        onConfirm(textController.text.trim());
+        final reflection = textController.text.trim();
+        // Set submitted state to show loading/assessment UI
+        reflectionStore.submitReflection();
+        // Generate AI assessment when user completes reflection
+        reflectionStore.generateAiAssessment(
+          intention: intention,
+          reflection: reflection,
+        ).then((_) {
+          onConfirm(reflection);
+          // Don't pop immediately - let user see the AI assessment
+        });
+      } else {
+        onConfirm("");
         navigationService.pop();
       }
     }
 
     void handleSkip() {
       onConfirm("");
+      navigationService.pop();
+    }
+
+    void handleCloseAfterAssessment() {
       navigationService.pop();
     }
 
@@ -105,12 +131,54 @@ class FocusReflectionScreen extends HookWidget {
                         SizedBox(height: Responsive.spacing(context, 32)),
                         _buildIntentionCard(context),
                         SizedBox(height: Responsive.spacing(context, 32)),
-                        _buildQuestionSection(context),
-                        SizedBox(height: Responsive.spacing(context, 24)),
-                        ValueListenableBuilder<bool>(
-                          valueListenable: hasFocusNotifier,
-                          builder: (context, hasFocus, _) {
-                            return _buildTextField(context, textController, focusNode, hasFocus);
+                        Observer(
+                          builder: (_) {
+                            if (!reflectionStore.hasSubmittedReflection) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _buildQuestionSection(context),
+                                  SizedBox(height: Responsive.spacing(context, 24)),
+                                  ValueListenableBuilder<bool>(
+                                    valueListenable: hasFocusNotifier,
+                                    builder: (context, hasFocus, _) {
+                                      return _buildTextField(context, textController, focusNode, hasFocus);
+                                    },
+                                  ),
+                                ],
+                              );
+                            }
+                            
+                            // Show assessment UI
+                            if (reflectionStore.isLoadingFeedback) {
+                              return _buildLoadingCard(context);
+                            }
+                            
+                            if (reflectionStore.aiFeedback != null && reflectionStore.aiFeedback!.isNotEmpty) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _buildAiFeedbackCard(context, reflectionStore.aiFeedback!),
+                                  SizedBox(height: Responsive.spacing(context, 24)),
+                                  _buildCloseButton(context, handleCloseAfterAssessment),
+                                ],
+                              );
+                            }
+                            
+                            // Fallback if assessment failed
+                            return Column(
+                              children: [
+                                _buildLoadingCard(context),
+                                SizedBox(height: Responsive.spacing(context, 16)),
+                                Text(
+                                  'Waiting for assessment...',
+                                  style: context.responsiveTextStyle(
+                                    fontSize: 14,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            );
                           },
                         ),
                       ],
@@ -119,14 +187,21 @@ class FocusReflectionScreen extends HookWidget {
                 ),
               ),
             ),
-            ValueListenableBuilder<bool>(
-              valueListenable: hasTextNotifier,
-              builder: (context, hasText, _) {
-                return _buildActionButtons(
-                  context,
-                  hasText,
-                  handleComplete,
-                  handleSkip,
+            Observer(
+              builder: (_) {
+                if (reflectionStore.hasSubmittedReflection) {
+                  return SizedBox.shrink(); // Hide buttons when assessment is shown
+                }
+                return ValueListenableBuilder<bool>(
+                  valueListenable: hasTextNotifier,
+                  builder: (context, hasText, _) {
+                    return _buildActionButtons(
+                      context,
+                      hasText,
+                      handleComplete,
+                      handleSkip,
+                    );
+                  },
                 );
               },
             ),
@@ -397,6 +472,291 @@ class FocusReflectionScreen extends HookWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAiFeedbackCard(BuildContext context, String feedback) {
+    // Determine productivity level from feedback
+    final isPositive = feedback.toLowerCase().contains('yes, you were productive') ||
+        feedback.toLowerCase().startsWith('yes');
+    final isPartial = feedback.toLowerCase().contains('partially');
+    
+    Color cardColor;
+    Color iconBgColor;
+    Color iconColor;
+    IconData icon;
+    
+    if (isPositive) {
+      cardColor = AppColors.priorityLow.withOpacity(0.1);
+      iconBgColor = AppColors.priorityLow.withOpacity(0.2);
+      iconColor = AppColors.priorityLow;
+      icon = Icons.check_circle_rounded;
+    } else if (isPartial) {
+      cardColor = AppColors.priorityMedium.withOpacity(0.1);
+      iconBgColor = AppColors.priorityMedium.withOpacity(0.2);
+      iconColor = AppColors.priorityMedium;
+      icon = Icons.trending_up_rounded;
+    } else {
+      cardColor = AppColors.priorityHigh.withOpacity(0.1);
+      iconBgColor = AppColors.priorityHigh.withOpacity(0.2);
+      iconColor = AppColors.priorityHigh;
+      icon = Icons.lightbulb_outline_rounded;
+    }
+
+    return Container(
+      margin: EdgeInsets.only(bottom: Responsive.spacing(context, 8)),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            cardColor,
+            cardColor.withOpacity(0.5),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 24)),
+        border: Border.all(
+          color: iconColor.withOpacity(0.3),
+          width: 1.5,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: iconColor.withOpacity(0.15),
+            offset: const Offset(0, 8),
+            blurRadius: 24,
+            spreadRadius: 0,
+          ),
+          BoxShadow(
+            color: iconColor.withOpacity(0.05),
+            offset: const Offset(0, 4),
+            blurRadius: 12,
+            spreadRadius: 0,
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(Responsive.spacing(context, 24)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: Responsive.iconSize(context, 56),
+                  height: Responsive.iconSize(context, 56),
+                  decoration: BoxDecoration(
+                    color: iconBgColor,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: iconColor.withOpacity(0.2),
+                        offset: const Offset(0, 4),
+                        blurRadius: 12,
+                      ),
+                    ],
+                  ),
+                  child: Icon(
+                    icon,
+                    size: Responsive.iconSize(context, 28),
+                    color: iconColor,
+                  ),
+                ),
+                SizedBox(width: Responsive.spacing(context, 16)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Productivity Assessment',
+                        style: context.responsiveTextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: iconColor,
+                        ),
+                      ),
+                      SizedBox(height: Responsive.spacing(context, 4)),
+                      Text(
+                        'AI Analysis',
+                        style: context.responsiveTextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: Responsive.spacing(context, 12),
+                    vertical: Responsive.spacing(context, 6),
+                  ),
+                  decoration: BoxDecoration(
+                    color: iconColor.withOpacity(0.15),
+                    borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 20)),
+                  ),
+                  child: Icon(
+                    CustomIcons.sparkles,
+                    size: Responsive.iconSize(context, 16),
+                    color: iconColor,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: Responsive.spacing(context, 20)),
+            Container(
+              padding: EdgeInsets.all(Responsive.spacing(context, 16)),
+              decoration: BoxDecoration(
+                color: AppColors.white.withOpacity(0.6),
+                borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 16)),
+              ),
+              child: Text(
+                feedback,
+                style: context.responsiveTextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.textPrimary,
+                  height: 1.6,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLoadingCard(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(bottom: Responsive.spacing(context, 8)),
+      padding: EdgeInsets.all(Responsive.spacing(context, 24)),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.primary.withOpacity(0.1),
+            AppColors.primary.withOpacity(0.05),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 24)),
+        border: Border.all(
+          color: AppColors.primary.withOpacity(0.2),
+          width: 1.5,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withOpacity(0.1),
+            offset: const Offset(0, 8),
+            blurRadius: 24,
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: Responsive.iconSize(context, 48),
+            height: Responsive.iconSize(context, 48),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withOpacity(0.15),
+              shape: BoxShape.circle,
+            ),
+            child: Center(
+              child: SizedBox(
+                width: Responsive.iconSize(context, 24),
+                height: Responsive.iconSize(context, 24),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(width: Responsive.spacing(context, 16)),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Analyzing Your Productivity...',
+                  style: context.responsiveTextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                SizedBox(height: Responsive.spacing(context, 4)),
+                Text(
+                  'Comparing your intention with what you accomplished',
+                  style: context.responsiveTextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCloseButton(BuildContext context, VoidCallback onClose) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            AppColors.primary,
+            AppColors.gradientIndigo,
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 16)),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withOpacity(0.4),
+            offset: const Offset(0, 8),
+            blurRadius: 16,
+            spreadRadius: 0,
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onClose,
+          borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 16)),
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.symmetric(
+              vertical: Responsive.spacing(context, 18),
+            ),
+            child: Center(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.check_circle_rounded,
+                    color: Colors.white,
+                    size: Responsive.iconSize(context, 20),
+                  ),
+                  SizedBox(width: Responsive.spacing(context, 8)),
+                  Text(
+                    'Got it, thanks!',
+                    style: context.responsiveTextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );

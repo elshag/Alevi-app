@@ -293,7 +293,7 @@ class _ApiService implements ApiService {
     try {
       _value = _result.data!.map(
         (k, dynamic v) =>
-            MapEntry(k, jsonDecode(v as String)),
+            MapEntry(k, v as dynamic),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);

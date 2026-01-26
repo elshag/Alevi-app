@@ -3,11 +3,17 @@ import '../../../domain/entities/message.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
 import '../../theme/app_colors.dart';
+import '../../widgets/custom_icons.dart';
 
 class MessageBubble extends StatelessWidget {
   final Message message;
+  final VoidCallback? onTaskCreate;
 
-  const MessageBubble({super.key, required this.message});
+  const MessageBubble({
+    super.key,
+    required this.message,
+    this.onTaskCreate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -46,13 +52,22 @@ class MessageBubble extends StatelessWidget {
                 ),
               ],
             ),
-            child: Text(
-              message.text,
-              style: context.responsiveTextStyle(
-                fontSize: 15,
-                color: isUser ? Colors.white : AppColors.textPrimary,
-                height: 1.5,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  message.text,
+                  style: context.responsiveTextStyle(
+                    fontSize: 15,
+                    color: isUser ? Colors.white : AppColors.textPrimary,
+                    height: 1.5,
+                  ),
+                ),
+                if (!isUser && message.taskSuggestion != null) ...[
+                  SizedBox(height: Responsive.spacing(context, 12)),
+                  _buildTaskCreationButton(context),
+                ],
+              ],
             ),
           ),
           SizedBox(height: Responsive.spacing(context, 6)),
@@ -69,6 +84,75 @@ class MessageBubble extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildTaskCreationButton(BuildContext context) {
+    final suggestion = message.taskSuggestion!;
+    return GestureDetector(
+      onTap: onTaskCreate,
+      child: Container(
+        padding: EdgeInsets.all(Responsive.spacing(context, 12)),
+        decoration: BoxDecoration(
+          color: AppColors.primary.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 12)),
+          border: Border.all(
+            color: AppColors.primary.withOpacity(0.3),
+            width: 1.5,
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(Responsive.spacing(context, 8)),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withOpacity(0.15),
+                borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 8)),
+              ),
+              child: Icon(
+                CustomIcons.plus,
+                size: Responsive.iconSize(context, 18),
+                color: AppColors.primary,
+              ),
+            ),
+            SizedBox(width: Responsive.spacing(context, 12)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    suggestion.title,
+                    style: context.responsiveTextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (suggestion.description != null && suggestion.description!.isNotEmpty) ...[
+                    SizedBox(height: Responsive.spacing(context, 4)),
+                    Text(
+                      suggestion.description!,
+                      style: context.responsiveTextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            Icon(
+              Icons.arrow_forward_ios_rounded,
+              size: Responsive.iconSize(context, 16),
+              color: AppColors.primary,
+            ),
+          ],
+        ),
       ),
     );
   }

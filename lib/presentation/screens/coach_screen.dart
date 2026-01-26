@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../domain/stores/coach_store.dart';
 import '../../domain/stores/auth_store.dart';
 import '../../domain/entities/user_type.dart';
@@ -14,82 +15,64 @@ import '../widgets/coach/coach_header.dart';
 import '../widgets/coach/message_bubble.dart';
 import '../widgets/coach/message_input.dart';
 
-class CoachScreen extends StatefulWidget {
+class CoachScreen extends HookWidget {
   final CoachStore coachStore;
 
   const CoachScreen({super.key, required this.coachStore});
 
   @override
-  State<CoachScreen> createState() => _CoachScreenState();
-}
-
-class _CoachScreenState extends State<CoachScreen> {
-  final _messageController = TextEditingController();
-  final _scrollController = ScrollController();
-  final _authStore = getIt<AuthStore>();
-  final _navigationService = getIt<NavigationService>();
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _initializeMessages();
-    });
-  }
-
-  void _initializeMessages() {
-    final l10n = AppLocalizations.of(context);
-    if (l10n != null) {
-      widget.coachStore.initializeMessages(l10n);
-    }
-  }
-
-  @override
-  void dispose() {
-    _messageController.dispose();
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  void _sendMessage() {
-    if (!_authStore.isAuthenticated) {
-      return;
-    }
-
-    final userType = _authStore.auth?.user.userType ?? UserType.regular;
-    if (userType != UserType.pro) {
-      _navigationService.push(AppRoutes.paywall);
-      return;
-    }
-
-    if (_messageController.text.trim().isEmpty) return;
-    final l10n = AppLocalizations.of(context);
-    if (l10n != null) {
-      widget.coachStore.updateLocalization(l10n);
-    }
-    widget.coachStore.sendMessage(_messageController.text.trim());
-    _messageController.clear();
-    setState(() {});
-    Future.delayed(const Duration(milliseconds: 100), () {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-        );
-      }
-    });
-  }
-
-  bool get _isProUser {
-    return _authStore.auth?.user.userType == UserType.pro;
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final messageController = useTextEditingController();
+    final scrollController = useScrollController();
+    final authStore = useMemoized(() => getIt<AuthStore>());
+    final navigationService = useMemoized(() => getIt<NavigationService>());
+
+    useEffect(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final l10n = AppLocalizations.of(context);
+        if (l10n != null) {
+          coachStore.initializeMessages(l10n);
+        }
+      });
+      return null;
+    }, []);
+
+    void sendMessage() {
+      if (!authStore.isAuthenticated) {
+        return;
+      }
+
+      final userType = authStore.auth?.user.userType ?? UserType.regular;
+      if (userType != UserType.pro) {
+        navigationService.push(AppRoutes.paywall);
+        return;
+      }
+
+      if (messageController.text.trim().isEmpty) return;
+      final l10n = AppLocalizations.of(context);
+      if (l10n != null) {
+        coachStore.updateLocalization(l10n);
+      }
+      coachStore.sendMessage(messageController.text.trim());
+      messageController.clear();
+      Future.delayed(const Duration(milliseconds: 100), () {
+        if (scrollController.hasClients) {
+          scrollController.animateTo(
+            scrollController.position.maxScrollExtent,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeOut,
+          );
+        }
+      });
+    }
+
+    bool isProUser() {
+      return authStore.auth?.user.userType == UserType.pro;
+    }
+
     return Observer(
       builder: (_) {
-        if (!_authStore.isAuthenticated) {
+        if (!authStore.isAuthenticated) {
           return Scaffold(
             backgroundColor: AppColors.background,
             body: SafeArea(
@@ -128,8 +111,8 @@ class _CoachScreenState extends State<CoachScreen> {
                     ),
                   ),
                   MessageInput(
-                    controller: _messageController,
-                    onSend: _sendMessage,
+                    controller: messageController,
+                    onSend: sendMessage,
                     enabled: false,
                   ),
                 ],
@@ -138,9 +121,9 @@ class _CoachScreenState extends State<CoachScreen> {
           );
         }
 
-        final isProUser = _isProUser;
+        final proUser = isProUser();
 
-        if (!isProUser) {
+        if (!proUser) {
           return Scaffold(
             backgroundColor: AppColors.background,
             body: SafeArea(
@@ -179,7 +162,7 @@ class _CoachScreenState extends State<CoachScreen> {
                             ),
                             SizedBox(height: Responsive.spacing(context, 24)),
                             ElevatedButton(
-                              onPressed: () => _navigationService.push(AppRoutes.paywall),
+                              onPressed: () => navigationService.push(AppRoutes.paywall),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.primary,
                                 foregroundColor: Colors.white,
@@ -205,8 +188,8 @@ class _CoachScreenState extends State<CoachScreen> {
                     ),
                   ),
                   MessageInput(
-                    controller: _messageController,
-                    onSend: _sendMessage,
+                    controller: messageController,
+                    onSend: sendMessage,
                     enabled: false,
                   ),
                 ],
@@ -225,21 +208,25 @@ class _CoachScreenState extends State<CoachScreen> {
                   child: Observer(
                     builder: (_) {
                       WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (_scrollController.hasClients) {
-                          _scrollController.animateTo(
-                            _scrollController.position.maxScrollExtent,
+                        if (scrollController.hasClients) {
+                          scrollController.animateTo(
+                            scrollController.position.maxScrollExtent,
                             duration: const Duration(milliseconds: 300),
                             curve: Curves.easeOut,
                           );
                         }
                       });
                       return ListView.builder(
-                        controller: _scrollController,
-                        padding: EdgeInsets.all(24),
-                        itemCount: widget.coachStore.messages.length,
+                        controller: scrollController,
+                        padding: const EdgeInsets.all(24),
+                        itemCount: coachStore.messages.length,
                         itemBuilder: (context, index) {
+                          final message = coachStore.messages[index];
                           return MessageBubble(
-                            message: widget.coachStore.messages[index],
+                            message: message,
+                            onTaskCreate: message.taskSuggestion != null
+                                ? () => coachStore.createTaskFromSuggestion(message.taskSuggestion!)
+                                : null,
                           );
                         },
                       );
@@ -247,8 +234,8 @@ class _CoachScreenState extends State<CoachScreen> {
                   ),
                 ),
                 MessageInput(
-                  controller: _messageController,
-                  onSend: _sendMessage,
+                  controller: messageController,
+                  onSend: sendMessage,
                 ),
               ],
             ),

@@ -150,6 +150,16 @@ mixin _$PlannerStore on _PlannerStore, Store {
     });
   }
 
+  late final _$scheduleTaskAsyncAction = AsyncAction(
+    '_PlannerStore.scheduleTask',
+    context: context,
+  );
+
+  @override
+  Future<void> scheduleTask(Task task, int hour) {
+    return _$scheduleTaskAsyncAction.run(() => super.scheduleTask(task, hour));
+  }
+
   late final _$_PlannerStoreActionController = ActionController(
     name: '_PlannerStore',
     context: context,
