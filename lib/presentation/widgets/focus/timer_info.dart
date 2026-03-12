@@ -15,23 +15,44 @@ class TimerInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Observer(
-      builder: (_) => AppCard(
-        padding: EdgeInsets.all(Responsive.spacing(context, 20)),
-        borderRadius: Responsive.borderRadius(context, 20),
-        backgroundColor: AppColors.cardBackground,
-        boxShadow: null,
-        child: Text(
-          focusStore.mode == "focus"
-              ? context.l10n.focusFor25Minutes
-              : context.l10n.relaxFor5Minutes,
-          style: context.responsiveTextStyle(
-            fontSize: 14,
-            color: AppColors.textSecondary,
-            height: 1.4,
+      builder: (_) {
+        final isFocus = focusStore.mode == "focus";
+        final duration = isFocus
+            ? focusStore.focusDurationMinutes
+            : focusStore.breakDurationMinutes;
+        return AppCard(
+          padding: EdgeInsets.all(Responsive.spacing(context, 20)),
+          borderRadius: Responsive.borderRadius(context, 20),
+          backgroundColor: AppColors.cardBackground,
+          boxShadow: null,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                isFocus
+                    ? context.l10n.focusFor25Minutes
+                    : context.l10n.relaxFor5Minutes,
+                style: context.responsiveTextStyle(
+                  fontSize: 14,
+                  color: AppColors.textSecondary,
+                  height: 1.4,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: Responsive.spacing(context, 4)),
+              Text(
+                '$duration min',
+                style: context.responsiveTextStyle(
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
           ),
-          textAlign: TextAlign.center,
-        ),
-      ),
+        );
+      },
     );
   }
 }

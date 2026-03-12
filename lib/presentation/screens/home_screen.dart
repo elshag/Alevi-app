@@ -32,6 +32,7 @@ class HomeScreen extends HookWidget {
   Widget build(BuildContext context) {
     final dateStr = DateFormat('EEEE, MMM d').format(DateTime.now());
     final hasShownModal = useRef<bool>(false);
+    final tabController = useTabController(initialLength: 2);
 
     useEffect(() {
       Future.microtask(() async {
@@ -46,7 +47,7 @@ class HomeScreen extends HookWidget {
         if (isNewDay) {
           Future.delayed(const Duration(milliseconds: 500), () {
             if (!context.mounted || hasShownModal.value) return;
-            
+
             final unfinishedTasks = taskStore.unfinishedPreviousDayTasks;
             if (unfinishedTasks.isNotEmpty && context.mounted) {
               hasShownModal.value = true;
@@ -77,37 +78,82 @@ class HomeScreen extends HookWidget {
             constraints: BoxConstraints(
               maxWidth: Responsive.maxContentWidth(context),
             ),
-            child: Column(
-              children: [
-                AppHeader(
-                  date: dateStr,
-                  title: context.l10n.appTitle,
-                  actionIcon: CustomIcons.sparkles,
-                  onActionTap: () => _navigationService.go(AppRoutes.coach),
+            child: NestedScrollView(
+              headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                SliverToBoxAdapter(
+                  child: AppHeader(
+                    date: dateStr,
+                    title: context.l10n.appTitle,
+                    actionIcon: CustomIcons.sparkles,
+                    onActionTap: () => _navigationService.go(AppRoutes.coach),
+                  ),
                 ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.only(
-                      bottom: Responsive.spacing(context, 100),
-                    ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: Responsive.horizontalPadding(context),
+                    child: ProgressCard(taskStore: taskStore),
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: SizedBox(height: Responsive.spacing(context, 24)),
+                ),
+                SliverToBoxAdapter(
+                  child: _QuickActionsSection(
+                    navigationService: _navigationService,
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: SizedBox(height: Responsive.spacing(context, 24)),
+                ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: Responsive.horizontalPadding(context),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Padding(
-                          padding: Responsive.horizontalPadding(context),
-                          child: ProgressCard(taskStore: taskStore),
+                        SectionTitle(title: context.l10n.today),
+                        SizedBox(height: Responsive.spacing(context, 16)),
+                        TabBar(
+                          controller: tabController,
+                          labelColor: AppColors.primary.withValues(alpha: 0.8),
+                          dividerColor: Colors.transparent,
+                          unselectedLabelColor: AppColors.textSecondary,
+                          indicatorColor: AppColors.primary.withValues(
+                            alpha: 0.8,
+                          ),
+                          indicatorSize: TabBarIndicatorSize.tab,
+                          labelStyle: TextStyle(
+                            fontSize: Responsive.fontSize(context, 15),
+                            fontWeight: FontWeight.w600,
+                          ),
+                          unselectedLabelStyle: TextStyle(
+                            fontSize: Responsive.fontSize(context, 15),
+                            fontWeight: FontWeight.normal,
+                          ),
+                          tabs: [
+                            Tab(text: context.l10n.yourTasks),
+                            Tab(text: context.l10n.tasksDone),
+                          ],
                         ),
-                        SizedBox(height: Responsive.spacing(context, 24)),
-                        _QuickActionsSection(
-                          navigationService: _navigationService,
-                        ),
-                        SizedBox(height: Responsive.spacing(context, 24)),
-                        _TasksSection(taskStore: taskStore),
+                        SizedBox(height: Responsive.spacing(context, 16)),
                       ],
                     ),
                   ),
                 ),
               ],
+              body: Padding(
+                padding: EdgeInsets.only(
+                  left: Responsive.horizontalPadding(context).left,
+                  right: Responsive.horizontalPadding(context).right,
+                ),
+                child: TabBarView(
+                  controller: tabController,
+                  children: [
+                    _ActiveTasksTab(taskStore: taskStore),
+                    _CompletedTasksTab(taskStore: taskStore),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -179,59 +225,6 @@ class _QuickActionsSection extends StatelessWidget {
   }
 }
 
-class _TasksSection extends HookWidget {
-  final TaskStore taskStore;
-
-  const _TasksSection({required this.taskStore});
-
-  @override
-  Widget build(BuildContext context) {
-    final tabController = useTabController(initialLength: 2);
-
-    return Padding(
-      padding: Responsive.horizontalPadding(context),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SectionTitle(title: context.l10n.today),
-          SizedBox(height: Responsive.spacing(context, 16)),
-          TabBar(
-            controller: tabController,
-            labelColor:  AppColors.primary.withValues(alpha: 0.8),
-            dividerColor: Colors.transparent,
-            unselectedLabelColor: AppColors.textSecondary,
-            indicatorColor: AppColors.primary.withValues(alpha: 0.8),
-            indicatorSize: TabBarIndicatorSize.tab,
-            labelStyle: TextStyle(
-              fontSize: Responsive.fontSize(context, 15),
-              fontWeight: FontWeight.w600,
-            ),
-            unselectedLabelStyle: TextStyle(
-              fontSize: Responsive.fontSize(context, 15),
-              fontWeight: FontWeight.normal,
-            ),
-            tabs: [
-              Tab(text: context.l10n.yourTasks),
-              Tab(text: context.l10n.tasksDone),
-            ],
-          ),
-          SizedBox(height: Responsive.spacing(context, 16)),
-          SizedBox(
-            height: MediaQuery.of(context).size.height * 0.4,
-            child: TabBarView(
-              controller: tabController,
-              children: [
-                _ActiveTasksTab(taskStore: taskStore),
-                _CompletedTasksTab(taskStore: taskStore),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _ActiveTasksTab extends StatelessWidget {
   final TaskStore taskStore;
 
@@ -241,12 +234,15 @@ class _ActiveTasksTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Observer(
       builder: (_) {
-        final activeTasks = taskStore.todayTasks.where((task) =>
-          (task.status == TaskStatus.todo ||
-           task.status == TaskStatus.planned ||
-           task.status == TaskStatus.inProgress) &&
-          !task.isUnplanned
-        ).toList();
+        final activeTasks = taskStore.todayTasks
+            .where(
+              (task) =>
+                  (task.status == TaskStatus.todo ||
+                      task.status == TaskStatus.planned ||
+                      task.status == TaskStatus.inProgress) &&
+                  !task.isUnplanned,
+            )
+            .toList();
 
         if (activeTasks.isEmpty) {
           return Padding(

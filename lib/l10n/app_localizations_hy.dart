@@ -428,6 +428,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get relaxFor5Minutes => 'Հանգստացեք 5 րոպե, ապա վերադարձեք աշխատանքին';
 
   @override
+  String get selectDuration => 'Select duration';
+
+  @override
   String youHaveUnplannedTasks(int count, String plural) {
     return 'Դուք ունեք $count չնախատեսված առաջադրանք$plural';
   }

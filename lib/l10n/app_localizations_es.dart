@@ -427,6 +427,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Relájate durante 5 minutos, luego vuelve al trabajo';
 
   @override
+  String get selectDuration => 'Select duration';
+
+  @override
   String youHaveUnplannedTasks(int count, String plural) {
     return 'Tienes $count tarea no planificada$plural';
   }

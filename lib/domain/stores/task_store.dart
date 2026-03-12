@@ -23,7 +23,13 @@ abstract class _TaskStore with Store {
   final ReminderService _reminderService;
   StreamSubscription<List<Task>>? _tasksSubscription;
 
-  _TaskStore(this._taskFirestoreService, this._authStore, this._taskTimerService, this._appDateService, this._reminderService) {
+  _TaskStore(
+    this._taskFirestoreService,
+    this._authStore,
+    this._taskTimerService,
+    this._appDateService,
+    this._reminderService,
+  ) {
     _init();
   }
 
@@ -32,7 +38,7 @@ abstract class _TaskStore with Store {
     if (auth != null) {
       _subscribeToTasks(auth.user.id);
     }
-    
+
     reaction((_) => _authStore.auth, (auth) {
       if (auth != null) {
         _subscribeToTasks(auth.user.id);
@@ -47,9 +53,9 @@ abstract class _TaskStore with Store {
 
   void _subscribeToTasks(String userId) {
     _unsubscribeFromTasks();
-    _tasksSubscription = _taskFirestoreService
-        .getTasksStream(userId)
-        .listen((firebaseTasks) {
+    _tasksSubscription = _taskFirestoreService.getTasksStream(userId).listen((
+      firebaseTasks,
+    ) {
       runInAction(() {
         final oldTaskIds = tasks.map((t) => t.id).toSet();
         final newTaskIds = firebaseTasks.map((t) => t.id).toSet();
@@ -59,7 +65,7 @@ abstract class _TaskStore with Store {
         }
 
         tasks = ObservableList<Task>.of(firebaseTasks);
-        
+
         _processTasksForNotifications(firebaseTasks);
       });
     });
@@ -67,7 +73,9 @@ abstract class _TaskStore with Store {
 
   void _processTasksForNotifications(List<Task> taskList) {
     for (final task in taskList) {
-      if (task.isInProgress && task.estimate != null && task.startedAt != null) {
+      if (task.isInProgress &&
+          task.estimate != null &&
+          task.startedAt != null) {
         _taskTimerService.scheduleNotificationForTask(task);
       } else {
         _taskTimerService.cancelNotificationForTask(task.id);
@@ -93,7 +101,8 @@ abstract class _TaskStore with Store {
   int get completedCount => tasks.where((t) => t.completed).length;
 
   bool _isTaskForToday(Task task) {
-    if (task.plannedForDate != null && _appDateService.isToday(task.plannedForDate!)) {
+    if (task.plannedForDate != null &&
+        _appDateService.isToday(task.plannedForDate!)) {
       return true;
     }
     if (task.createdAt != null && _appDateService.isToday(task.createdAt!)) {
@@ -108,7 +117,8 @@ abstract class _TaskStore with Store {
   }
 
   @computed
-  int get todayCompletedCount => todayTasksForProgress.where((t) => t.completed).length;
+  int get todayCompletedCount =>
+      todayTasksForProgress.where((t) => t.completed).length;
 
   @computed
   double get progress {
@@ -116,7 +126,6 @@ abstract class _TaskStore with Store {
     if (todayTasks.isEmpty) return 0.0;
     return (todayCompletedCount / todayTasks.length) * 100;
   }
-
 
   @action
   Future<void> completeTask(String id) async {
@@ -130,7 +139,7 @@ abstract class _TaskStore with Store {
       if (task.status == TaskStatus.completed) {
         return;
       }
-      
+
       final updatedTask = task.copyWith(status: TaskStatus.completed);
       try {
         await _taskFirestoreService.updateTask(userId, updatedTask);
@@ -152,18 +161,23 @@ abstract class _TaskStore with Store {
     final index = tasks.indexWhere((t) => t.id == id);
     if (index != -1) {
       final task = tasks[index];
-      if (task.status != TaskStatus.inProgress && task.status != TaskStatus.completed) {
+      if (task.status != TaskStatus.inProgress &&
+          task.status != TaskStatus.completed) {
         if (task.estimate == null || task.estimate! < 10) {
           return false;
         }
 
         final startTime = DateTime.now();
-        debugPrint('═══════════════════════════════════════════════════════════');
+        debugPrint(
+          '═══════════════════════════════════════════════════════════',
+        );
         debugPrint('Starting task: "${task.title}" at $startTime');
         debugPrint('Task duration: ${task.totalTimeMinutes} minutes');
         debugPrint('Notifications will be scheduled from this start time');
-        debugPrint('═══════════════════════════════════════════════════════════');
-        
+        debugPrint(
+          '═══════════════════════════════════════════════════════════',
+        );
+
         final updatedTask = task.copyWith(
           status: TaskStatus.inProgress,
           startedAt: startTime,
@@ -174,7 +188,9 @@ abstract class _TaskStore with Store {
             await _taskTimerService.scheduleNotificationForTask(updatedTask);
             debugPrint('Task started and notifications scheduled successfully');
           } else {
-            debugPrint('Task started without estimate - no notifications scheduled');
+            debugPrint(
+              'Task started without estimate - no notifications scheduled',
+            );
           }
           return true;
         } catch (e) {
@@ -200,7 +216,7 @@ abstract class _TaskStore with Store {
       isLoading = true;
       errorMessage = null;
       final createdTask = await _taskFirestoreService.createTask(userId, task);
-      
+
       if (createdTask.reminder != null) {
         await _reminderService.scheduleReminder(
           taskId: createdTask.id,
@@ -238,10 +254,13 @@ abstract class _TaskStore with Store {
     final userId = auth.user.id;
 
     try {
-      final oldTask = tasks.firstWhere((t) => t.id == task.id, orElse: () => task);
-      
+      final oldTask = tasks.firstWhere(
+        (t) => t.id == task.id,
+        orElse: () => task,
+      );
+
       await _taskFirestoreService.updateTask(userId, task);
-      
+
       if (oldTask.reminder != task.reminder) {
         if (oldTask.reminder != null) {
           await _reminderService.cancelReminder(task.id);
@@ -271,11 +290,13 @@ abstract class _TaskStore with Store {
       final task = tasks[index];
       final newExtendedMinutes = task.extendedMinutes + minutes;
       final updatedTask = task.copyWith(extendedMinutes: newExtendedMinutes);
-      
+
       try {
         await _taskFirestoreService.updateTask(userId, updatedTask);
         await _taskTimerService.scheduleNotificationForTask(updatedTask);
-        debugPrint('Extended task "$id" by $minutes minutes. Total extended: $newExtendedMinutes');
+        debugPrint(
+          'Extended task "$id" by $minutes minutes. Total extended: $newExtendedMinutes',
+        );
       } catch (e) {
         debugPrint('Error extending task time: $e');
         errorMessage = 'Failed to extend task time';
@@ -305,7 +326,11 @@ abstract class _TaskStore with Store {
   }
 
   @action
-  Future<void> planTask(String id, PlannedBlock plannedBlock, {int? estimate}) async {
+  Future<void> planTask(
+    String id,
+    PlannedBlock plannedBlock, {
+    int? estimate,
+  }) async {
     final auth = _authStore.auth;
     if (auth == null) return;
     final userId = auth.user.id;
@@ -337,7 +362,11 @@ abstract class _TaskStore with Store {
     final index = tasks.indexWhere((t) => t.id == id);
     if (index != -1) {
       final task = tasks[index];
-      final today = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
+      final today = DateTime(
+        DateTime.now().year,
+        DateTime.now().month,
+        DateTime.now().day,
+      );
       final updatedTask = task.copyWith(
         status: TaskStatus.planned,
         plannedBlock: plannedBlock,
@@ -431,13 +460,15 @@ abstract class _TaskStore with Store {
       for (final entry in taskBlocks.entries) {
         final taskId = entry.key;
         final plannedBlock = entry.value;
-        
+
         final index = tasks.indexWhere((t) => t.id == taskId);
         if (index != -1) {
           final task = tasks[index];
           final updatedTask = task.copyWith(
             plannedBlock: plannedBlock,
-            status: task.status == TaskStatus.todo ? TaskStatus.planned : task.status,
+            status: task.status == TaskStatus.todo
+                ? TaskStatus.planned
+                : task.status,
           );
           await _taskFirestoreService.updateTask(userId, updatedTask);
         }
@@ -462,13 +493,16 @@ abstract class _TaskStore with Store {
   List<Task> get tasksForHome => tasks.where((t) => !t.isUnplanned).toList();
 
   @computed
-  List<Task> get tasksByMorning => tasks.where((t) => t.plannedBlock == PlannedBlock.morning).toList();
+  List<Task> get tasksByMorning =>
+      tasks.where((t) => t.plannedBlock == PlannedBlock.morning).toList();
 
   @computed
-  List<Task> get tasksByAfternoon => tasks.where((t) => t.plannedBlock == PlannedBlock.afternoon).toList();
+  List<Task> get tasksByAfternoon =>
+      tasks.where((t) => t.plannedBlock == PlannedBlock.afternoon).toList();
 
   @computed
-  List<Task> get tasksByEvening => tasks.where((t) => t.plannedBlock == PlannedBlock.evening).toList();
+  List<Task> get tasksByEvening =>
+      tasks.where((t) => t.plannedBlock == PlannedBlock.evening).toList();
 
   @computed
   List<Task> get todayTasks {
@@ -496,7 +530,7 @@ abstract class _TaskStore with Store {
   @action
   Future<void> handleNotificationAction(String taskId, String actionId) async {
     debugPrint('Handling notification action: $actionId for task: $taskId');
-    
+
     switch (actionId) {
       case 'mark_done':
         await completeTask(taskId);

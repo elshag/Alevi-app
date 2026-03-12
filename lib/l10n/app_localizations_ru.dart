@@ -424,6 +424,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Расслабьтесь на 5 минут, затем вернитесь к работе';
 
   @override
+  String get selectDuration => 'Select duration';
+
+  @override
   String youHaveUnplannedTasks(int count, String plural) {
     return 'У вас $count незапланированная задача$plural';
   }

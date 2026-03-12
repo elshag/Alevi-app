@@ -12,6 +12,7 @@ import '../widgets/focus/mode_selector.dart';
 import '../widgets/focus/timer_display.dart';
 import '../widgets/focus/timer_controls.dart';
 import '../widgets/focus/timer_info.dart';
+import '../widgets/focus/duration_selector.dart';
 import '../../core/constants/app_routes.dart';
 
 class FocusScreen extends StatefulWidget {
@@ -23,7 +24,7 @@ class FocusScreen extends StatefulWidget {
   State<FocusScreen> createState() => _FocusScreenState();
 }
 
-class _FocusScreenState extends State<FocusScreen> {
+class _FocusScreenState extends State<FocusScreen> with WidgetsBindingObserver {
   Timer? _animationTimer;
   double _pulseScale = 1.0;
   final _navigationService = getIt<NavigationService>();
@@ -31,9 +32,19 @@ class _FocusScreenState extends State<FocusScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _startPulseAnimation();
     widget.focusStore.onTimerComplete = _showReflectionScreen;
     widget.focusStore.onTimeWarning = _showTimeWarning;
+    // Do NOT call restoreFromPersistence() here — it would overwrite the live
+    // timer when navigating back and reset the countdown. Restore only at app startup (main.dart).
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      widget.focusStore.onAppResumed();
+    }
   }
 
   void _startPulseAnimation() {
@@ -58,6 +69,7 @@ class _FocusScreenState extends State<FocusScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _animationTimer?.cancel();
     widget.focusStore.onTimerComplete = null;
     widget.focusStore.onTimeWarning = null;
@@ -67,15 +79,15 @@ class _FocusScreenState extends State<FocusScreen> {
   void _showTimeWarning() {
     if (!mounted) return;
     HapticFeedback.heavyImpact();
-    
+
     Future.delayed(const Duration(milliseconds: 150), () {
       if (mounted) HapticFeedback.heavyImpact();
     });
-    
+
     Future.delayed(const Duration(milliseconds: 300), () {
       if (mounted) HapticFeedback.mediumImpact();
     });
-    
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Row(
@@ -102,7 +114,9 @@ class _FocusScreenState extends State<FocusScreen> {
         behavior: SnackBarBehavior.floating,
         margin: EdgeInsets.all(Responsive.spacing(context, 16)),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 12)),
+          borderRadius: BorderRadius.circular(
+            Responsive.borderRadius(context, 12),
+          ),
         ),
       ),
     );
@@ -114,7 +128,7 @@ class _FocusScreenState extends State<FocusScreen> {
 
   void _showReflectionScreen() {
     if (!mounted || widget.focusStore.focusIntention == null) return;
-    
+
     final intention = widget.focusStore.focusIntention!;
     final uri = Uri(
       path: AppRoutes.focusReflection,
@@ -144,7 +158,9 @@ class _FocusScreenState extends State<FocusScreen> {
                       focusStore: widget.focusStore,
                       pulseScale: _pulseScale,
                     ),
-                    SizedBox(height: Responsive.spacing(context, 60)),
+                    SizedBox(height: Responsive.spacing(context, 24)),
+                    DurationSelector(focusStore: widget.focusStore),
+                    SizedBox(height: Responsive.spacing(context, 36)),
                     TimerControls(
                       focusStore: widget.focusStore,
                       onStartFocus: _showIntentionScreen,

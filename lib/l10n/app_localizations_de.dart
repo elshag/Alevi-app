@@ -430,6 +430,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Entspannen Sie sich 5 Minuten lang, dann zurück an die Arbeit';
 
   @override
+  String get selectDuration => 'Select duration';
+
+  @override
   String youHaveUnplannedTasks(int count, String plural) {
     return 'Sie haben $count ungeplante Aufgabe$plural';
   }

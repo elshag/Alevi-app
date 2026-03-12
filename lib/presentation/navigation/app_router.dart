@@ -41,64 +41,84 @@ class AppRouter {
         routes: [
           GoRoute(
             path: AppRoutes.home,
-            pageBuilder: (context, state) => _buildScaleFadePage(
-              state: state,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
               child: HomeScreen(taskStore: getIt<TaskStore>()),
             ),
           ),
           GoRoute(
             path: AppRoutes.planner,
-            pageBuilder: (context, state) => _buildScaleFadePage(
-              state: state,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
               child: PlannerScreen(plannerStore: getIt<PlannerStore>()),
             ),
           ),
           GoRoute(
             path: AppRoutes.coach,
-            pageBuilder: (context, state) => _buildScaleFadePage(
-              state: state,
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
               child: CoachScreen(coachStore: getIt<CoachStore>()),
             ),
           ),
           GoRoute(
             path: AppRoutes.profile,
-            pageBuilder: (context, state) =>
-                _buildScaleFadePage(state: state, child: const ProfileScreen()),
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const ProfileScreen(),
+            ),
           ),
         ],
       ),
       GoRoute(
         path: AppRoutes.addTask,
-        pageBuilder: (context, state) => _buildModalScalePage(
-          state: state,
-          child: const AddTaskScreen(),
-        ),
+        pageBuilder: (context, state) {
+          DateTime? initialDate;
+          int? initialHour;
+          final extra = state.extra;
+
+          if (extra is Map<String, Object?>) {
+            final date = extra['date'];
+            final hour = extra['hour'];
+            if (date is DateTime) {
+              initialDate = date;
+            }
+            if (hour is int) {
+              initialHour = hour;
+            }
+          }
+
+          return NoTransitionPage(
+            key: state.pageKey,
+            child: AddTaskScreen(
+              initialDate: initialDate,
+              initialHour: initialHour,
+            ),
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.focus,
-        pageBuilder: (context, state) => _buildModalScalePage(
-          state: state,
+        pageBuilder: (context, state) => NoTransitionPage(
+          key: state.pageKey,
           child: FocusScreen(focusStore: getIt<FocusStore>()),
         ),
       ),
       GoRoute(
         path: AppRoutes.onboarding,
-        pageBuilder: (context, state) => _buildModalScalePage(
-          state: state,
+        pageBuilder: (context, state) => NoTransitionPage(
+          key: state.pageKey,
           child: const OnboardingScreen(),
         ),
       ),
       GoRoute(
         path: AppRoutes.paywall,
-        pageBuilder: (context, state) => _buildModalScalePage(
-          state: state,
-          child: const PaywallScreen(),
-        ),
+        pageBuilder: (context, state) =>
+            NoTransitionPage(key: state.pageKey, child: const PaywallScreen()),
       ),
       GoRoute(
         path: AppRoutes.tasksStory,
-        pageBuilder: (context, state) => _buildModalScalePage(
-          state: state,
+        pageBuilder: (context, state) => NoTransitionPage(
+          key: state.pageKey,
           child: const TasksStoryScreen(),
         ),
       ),
@@ -106,8 +126,8 @@ class AppRouter {
         path: AppRoutes.focusIntention,
         pageBuilder: (context, state) {
           final focusStore = getIt<FocusStore>();
-          return _buildModalScalePage(
-            state: state,
+          return NoTransitionPage(
+            key: state.pageKey,
             child: FocusIntentionScreen(
               onConfirm: (intention) {
                 focusStore.toggleTimer(intention: intention);
@@ -122,8 +142,8 @@ class AppRouter {
         pageBuilder: (context, state) {
           final focusStore = getIt<FocusStore>();
           final intention = state.uri.queryParameters['intention'] ?? '';
-          return _buildModalScalePage(
-            state: state,
+          return NoTransitionPage(
+            key: state.pageKey,
             child: FocusReflectionScreen(
               intention: intention,
               onConfirm: (reflection) {
@@ -137,94 +157,14 @@ class AppRouter {
         path: AppRoutes.dayRangeSetup,
         pageBuilder: (context, state) {
           final isInitialSetup = state.uri.queryParameters['initial'] == 'true';
-          return _buildModalScalePage(
-            state: state,
+          return NoTransitionPage(
+            key: state.pageKey,
             child: DayRangeSetupScreen(isInitialSetup: isInitialSetup),
           );
         },
       ),
     ],
   );
-
-  Page _buildScaleFadePage({
-    required GoRouterState state,
-    required Widget child,
-  }) {
-    return CustomTransitionPage(
-      key: state.pageKey,
-      child: child,
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return FadeTransition(
-          opacity: animation,
-          child: ScaleTransition(
-            scale: Tween<double>(begin: 0.95, end: 1.0).animate(
-              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-            ),
-            child: child,
-          ),
-        );
-      },
-      transitionDuration: const Duration(milliseconds: 300),
-      reverseTransitionDuration: const Duration(milliseconds: 300),
-    );
-  }
-
-  Page _buildModalScalePage({
-    required GoRouterState state,
-    required Widget child,
-  }) {
-    return CustomTransitionPage(
-      key: state.pageKey,
-      child: child,
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return FadeTransition(
-          opacity: animation,
-          child: ScaleTransition(
-            scale: Tween<double>(begin: 0.0, end: 1.0).animate(
-              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-            ),
-            alignment: Alignment.center,
-            child: child,
-          ),
-        );
-      },
-      transitionDuration: const Duration(milliseconds: 400),
-      reverseTransitionDuration: const Duration(milliseconds: 300),
-    );
-  }
-}
-
-class CustomTransitionPage<T> extends Page<T> {
-  final Widget child;
-  final Widget Function(
-    BuildContext context,
-    Animation<double> animation,
-    Animation<double> secondaryAnimation,
-    Widget child,
-  )
-  transitionsBuilder;
-  final Duration transitionDuration;
-  final Duration? reverseTransitionDuration;
-
-  const CustomTransitionPage({
-    required super.key,
-    required this.child,
-    required this.transitionsBuilder,
-    this.transitionDuration = const Duration(milliseconds: 300),
-    this.reverseTransitionDuration,
-  });
-
-  @override
-  Route<T> createRoute(BuildContext context) {
-    return PageRouteBuilder<T>(
-      settings: this,
-      transitionDuration: transitionDuration,
-      reverseTransitionDuration:
-          reverseTransitionDuration ?? transitionDuration,
-      pageBuilder: (context, animation, secondaryAnimation) => child,
-      transitionsBuilder: transitionsBuilder,
-    );
-  }
 }
 
 class MainShell extends StatelessWidget {

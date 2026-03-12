@@ -25,7 +25,28 @@ abstract class _FocusReflectionStore with Store {
   bool hasSubmittedReflection = false;
 
   @observable
+  String reflectionText = '';
+
+  @observable
   String? errorMessage;
+
+  @computed
+  bool get hasReflectionText => reflectionText.trim().isNotEmpty;
+
+  @action
+  void setReflectionText(String value) {
+    reflectionText = value;
+  }
+
+  @action
+  Future<void> completeReflection(String intention) async {
+    if (!hasReflectionText) return;
+    submitReflection();
+    await generateAiAssessment(
+      intention: intention,
+      reflection: reflectionText.trim(),
+    );
+  }
 
   @action
   Future<void> generateAiAssessment({
@@ -43,13 +64,14 @@ abstract class _FocusReflectionStore with Store {
 
     isLoadingFeedback = true;
     errorMessage = null;
-    
+
     try {
-      // Calculate actual duration: total time - time left
-      final totalDuration = _focusStore.mode == "focus" ? 25 * 60 : 5 * 60;
+      final totalDuration = _focusStore.totalDurationSeconds;
       final actualDuration = totalDuration - _focusStore.timeLeft;
 
-      debugPrint('   Duration: $actualDuration seconds (${actualDuration ~/ 60} minutes)');
+      debugPrint(
+        '   Duration: $actualDuration seconds (${actualDuration ~/ 60} minutes)',
+      );
 
       final assessment = await _aiFocusService.assessProductivity(
         intention: intention,
@@ -57,7 +79,9 @@ abstract class _FocusReflectionStore with Store {
         durationSeconds: actualDuration,
       );
 
-      debugPrint('✅ AI assessment received: ${assessment.substring(0, assessment.length > 100 ? 100 : assessment.length)}...');
+      debugPrint(
+        '✅ AI assessment received: ${assessment.substring(0, assessment.length > 100 ? 100 : assessment.length)}...',
+      );
       aiFeedback = assessment;
     } catch (e, stackTrace) {
       debugPrint('❌ Error generating AI assessment: $e');
@@ -79,6 +103,7 @@ abstract class _FocusReflectionStore with Store {
     aiFeedback = null;
     isLoadingFeedback = false;
     hasSubmittedReflection = false;
+    reflectionText = '';
     errorMessage = null;
   }
 }

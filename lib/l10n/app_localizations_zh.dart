@@ -404,6 +404,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get relaxFor5Minutes => '放松5分钟，然后继续工作';
 
   @override
+  String get selectDuration => 'Select duration';
+
+  @override
   String youHaveUnplannedTasks(int count, String plural) {
     return '您有$count个未计划的任务$plural';
   }

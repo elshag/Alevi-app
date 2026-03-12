@@ -23,6 +23,14 @@ mixin _$FocusStore on _FocusStore, Store {
     () => super.seconds,
     name: '_FocusStore.seconds',
   )).value;
+  Computed<int>? _$totalDurationSecondsComputed;
+
+  @override
+  int get totalDurationSeconds =>
+      (_$totalDurationSecondsComputed ??= Computed<int>(
+        () => super.totalDurationSeconds,
+        name: '_FocusStore.totalDurationSeconds',
+      )).value;
   Computed<double>? _$progressComputed;
 
   @override
@@ -82,6 +90,50 @@ mixin _$FocusStore on _FocusStore, Store {
     });
   }
 
+  late final _$focusDurationMinutesAtom = Atom(
+    name: '_FocusStore.focusDurationMinutes',
+    context: context,
+  );
+
+  @override
+  int get focusDurationMinutes {
+    _$focusDurationMinutesAtom.reportRead();
+    return super.focusDurationMinutes;
+  }
+
+  @override
+  set focusDurationMinutes(int value) {
+    _$focusDurationMinutesAtom.reportWrite(
+      value,
+      super.focusDurationMinutes,
+      () {
+        super.focusDurationMinutes = value;
+      },
+    );
+  }
+
+  late final _$breakDurationMinutesAtom = Atom(
+    name: '_FocusStore.breakDurationMinutes',
+    context: context,
+  );
+
+  @override
+  int get breakDurationMinutes {
+    _$breakDurationMinutesAtom.reportRead();
+    return super.breakDurationMinutes;
+  }
+
+  @override
+  set breakDurationMinutes(int value) {
+    _$breakDurationMinutesAtom.reportWrite(
+      value,
+      super.breakDurationMinutes,
+      () {
+        super.breakDurationMinutes = value;
+      },
+    );
+  }
+
   late final _$focusIntentionAtom = Atom(
     name: '_FocusStore.focusIntention',
     context: context,
@@ -118,10 +170,46 @@ mixin _$FocusStore on _FocusStore, Store {
     });
   }
 
+  late final _$restoreFromPersistenceAsyncAction = AsyncAction(
+    '_FocusStore.restoreFromPersistence',
+    context: context,
+  );
+
+  @override
+  Future<void> restoreFromPersistence() {
+    return _$restoreFromPersistenceAsyncAction.run(
+      () => super.restoreFromPersistence(),
+    );
+  }
+
   late final _$_FocusStoreActionController = ActionController(
     name: '_FocusStore',
     context: context,
   );
+
+  @override
+  void setFocusDurationMinutes(int minutes) {
+    final _$actionInfo = _$_FocusStoreActionController.startAction(
+      name: '_FocusStore.setFocusDurationMinutes',
+    );
+    try {
+      return super.setFocusDurationMinutes(minutes);
+    } finally {
+      _$_FocusStoreActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
+  void setBreakDurationMinutes(int minutes) {
+    final _$actionInfo = _$_FocusStoreActionController.startAction(
+      name: '_FocusStore.setBreakDurationMinutes',
+    );
+    try {
+      return super.setBreakDurationMinutes(minutes);
+    } finally {
+      _$_FocusStoreActionController.endAction(_$actionInfo);
+    }
+  }
 
   @override
   void toggleTimer({String? intention}) {
@@ -172,15 +260,30 @@ mixin _$FocusStore on _FocusStore, Store {
   }
 
   @override
+  void onAppResumed() {
+    final _$actionInfo = _$_FocusStoreActionController.startAction(
+      name: '_FocusStore.onAppResumed',
+    );
+    try {
+      return super.onAppResumed();
+    } finally {
+      _$_FocusStoreActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   String toString() {
     return '''
 isRunning: ${isRunning},
 timeLeft: ${timeLeft},
 mode: ${mode},
+focusDurationMinutes: ${focusDurationMinutes},
+breakDurationMinutes: ${breakDurationMinutes},
 focusIntention: ${focusIntention},
 focusReflection: ${focusReflection},
 minutes: ${minutes},
 seconds: ${seconds},
+totalDurationSeconds: ${totalDurationSeconds},
 progress: ${progress}
     ''';
   }

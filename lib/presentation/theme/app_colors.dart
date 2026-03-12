@@ -18,7 +18,7 @@ class AppColors {
   static const Color gradientPurple = Color(0xFF8B5CF6);
   static const Color gradientPurpleDark = Color(0xFF9333EA);
   static const Color white = Colors.white;
-  
+
   // Login Screen Colors
   static const Color loginCardBackground = Colors.white;
   static const Color loginTextDark = Color(0xFF1D2433);
@@ -30,7 +30,7 @@ class AppColors {
   static const Color loginLoadingIndicator = Color(0xFF374151);
   static const Color googleBlue = Color(0xFF4285F4);
   static const Color shadowBlack = Colors.black;
-  
-  static Color shadowBlackOpacity(double opacity) => shadowBlack.withOpacity(opacity);
-}
 
+  static Color shadowBlackOpacity(double opacity) =>
+      shadowBlack.withOpacity(opacity);
+}

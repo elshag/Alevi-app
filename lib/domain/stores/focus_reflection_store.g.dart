@@ -9,6 +9,14 @@ part of 'focus_reflection_store.dart';
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
 mixin _$FocusReflectionStore on _FocusReflectionStore, Store {
+  Computed<bool>? _$hasReflectionTextComputed;
+
+  @override
+  bool get hasReflectionText => (_$hasReflectionTextComputed ??= Computed<bool>(
+    () => super.hasReflectionText,
+    name: '_FocusReflectionStore.hasReflectionText',
+  )).value;
+
   late final _$aiFeedbackAtom = Atom(
     name: '_FocusReflectionStore.aiFeedback',
     context: context,
@@ -67,6 +75,24 @@ mixin _$FocusReflectionStore on _FocusReflectionStore, Store {
     );
   }
 
+  late final _$reflectionTextAtom = Atom(
+    name: '_FocusReflectionStore.reflectionText',
+    context: context,
+  );
+
+  @override
+  String get reflectionText {
+    _$reflectionTextAtom.reportRead();
+    return super.reflectionText;
+  }
+
+  @override
+  set reflectionText(String value) {
+    _$reflectionTextAtom.reportWrite(value, super.reflectionText, () {
+      super.reflectionText = value;
+    });
+  }
+
   late final _$errorMessageAtom = Atom(
     name: '_FocusReflectionStore.errorMessage',
     context: context,
@@ -83,6 +109,18 @@ mixin _$FocusReflectionStore on _FocusReflectionStore, Store {
     _$errorMessageAtom.reportWrite(value, super.errorMessage, () {
       super.errorMessage = value;
     });
+  }
+
+  late final _$completeReflectionAsyncAction = AsyncAction(
+    '_FocusReflectionStore.completeReflection',
+    context: context,
+  );
+
+  @override
+  Future<void> completeReflection(String intention) {
+    return _$completeReflectionAsyncAction.run(
+      () => super.completeReflection(intention),
+    );
   }
 
   late final _$generateAiAssessmentAsyncAction = AsyncAction(
@@ -107,6 +145,18 @@ mixin _$FocusReflectionStore on _FocusReflectionStore, Store {
     name: '_FocusReflectionStore',
     context: context,
   );
+
+  @override
+  void setReflectionText(String value) {
+    final _$actionInfo = _$_FocusReflectionStoreActionController.startAction(
+      name: '_FocusReflectionStore.setReflectionText',
+    );
+    try {
+      return super.setReflectionText(value);
+    } finally {
+      _$_FocusReflectionStoreActionController.endAction(_$actionInfo);
+    }
+  }
 
   @override
   void submitReflection() {
@@ -138,7 +188,9 @@ mixin _$FocusReflectionStore on _FocusReflectionStore, Store {
 aiFeedback: ${aiFeedback},
 isLoadingFeedback: ${isLoadingFeedback},
 hasSubmittedReflection: ${hasSubmittedReflection},
-errorMessage: ${errorMessage}
+reflectionText: ${reflectionText},
+errorMessage: ${errorMessage},
+hasReflectionText: ${hasReflectionText}
     ''';
   }
 }

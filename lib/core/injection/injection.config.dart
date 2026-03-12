@@ -21,6 +21,8 @@ import 'package:alevi/core/services/ai_task_creation_service.dart' as _i915;
 import 'package:alevi/core/services/app_date_service.dart' as _i847;
 import 'package:alevi/core/services/coaching_message_service.dart' as _i820;
 import 'package:alevi/core/services/focus_statistics_service.dart' as _i146;
+import 'package:alevi/core/services/focus_timer_persistence_service.dart'
+    as _i757;
 import 'package:alevi/core/services/language_service.dart' as _i764;
 import 'package:alevi/core/services/navigation_service.dart' as _i978;
 import 'package:alevi/core/services/onboarding_service.dart' as _i392;
@@ -40,6 +42,7 @@ import 'package:alevi/domain/stores/language_store.dart' as _i238;
 import 'package:alevi/domain/stores/planner_store.dart' as _i925;
 import 'package:alevi/domain/stores/subscription_store.dart' as _i974;
 import 'package:alevi/domain/stores/task_store.dart' as _i226;
+import 'package:alevi/presentation/stores/add_task_store.dart' as _i935;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
@@ -69,6 +72,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i53.FocusFirestoreService(),
     );
     gh.singleton<_i974.SubscriptionStore>(() => _i974.SubscriptionStore());
+    gh.singleton<_i757.FocusTimerPersistenceService>(
+      () => _i757.FocusTimerPersistenceService(),
+    );
     gh.lazySingleton<_i361.Dio>(() => dioModule.dio());
     gh.singleton<_i284.PushNotificationService>(
       () => _i284.PushNotificationService(gh<_i820.CoachingMessageService>()),
@@ -85,14 +91,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i646.AiStatisticsService>(
       () => _i646.AiStatisticsService(gh<_i491.AiService>()),
     );
+    gh.singleton<_i37.AiFocusService>(
+      () => _i37.AiFocusService(gh<_i491.AiService>()),
+    );
     gh.singleton<_i334.AiChatService>(
       () => _i334.AiChatService(gh<_i491.AiService>()),
     );
     gh.singleton<_i915.AiTaskCreationService>(
       () => _i915.AiTaskCreationService(gh<_i491.AiService>()),
-    );
-    gh.singleton<_i37.AiFocusService>(
-      () => _i37.AiFocusService(gh<_i491.AiService>()),
     );
     gh.singleton<_i516.TaskTimerService>(
       () => _i516.TaskTimerService(gh<_i284.PushNotificationService>()),
@@ -106,26 +112,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i982.DayRangeStore>(
       () => _i982.DayRangeStore(gh<_i505.AuthStore>()),
     );
-    gh.singleton<_i238.LanguageStore>(
-      () => _i238.LanguageStore(gh<_i764.LanguageService>()),
-    );
-    gh.singleton<_i593.AiPlanningService>(
-      () => _i593.AiPlanningService(
-        gh<_i974.SubscriptionStore>(),
-        gh<_i491.AiService>(),
-      ),
-    );
-    gh.singleton<_i146.FocusStatisticsService>(
-      () => _i146.FocusStatisticsService(
-        gh<_i53.FocusFirestoreService>(),
-        gh<_i505.AuthStore>(),
-      ),
-    );
     gh.singleton<_i84.FocusStore>(
       () => _i84.FocusStore(
         gh<_i53.FocusFirestoreService>(),
         gh<_i505.AuthStore>(),
+        gh<_i757.FocusTimerPersistenceService>(),
       ),
+    );
+    gh.singleton<_i238.LanguageStore>(
+      () => _i238.LanguageStore(gh<_i764.LanguageService>()),
     );
     gh.singleton<_i226.TaskStore>(
       () => _i226.TaskStore(
@@ -142,6 +137,18 @@ extension GetItInjectableX on _i174.GetIt {
         taskStore: gh<_i226.TaskStore>(),
       ),
     );
+    gh.singleton<_i593.AiPlanningService>(
+      () => _i593.AiPlanningService(
+        gh<_i974.SubscriptionStore>(),
+        gh<_i491.AiService>(),
+      ),
+    );
+    gh.singleton<_i146.FocusStatisticsService>(
+      () => _i146.FocusStatisticsService(
+        gh<_i53.FocusFirestoreService>(),
+        gh<_i505.AuthStore>(),
+      ),
+    );
     gh.singleton<_i437.FocusReflectionStore>(
       () => _i437.FocusReflectionStore(
         gh<_i37.AiFocusService>(),
@@ -150,6 +157,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i925.PlannerStore>(
       () => _i925.PlannerStore(gh<_i226.TaskStore>()),
+    );
+    gh.singleton<_i935.AddTaskStore>(
+      () => _i935.AddTaskStore(gh<_i226.TaskStore>()),
     );
     return this;
   }

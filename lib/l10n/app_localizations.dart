@@ -894,6 +894,12 @@ abstract class AppLocalizations {
   /// **'Relax for 5 minutes, then get back to work'**
   String get relaxFor5Minutes;
 
+  /// No description provided for @selectDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Select duration'**
+  String get selectDuration;
+
   /// Message showing number of unplanned tasks
   ///
   /// In en, this message translates to:

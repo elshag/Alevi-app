@@ -142,6 +142,7 @@
   "pleaseLoginToAddTasks": "Please login to add tasks and access all features.",
   "askMeAnything": "Ask me anything...",
   "relaxFor5Minutes": "Relax for 5 minutes, then get back to work",
+  "selectDuration": "Select duration",
   "youHaveUnplannedTasks": "You have {count} unplanned task{plural}",
   "@youHaveUnplannedTasks": {
     "description": "Message showing number of unplanned tasks",
@@ -352,4 +353,3 @@
     }
   }
 }
-

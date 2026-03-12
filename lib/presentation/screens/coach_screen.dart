@@ -14,6 +14,7 @@ import '../theme/app_colors.dart';
 import '../widgets/coach/coach_header.dart';
 import '../widgets/coach/message_bubble.dart';
 import '../widgets/coach/message_input.dart';
+import '../widgets/coach/typing_indicator.dart';
 
 class CoachScreen extends HookWidget {
   final CoachStore coachStore;
@@ -133,7 +134,9 @@ class CoachScreen extends HookWidget {
                   Expanded(
                     child: Center(
                       child: Padding(
-                        padding: EdgeInsets.all(Responsive.spacing(context, 24)),
+                        padding: EdgeInsets.all(
+                          Responsive.spacing(context, 24),
+                        ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -162,7 +165,8 @@ class CoachScreen extends HookWidget {
                             ),
                             SizedBox(height: Responsive.spacing(context, 24)),
                             ElevatedButton(
-                              onPressed: () => navigationService.push(AppRoutes.paywall),
+                              onPressed: () =>
+                                  navigationService.push(AppRoutes.paywall),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.primary,
                                 foregroundColor: Colors.white,
@@ -216,16 +220,25 @@ class CoachScreen extends HookWidget {
                           );
                         }
                       });
+                      final itemCount =
+                          coachStore.messages.length +
+                          (coachStore.isLoading ? 1 : 0);
                       return ListView.builder(
                         controller: scrollController,
                         padding: const EdgeInsets.all(24),
-                        itemCount: coachStore.messages.length,
+                        itemCount: itemCount,
                         itemBuilder: (context, index) {
+                          if (coachStore.isLoading &&
+                              index == coachStore.messages.length) {
+                            return const TypingIndicator();
+                          }
                           final message = coachStore.messages[index];
                           return MessageBubble(
                             message: message,
                             onTaskCreate: message.taskSuggestion != null
-                                ? () => coachStore.createTaskFromSuggestion(message.taskSuggestion!)
+                                ? () => coachStore.createTaskFromSuggestion(
+                                    message.taskSuggestion!,
+                                  )
                                 : null,
                           );
                         },

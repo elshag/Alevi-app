@@ -409,6 +409,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get relaxFor5Minutes => '5分間リラックスしてから、仕事に戻りましょう';
 
   @override
+  String get selectDuration => 'Select duration';
+
+  @override
   String youHaveUnplannedTasks(int count, String plural) {
     return '未計画のタスクが$countつ$pluralあります';
   }
