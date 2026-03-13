@@ -22,11 +22,11 @@ import '../widgets/custom_icons.dart';
 import '../widgets/common/create_task_fab.dart';
 
 class HomeScreen extends HookWidget {
-  final TaskStore taskStore;
+  final TaskStore taskStore = getIt<TaskStore>();
   final _navigationService = getIt<NavigationService>();
   final _appDateService = getIt<AppDateService>();
 
-  HomeScreen({super.key, required this.taskStore});
+  HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +57,6 @@ class HomeScreen extends HookWidget {
                 backgroundColor: Colors.transparent,
                 builder: (modalContext) => UnfinishedTasksModal(
                   tasks: unfinishedTasks,
-                  taskStore: taskStore,
                   onDismiss: () {
                     Navigator.of(modalContext).pop();
                   },
@@ -91,68 +90,55 @@ class HomeScreen extends HookWidget {
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: Responsive.horizontalPadding(context),
-                    child: ProgressCard(taskStore: taskStore),
+                    child: const ProgressCard(),
                   ),
                 ),
                 SliverToBoxAdapter(
                   child: SizedBox(height: Responsive.spacing(context, 24)),
                 ),
-                SliverToBoxAdapter(
-                  child: _QuickActionsSection(
-                    navigationService: _navigationService,
-                  ),
-                ),
+                const SliverToBoxAdapter(child: _QuickActionsSection()),
                 SliverToBoxAdapter(
                   child: SizedBox(height: Responsive.spacing(context, 24)),
                 ),
                 SliverToBoxAdapter(
-                  child: Padding(
-                    padding: Responsive.horizontalPadding(context),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SectionTitle(title: context.l10n.today),
-                        SizedBox(height: Responsive.spacing(context, 16)),
-                        TabBar(
-                          controller: tabController,
-                          labelColor: AppColors.primary.withValues(alpha: 0.8),
-                          dividerColor: Colors.transparent,
-                          unselectedLabelColor: AppColors.textSecondary,
-                          indicatorColor: AppColors.primary.withValues(
-                            alpha: 0.8,
-                          ),
-                          indicatorSize: TabBarIndicatorSize.tab,
-                          labelStyle: TextStyle(
-                            fontSize: Responsive.fontSize(context, 15),
-                            fontWeight: FontWeight.w600,
-                          ),
-                          unselectedLabelStyle: TextStyle(
-                            fontSize: Responsive.fontSize(context, 15),
-                            fontWeight: FontWeight.normal,
-                          ),
-                          tabs: [
-                            Tab(text: context.l10n.yourTasks),
-                            Tab(text: context.l10n.tasksDone),
-                          ],
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: Responsive.horizontalPadding(context),
+                        child: SectionTitle(title: context.l10n.today),
+                      ),
+                      SizedBox(height: Responsive.spacing(context, 16)),
+                      TabBar(
+                        controller: tabController,
+                        labelColor: AppColors.primary.withValues(alpha: 0.8),
+                        dividerColor: Colors.transparent,
+                        unselectedLabelColor: AppColors.textSecondary,
+                        indicatorColor: AppColors.primary.withValues(
+                          alpha: 0.8,
                         ),
-                        SizedBox(height: Responsive.spacing(context, 16)),
-                      ],
-                    ),
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        labelStyle: TextStyle(
+                          fontSize: Responsive.fontSize(context, 15),
+                          fontWeight: FontWeight.w600,
+                        ),
+                        unselectedLabelStyle: TextStyle(
+                          fontSize: Responsive.fontSize(context, 15),
+                          fontWeight: FontWeight.normal,
+                        ),
+                        tabs: [
+                          Tab(text: context.l10n.yourTasks),
+                          Tab(text: context.l10n.tasksDone),
+                        ],
+                      ),
+                      SizedBox(height: Responsive.spacing(context, 16)),
+                    ],
                   ),
                 ),
               ],
-              body: Padding(
-                padding: EdgeInsets.only(
-                  left: Responsive.horizontalPadding(context).left,
-                  right: Responsive.horizontalPadding(context).right,
-                ),
-                child: TabBarView(
-                  controller: tabController,
-                  children: [
-                    _ActiveTasksTab(taskStore: taskStore),
-                    _CompletedTasksTab(taskStore: taskStore),
-                  ],
-                ),
+              body: TabBarView(
+                controller: tabController,
+                children: const [_ActiveTasksTab(), _CompletedTasksTab()],
               ),
             ),
           ),
@@ -165,12 +151,11 @@ class HomeScreen extends HookWidget {
 }
 
 class _QuickActionsSection extends StatelessWidget {
-  final NavigationService navigationService;
-
-  const _QuickActionsSection({required this.navigationService});
+  const _QuickActionsSection();
 
   @override
   Widget build(BuildContext context) {
+    final navigationService = getIt<NavigationService>();
     return Padding(
       padding: Responsive.horizontalPadding(context),
       child: Column(
@@ -226,12 +211,11 @@ class _QuickActionsSection extends StatelessWidget {
 }
 
 class _ActiveTasksTab extends StatelessWidget {
-  final TaskStore taskStore;
-
-  const _ActiveTasksTab({required this.taskStore});
+  const _ActiveTasksTab();
 
   @override
   Widget build(BuildContext context) {
+    final taskStore = getIt<TaskStore>();
     return Observer(
       builder: (_) {
         final activeTasks = taskStore.todayTasks
@@ -267,27 +251,30 @@ class _ActiveTasksTab extends StatelessWidget {
           itemCount: activeTasks.length,
           itemBuilder: (context, index) {
             final task = activeTasks[index];
-            return TaskItem(
-              task: task,
-              onTap: () {},
-              onStart: () async {
-                final success = await taskStore.startTask(task.id);
-                if (!success && context.mounted) {
-                  showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (modalContext) => TaskEstimateModal(
-                      onEstimateSelected: (estimate) async {
-                        await taskStore.updateTaskEstimate(task.id, estimate);
-                        await taskStore.startTask(task.id);
-                      },
-                    ),
-                  );
-                }
-              },
-              onComplete: () => taskStore.completeTask(task.id),
-              index: index,
+            return Padding(
+              padding: Responsive.horizontalPadding(context),
+              child: TaskItem(
+                task: task,
+                onTap: () {},
+                onStart: () async {
+                  final success = await taskStore.startTask(task.id);
+                  if (!success && context.mounted) {
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (modalContext) => TaskEstimateModal(
+                        onEstimateSelected: (estimate) async {
+                          await taskStore.updateTaskEstimate(task.id, estimate);
+                          await taskStore.startTask(task.id);
+                        },
+                      ),
+                    );
+                  }
+                },
+                onComplete: () => taskStore.completeTask(task.id),
+                index: index,
+              ),
             );
           },
         );
@@ -297,12 +284,11 @@ class _ActiveTasksTab extends StatelessWidget {
 }
 
 class _CompletedTasksTab extends StatelessWidget {
-  final TaskStore taskStore;
-
-  const _CompletedTasksTab({required this.taskStore});
+  const _CompletedTasksTab();
 
   @override
   Widget build(BuildContext context) {
+    final taskStore = getIt<TaskStore>();
     return Observer(
       builder: (_) {
         final completedTasks = taskStore.todayTasksForProgress

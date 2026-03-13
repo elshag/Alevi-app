@@ -85,98 +85,94 @@ class FocusReflectionScreen extends HookWidget {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            ScreenHeader(title: context.l10n.reflection, onClose: handleSkip),
-            Expanded(
-              child: FadeTransition(
-                opacity: fadeAnimation,
-                child: SlideTransition(
-                  position: slideAnimation,
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.all(Responsive.spacing(context, 24)),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const FocusReflectionHeader(),
-                        SizedBox(height: Responsive.spacing(context, 32)),
-                        FocusReflectionIntentionCard(intention: intention),
-                        SizedBox(height: Responsive.spacing(context, 32)),
-                        Observer(
-                          builder: (_) {
-                            if (!reflectionStore.hasSubmittedReflection) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const FocusReflectionQuestion(),
-                                  SizedBox(
-                                    height: Responsive.spacing(context, 24),
-                                  ),
-                                  FocusReflectionTextField(
-                                    controller: textController,
-                                    focusNode: focusNode,
-                                    onChanged: onTextChanged,
-                                  ),
-                                ],
-                              );
-                            }
-                            if (reflectionStore.isLoadingFeedback) {
-                              return const FocusReflectionLoadingCard();
-                            }
-                            if (reflectionStore.aiFeedback != null &&
-                                reflectionStore.aiFeedback!.isNotEmpty) {
-                              return Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  FocusReflectionAiFeedbackCard(
-                                    feedback: reflectionStore.aiFeedback!,
-                                  ),
-                                  SizedBox(
-                                    height: Responsive.spacing(context, 24),
-                                  ),
-                                  FocusReflectionCloseButton(
-                                    onClose: handleCloseAfterAssessment,
-                                  ),
-                                ],
-                              );
-                            }
+      body: Column(
+        children: [
+          ScreenHeader(title: context.l10n.reflection, onClose: handleSkip),
+          Expanded(
+            child: FadeTransition(
+              opacity: fadeAnimation,
+              child: SlideTransition(
+                position: slideAnimation,
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.all(Responsive.spacing(context, 24)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const FocusReflectionHeader(),
+                      SizedBox(height: Responsive.spacing(context, 32)),
+                      FocusReflectionIntentionCard(intention: intention),
+                      SizedBox(height: Responsive.spacing(context, 32)),
+                      Observer(
+                        builder: (_) {
+                          if (!reflectionStore.hasSubmittedReflection) {
                             return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const FocusReflectionLoadingCard(),
+                                const FocusReflectionQuestion(),
                                 SizedBox(
-                                  height: Responsive.spacing(context, 16),
+                                  height: Responsive.spacing(context, 24),
                                 ),
-                                Text(
-                                  'Waiting for assessment...',
-                                  style: context.responsiveTextStyle(
-                                    fontSize: 14,
-                                    color: AppColors.textSecondary,
-                                  ),
+                                FocusReflectionTextField(
+                                  controller: textController,
+                                  focusNode: focusNode,
+                                  onChanged: onTextChanged,
                                 ),
                               ],
                             );
-                          },
-                        ),
-                      ],
-                    ),
+                          }
+                          if (reflectionStore.isLoadingFeedback) {
+                            return const FocusReflectionLoadingCard();
+                          }
+                          if (reflectionStore.aiFeedback != null &&
+                              reflectionStore.aiFeedback!.isNotEmpty) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                FocusReflectionAiFeedbackCard(
+                                  feedback: reflectionStore.aiFeedback!,
+                                ),
+                                SizedBox(
+                                  height: Responsive.spacing(context, 24),
+                                ),
+                                FocusReflectionCloseButton(
+                                  onClose: handleCloseAfterAssessment,
+                                ),
+                              ],
+                            );
+                          }
+                          return Column(
+                            children: [
+                              const FocusReflectionLoadingCard(),
+                              SizedBox(height: Responsive.spacing(context, 16)),
+                              Text(
+                                'Waiting for assessment...',
+                                style: context.responsiveTextStyle(
+                                  fontSize: 14,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-            Observer(
-              builder: (_) {
-                if (reflectionStore.hasSubmittedReflection) {
-                  return const SizedBox.shrink();
-                }
-                return FocusReflectionActionButtons(
-                  onComplete: handleComplete,
-                  onSkip: handleSkip,
-                );
-              },
-            ),
-          ],
-        ),
+          ),
+          Observer(
+            builder: (_) {
+              if (reflectionStore.hasSubmittedReflection) {
+                return const SizedBox.shrink();
+              }
+              return FocusReflectionActionButtons(
+                onComplete: handleComplete,
+                onSkip: handleSkip,
+              );
+            },
+          ),
+        ],
       ),
     );
   }

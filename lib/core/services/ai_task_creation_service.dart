@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 import 'ai_service.dart';
 import '../../domain/entities/task.dart';
+import '../../domain/entities/ai_chat_message.dart';
 
 /// Service for AI-powered task creation
 /// Helps users create well-structured, beautiful tasks using AI
@@ -24,7 +25,7 @@ Always prioritize clarity and actionability.
 ''';
 
   /// Creates a task from a natural language description
-  /// 
+  ///
   /// [userInput] - Natural language description of what the user wants to do
   /// [existingTasks] - Optional list of existing tasks for context
   /// Returns a structured task suggestion
@@ -36,7 +37,8 @@ Always prioritize clarity and actionability.
         ? 'The user already has ${existingTasks.length} existing tasks. '
         : '';
 
-    final prompt = '''
+    final prompt =
+        '''
 $context
 User wants to create a task from this description: "$userInput"
 
@@ -58,9 +60,7 @@ Respond in JSON format with this structure:
 ''';
 
     final response = await _aiService.chatCompletion(
-      messages: [
-        {'role': 'user', 'content': prompt}
-      ],
+      messages: [AiChatMessage.user(prompt)],
       systemPrompt: _systemPrompt,
       temperature: 0.7,
       maxTokens: 500,
@@ -76,8 +76,9 @@ Respond in JSON format with this structure:
     int? maxTasks,
   }) async {
     final maxTasksStr = maxTasks != null ? ' (maximum $maxTasks tasks)' : '';
-    
-    final prompt = '''
+
+    final prompt =
+        '''
 The user wants to break down this into multiple tasks$maxTasksStr: "$userInput"
 
 Analyze this request and create a list of well-structured, actionable tasks that together accomplish the goal.
@@ -102,9 +103,7 @@ Respond in JSON format with this structure:
 ''';
 
     final response = await _aiService.chatCompletion(
-      messages: [
-        {'role': 'user', 'content': prompt}
-      ],
+      messages: [AiChatMessage.user(prompt)],
       systemPrompt: _systemPrompt,
       temperature: 0.7,
       maxTokens: 1000,
@@ -114,7 +113,8 @@ Respond in JSON format with this structure:
   }
 
   Future<TaskSuggestion> enhanceTask(Task task) async {
-    final prompt = '''
+    final prompt =
+        '''
 Enhance this existing task to make it more actionable and well-structured:
 
 Current Task:
@@ -143,9 +143,7 @@ Respond in JSON format with this structure:
 ''';
 
     final response = await _aiService.chatCompletion(
-      messages: [
-        {'role': 'user', 'content': prompt}
-      ],
+      messages: [AiChatMessage.user(prompt)],
       systemPrompt: _systemPrompt,
       temperature: 0.6,
       maxTokens: 500,
@@ -159,25 +157,36 @@ Respond in JSON format with this structure:
       final jsonMatch = RegExp(r'\{[^}]+\}').firstMatch(response);
       if (jsonMatch != null) {
         final jsonStr = jsonMatch.group(0)!;
-        
-        final titleMatch = RegExp(r'"title"\s*:\s*"([^"]+)"').firstMatch(jsonStr);
-        final descMatch = RegExp(r'"description"\s*:\s*"([^"]*)"').firstMatch(jsonStr);
-        final priorityMatch = RegExp(r'"priority"\s*:\s*"([^"]+)"').firstMatch(jsonStr);
-        final estimateMatch = RegExp(r'"estimate"\s*:\s*(\d+)').firstMatch(jsonStr);
-        
+
+        final titleMatch = RegExp(
+          r'"title"\s*:\s*"([^"]+)"',
+        ).firstMatch(jsonStr);
+        final descMatch = RegExp(
+          r'"description"\s*:\s*"([^"]*)"',
+        ).firstMatch(jsonStr);
+        final priorityMatch = RegExp(
+          r'"priority"\s*:\s*"([^"]+)"',
+        ).firstMatch(jsonStr);
+        final estimateMatch = RegExp(
+          r'"estimate"\s*:\s*(\d+)',
+        ).firstMatch(jsonStr);
+
         return TaskSuggestion(
           title: titleMatch?.group(1) ?? fallbackTitle,
           description: descMatch?.group(1),
           priority: _parsePriority(priorityMatch?.group(1)),
-          estimate: estimateMatch != null ? int.tryParse(estimateMatch.group(1)!) : null,
+          estimate: estimateMatch != null
+              ? int.tryParse(estimateMatch.group(1)!)
+              : null,
         );
       }
-    } catch (e) {
-    }
+    } catch (e) {}
 
     return TaskSuggestion(
       title: fallbackTitle,
-      description: response.length > 100 ? response.substring(0, 100) : response,
+      description: response.length > 100
+          ? response.substring(0, 100)
+          : response,
       priority: 'medium',
       estimate: 60,
     );
@@ -185,33 +194,44 @@ Respond in JSON format with this structure:
 
   List<TaskSuggestion> _parseMultipleTaskSuggestions(String response) {
     final suggestions = <TaskSuggestion>[];
-    
+
     try {
       final taskMatches = RegExp(r'\{"title"[^}]+\}').allMatches(response);
       for (final match in taskMatches) {
         final taskJson = match.group(0)!;
-        final titleMatch = RegExp(r'"title"\s*:\s*"([^"]+)"').firstMatch(taskJson);
-        final priorityMatch = RegExp(r'"priority"\s*:\s*"([^"]+)"').firstMatch(taskJson);
-        final estimateMatch = RegExp(r'"estimate"\s*:\s*(\d+)').firstMatch(taskJson);
-        
+        final titleMatch = RegExp(
+          r'"title"\s*:\s*"([^"]+)"',
+        ).firstMatch(taskJson);
+        final priorityMatch = RegExp(
+          r'"priority"\s*:\s*"([^"]+)"',
+        ).firstMatch(taskJson);
+        final estimateMatch = RegExp(
+          r'"estimate"\s*:\s*(\d+)',
+        ).firstMatch(taskJson);
+
         if (titleMatch != null) {
-          suggestions.add(TaskSuggestion(
-            title: titleMatch.group(1)!,
-            priority: _parsePriority(priorityMatch?.group(1)),
-            estimate: estimateMatch != null ? int.tryParse(estimateMatch.group(1)!) : null,
-          ));
+          suggestions.add(
+            TaskSuggestion(
+              title: titleMatch.group(1)!,
+              priority: _parsePriority(priorityMatch?.group(1)),
+              estimate: estimateMatch != null
+                  ? int.tryParse(estimateMatch.group(1)!)
+                  : null,
+            ),
+          );
         }
       }
-    } catch (e) {
-    }
+    } catch (e) {}
 
     if (suggestions.isEmpty) {
-      suggestions.add(TaskSuggestion(
-        title: 'Task from AI',
-        description: response,
-        priority: 'medium',
-        estimate: 60,
-      ));
+      suggestions.add(
+        TaskSuggestion(
+          title: 'Task from AI',
+          description: response,
+          priority: 'medium',
+          estimate: 60,
+        ),
+      );
     }
 
     return suggestions;
@@ -233,7 +253,7 @@ class TaskSuggestion {
   final int? estimate;
   final List<String>? suggestedSubtasks;
 
-  TaskSuggestion({  
+  TaskSuggestion({
     required this.title,
     this.description,
     required this.priority,
@@ -242,10 +262,10 @@ class TaskSuggestion {
   });
 
   Map<String, dynamic> toJson() => {
-        'title': title,
-        'description': description,
-        'priority': priority,
-        'estimate': estimate,
-        'suggestedSubtasks': suggestedSubtasks,
-      };
+    'title': title,
+    'description': description,
+    'priority': priority,
+    'estimate': estimate,
+    'suggestedSubtasks': suggestedSubtasks,
+  };
 }

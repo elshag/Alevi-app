@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 import '../common/app_text_field.dart';
 
-class MessageInput extends StatefulWidget {
+class MessageInput extends HookWidget {
   final TextEditingController controller;
   final VoidCallback onSend;
   final bool enabled;
@@ -18,29 +19,9 @@ class MessageInput extends StatefulWidget {
   });
 
   @override
-  State<MessageInput> createState() => _MessageInputState();
-}
-
-class _MessageInputState extends State<MessageInput> {
-  @override
-  void initState() {
-    super.initState();
-    widget.controller.addListener(_onTextChanged);
-  }
-
-  @override
-  void dispose() {
-    widget.controller.removeListener(_onTextChanged);
-    super.dispose();
-  }
-
-  void _onTextChanged() {
-    setState(() {});
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final hasText = widget.controller.text.trim().isNotEmpty;
+    useListenable(controller);
+    final hasText = controller.text.trim().isNotEmpty;
     return Container(
       padding: EdgeInsets.fromLTRB(
         Responsive.spacing(context, 24),
@@ -52,43 +33,40 @@ class _MessageInputState extends State<MessageInput> {
         color: AppColors.background,
         border: Border(top: BorderSide(color: AppColors.border, width: 1)),
       ),
-      child: SafeArea(
-        child: Row(
-          children: [
-            Expanded(
-              child: AppTextField(
-                controller: widget.controller,
-                hintText: widget.enabled
-                    ? context.l10n.askMeAnything
-                    : context.l10n.loginToSendMessages,
-                maxLines: null,
-                enabled: widget.enabled,
-                onChanged: (_) => setState(() {}),
-              ),
+      child: Row(
+        children: [
+          Expanded(
+            child: AppTextField(
+              controller: controller,
+              hintText: enabled
+                  ? context.l10n.askMeAnything
+                  : context.l10n.loginToSendMessages,
+              maxLines: null,
+              enabled: enabled,
             ),
-            SizedBox(width: Responsive.spacing(context, 8)),
-            GestureDetector(
-              onTap: (hasText && widget.enabled) ? widget.onSend : null,
-              child: Container(
-                width: Responsive.iconSize(context, 40),
-                height: Responsive.iconSize(context, 40),
-                decoration: BoxDecoration(
-                  color: (hasText && widget.enabled)
-                      ? AppColors.primary
-                      : AppColors.border,
-                  borderRadius: BorderRadius.circular(
-                    Responsive.iconSize(context, 20),
-                  ),
-                ),
-                child: Icon(
-                  CustomIcons.send,
-                  color: Colors.white,
-                  size: Responsive.iconSize(context, 18),
+          ),
+          SizedBox(width: Responsive.spacing(context, 8)),
+          GestureDetector(
+            onTap: (hasText && enabled) ? onSend : null,
+            child: Container(
+              width: Responsive.iconSize(context, 40),
+              height: Responsive.iconSize(context, 40),
+              decoration: BoxDecoration(
+                color: (hasText && enabled)
+                    ? AppColors.primary
+                    : AppColors.border,
+                borderRadius: BorderRadius.circular(
+                  Responsive.iconSize(context, 20),
                 ),
               ),
+              child: Icon(
+                CustomIcons.send,
+                color: Colors.white,
+                size: Responsive.iconSize(context, 18),
+              ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

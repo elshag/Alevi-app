@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../domain/stores/focus_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/navigation_service.dart';
@@ -15,130 +16,117 @@ import '../widgets/focus/timer_info.dart';
 import '../widgets/focus/duration_selector.dart';
 import '../../core/constants/app_routes.dart';
 
-class FocusScreen extends StatefulWidget {
-  final FocusStore focusStore;
-
-  const FocusScreen({super.key, required this.focusStore});
+class FocusScreen extends HookWidget {
+  const FocusScreen({super.key});
 
   @override
-  State<FocusScreen> createState() => _FocusScreenState();
-}
+  Widget build(BuildContext context) {
+    final focusStore = getIt<FocusStore>();
+    final navigationService = getIt<NavigationService>();
+    final pulseScale = useState<double>(1.0);
+    final appLifecycleState = useAppLifecycleState();
 
-class _FocusScreenState extends State<FocusScreen> with WidgetsBindingObserver {
-  Timer? _animationTimer;
-  double _pulseScale = 1.0;
-  final _navigationService = getIt<NavigationService>();
+    void showTimeWarning() {
+      if (!context.mounted) return;
+      HapticFeedback.heavyImpact();
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _startPulseAnimation();
-    widget.focusStore.onTimerComplete = _showReflectionScreen;
-    widget.focusStore.onTimeWarning = _showTimeWarning;
-    // Do NOT call restoreFromPersistence() here — it would overwrite the live
-    // timer when navigating back and reset the countdown. Restore only at app startup (main.dart).
-  }
+      Future.delayed(const Duration(milliseconds: 150), () {
+        if (context.mounted) HapticFeedback.heavyImpact();
+      });
 
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      widget.focusStore.onAppResumed();
+      Future.delayed(const Duration(milliseconds: 300), () {
+        if (context.mounted) HapticFeedback.mediumImpact();
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Row(
+            children: [
+              Icon(
+                Icons.timer_outlined,
+                color: Colors.white,
+                size: Responsive.iconSize(context, 20),
+              ),
+              SizedBox(width: Responsive.spacing(context, 12)),
+              Expanded(
+                child: Text(
+                  context.l10n.timeAboutToExpire,
+                  style: TextStyle(
+                    fontSize: Responsive.fontSize(context, 14),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          backgroundColor: AppColors.priorityHigh,
+          duration: const Duration(seconds: 3),
+          behavior: SnackBarBehavior.floating,
+          margin: EdgeInsets.all(Responsive.spacing(context, 16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              Responsive.borderRadius(context, 12),
+            ),
+          ),
+        ),
+      );
     }
-  }
 
-  void _startPulseAnimation() {
-    _animationTimer = Timer.periodic(const Duration(milliseconds: 50), (timer) {
-      if (mounted && widget.focusStore.isRunning) {
-        setState(() {
-          _pulseScale =
+    void showIntentionScreen() {
+      navigationService.push(AppRoutes.focusIntention);
+    }
+
+    void showReflectionScreen() {
+      if (!context.mounted || focusStore.focusIntention == null) return;
+
+      final intention = focusStore.focusIntention!;
+      final uri = Uri(
+        path: AppRoutes.focusReflection,
+        queryParameters: {'intention': intention},
+      );
+      navigationService.push(uri.toString());
+    }
+
+    useEffect(() {
+      focusStore.onTimerComplete = showReflectionScreen;
+      focusStore.onTimeWarning = showTimeWarning;
+
+      return () {
+        focusStore.onTimerComplete = null;
+        focusStore.onTimeWarning = null;
+      };
+    }, [focusStore]);
+
+    useEffect(() {
+      if (appLifecycleState == AppLifecycleState.resumed) {
+        focusStore.onAppResumed();
+      }
+      return null;
+    }, [appLifecycleState, focusStore]);
+
+    useEffect(() {
+      final timer = Timer.periodic(const Duration(milliseconds: 50), (timer) {
+        if (!context.mounted) {
+          timer.cancel();
+          return;
+        }
+
+        if (focusStore.isRunning) {
+          pulseScale.value =
               1.0 +
               (0.05 *
                   (timer.tick % 40 < 20
                       ? timer.tick % 40
                       : 40 - (timer.tick % 40)) /
                   20);
-        });
-      } else {
-        setState(() {
-          _pulseScale = 1.0;
-        });
-      }
-    });
-  }
+        } else {
+          pulseScale.value = 1.0;
+        }
+      });
 
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    _animationTimer?.cancel();
-    widget.focusStore.onTimerComplete = null;
-    widget.focusStore.onTimeWarning = null;
-    super.dispose();
-  }
+      return timer.cancel;
+    }, [focusStore]);
 
-  void _showTimeWarning() {
-    if (!mounted) return;
-    HapticFeedback.heavyImpact();
-
-    Future.delayed(const Duration(milliseconds: 150), () {
-      if (mounted) HapticFeedback.heavyImpact();
-    });
-
-    Future.delayed(const Duration(milliseconds: 300), () {
-      if (mounted) HapticFeedback.mediumImpact();
-    });
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Row(
-          children: [
-            Icon(
-              Icons.timer_outlined,
-              color: Colors.white,
-              size: Responsive.iconSize(context, 20),
-            ),
-            SizedBox(width: Responsive.spacing(context, 12)),
-            Expanded(
-              child: Text(
-                context.l10n.timeAboutToExpire,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 14),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
-        backgroundColor: AppColors.priorityHigh,
-        duration: const Duration(seconds: 3),
-        behavior: SnackBarBehavior.floating,
-        margin: EdgeInsets.all(Responsive.spacing(context, 16)),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(
-            Responsive.borderRadius(context, 12),
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _showIntentionScreen() {
-    _navigationService.push(AppRoutes.focusIntention);
-  }
-
-  void _showReflectionScreen() {
-    if (!mounted || widget.focusStore.focusIntention == null) return;
-
-    final intention = widget.focusStore.focusIntention!;
-    final uri = Uri(
-      path: AppRoutes.focusReflection,
-      queryParameters: {'intention': intention},
-    );
-    _navigationService.push(uri.toString());
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -146,24 +134,24 @@ class _FocusScreenState extends State<FocusScreen> with WidgetsBindingObserver {
           children: [
             ScreenHeader(
               title: context.l10n.focusMode,
-              onClose: () => _navigationService.pop(),
+              onClose: () => navigationService.pop(),
             ),
             Expanded(
               child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    ModeSelector(focusStore: widget.focusStore),
+                    ModeSelector(focusStore: focusStore),
                     TimerDisplay(
-                      focusStore: widget.focusStore,
-                      pulseScale: _pulseScale,
+                      focusStore: focusStore,
+                      pulseScale: pulseScale.value,
                     ),
                     SizedBox(height: Responsive.spacing(context, 24)),
-                    DurationSelector(focusStore: widget.focusStore),
+                    DurationSelector(focusStore: focusStore),
                     SizedBox(height: Responsive.spacing(context, 36)),
                     TimerControls(
-                      focusStore: widget.focusStore,
-                      onStartFocus: _showIntentionScreen,
+                      focusStore: focusStore,
+                      onStartFocus: showIntentionScreen,
                     ),
                   ],
                 ),
@@ -176,7 +164,7 @@ class _FocusScreenState extends State<FocusScreen> with WidgetsBindingObserver {
                 Responsive.spacing(context, 24),
                 Responsive.spacing(context, 24),
               ),
-              child: SafeArea(child: TimerInfo(focusStore: widget.focusStore)),
+              child: TimerInfo(focusStore: focusStore),
             ),
           ],
         ),

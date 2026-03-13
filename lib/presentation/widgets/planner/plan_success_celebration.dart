@@ -1,12 +1,13 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
-class PlanSuccessCelebration extends StatefulWidget {
+class PlanSuccessCelebration extends HookWidget {
   final int tasksPlanned;
   final VoidCallback onDismiss;
 
@@ -17,90 +18,60 @@ class PlanSuccessCelebration extends StatefulWidget {
   });
 
   @override
-  State<PlanSuccessCelebration> createState() => _PlanSuccessCelebrationState();
-}
-
-class _PlanSuccessCelebrationState extends State<PlanSuccessCelebration>
-    with TickerProviderStateMixin {
-  late AnimationController _scaleController;
-  late AnimationController _fadeController;
-  late AnimationController _confettiController;
-  late Animation<double> _scaleAnimation;
-  late Animation<double> _fadeAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _scaleController = AnimationController(
-      duration: const Duration(milliseconds: 600),
-      vsync: this,
-    );
-
-    _fadeController = AnimationController(
-      duration: const Duration(milliseconds: 400),
-      vsync: this,
-    );
-
-    _confettiController = AnimationController(
-      duration: const Duration(milliseconds: 4000),
-      vsync: this,
-    );
-
-    _scaleAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _scaleController,
-        curve: Curves.elasticOut,
-      ),
-    );
-
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _fadeController,
-        curve: Curves.easeIn,
-      ),
-    );
-
-    _startAnimations();
-  }
-
-  void _startAnimations() {
-    _fadeController.forward();
-    _scaleController.forward();
-    _confettiController.repeat();
-
-    Future.delayed(const Duration(milliseconds: 3500), () {
-      if (mounted) {
-        _fadeController.reverse();
-        Future.delayed(const Duration(milliseconds: 400), () {
-          if (mounted) {
-            widget.onDismiss();
-          }
-        });
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _scaleController.dispose();
-    _fadeController.dispose();
-    _confettiController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final scaleController = useAnimationController(
+      duration: const Duration(milliseconds: 600),
+    );
+    final fadeController = useAnimationController(
+      duration: const Duration(milliseconds: 400),
+    );
+    final confettiController = useAnimationController(
+      duration: const Duration(milliseconds: 4000),
+    );
+
+    final scaleAnimation = useMemoized(
+      () => Tween<double>(begin: 0.0, end: 1.0).animate(
+        CurvedAnimation(parent: scaleController, curve: Curves.elasticOut),
+      ),
+      [scaleController],
+    );
+
+    final fadeAnimation = useMemoized(
+      () => Tween<double>(
+        begin: 0.0,
+        end: 1.0,
+      ).animate(CurvedAnimation(parent: fadeController, curve: Curves.easeIn)),
+      [fadeController],
+    );
+
+    useEffect(() {
+      fadeController.forward();
+      scaleController.forward();
+      confettiController.repeat();
+
+      Future.delayed(const Duration(milliseconds: 3500), () async {
+        fadeController.reverse();
+        await Future.delayed(const Duration(milliseconds: 400));
+        onDismiss();
+      });
+
+      return () {
+        fadeController.stop();
+        scaleController.stop();
+        confettiController.stop();
+      };
+    }, [fadeController, scaleController, confettiController, onDismiss]);
+
     return FadeTransition(
-      opacity: _fadeAnimation,
+      opacity: fadeAnimation,
       child: Material(
         color: Colors.black.withOpacity(0.5),
         child: Stack(
           children: [
-            _ConfettiAnimation(controller: _confettiController),
+            _ConfettiAnimation(controller: confettiController),
             Center(
               child: ScaleTransition(
-                scale: _scaleAnimation,
+                scale: scaleAnimation,
                 child: Container(
                   constraints: BoxConstraints(
                     maxWidth: Responsive.spacing(context, 320),
@@ -153,7 +124,7 @@ class _PlanSuccessCelebrationState extends State<PlanSuccessCelebration>
                       ),
                       SizedBox(height: Responsive.spacing(context, 12)),
                       Text(
-                        'AI organized ${widget.tasksPlanned} task${widget.tasksPlanned == 1 ? '' : 's'} for you',
+                        'AI organized $tasksPlanned task${tasksPlanned == 1 ? '' : 's'} for you',
                         style: context.responsiveTextStyle(
                           fontSize: 16,
                           color: AppColors.textSecondary,
@@ -242,11 +213,7 @@ class _ConfettiPainter extends CustomPainter {
           paint,
         );
       } else if (shapeType == 1) {
-        canvas.drawCircle(
-          Offset(x, offsetY),
-          sizeConfetti / 2,
-          paint,
-        );
+        canvas.drawCircle(Offset(x, offsetY), sizeConfetti / 2, paint);
       } else {
         final path = Path();
         path.moveTo(x, offsetY - sizeConfetti / 2);
@@ -262,4 +229,3 @@ class _ConfettiPainter extends CustomPainter {
   @override
   bool shouldRepaint(_ConfettiPainter oldDelegate) => true;
 }
-

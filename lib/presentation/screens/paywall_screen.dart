@@ -78,136 +78,135 @@ class PaywallScreen extends HookWidget {
           // Floating particles effect
           _FloatingParticles(controller: _backgroundAnimationController),
           // Main content
-          SafeArea(
-            child: AnimatedBuilder(
-              animation: _fadeAnimation,
-              builder: (context, child) {
-                return Opacity(
-                  opacity: _fadeAnimation.value.clamp(0.0, 1.0),
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: Stack(
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(
-                                top: Responsive.spacing(context, 16),
-                                left: Responsive.spacing(context, 16),
-                                right: Responsive.spacing(context, 16),
+          AnimatedBuilder(
+            animation: _fadeAnimation,
+            builder: (context, child) {
+              return Opacity(
+                opacity: _fadeAnimation.value.clamp(0.0, 1.0),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Stack(
+                        children: [
+                          Container(
+                            margin: EdgeInsets.only(
+                              top: Responsive.spacing(context, 16),
+                              left: Responsive.spacing(context, 16),
+                              right: Responsive.spacing(context, 16),
+                            ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                Responsive.borderRadius(context, 24),
                               ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(
-                                  Responsive.borderRadius(context, 24),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.15,
+                                  ),
+                                  blurRadius: 30,
+                                  offset: const Offset(0, 8),
+                                  spreadRadius: 0,
                                 ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.primary.withValues(alpha: 0.15),
-                                    blurRadius: 30,
-                                    offset: const Offset(0, 8),
-                                    spreadRadius: 0,
+                              ],
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(
+                                Responsive.borderRadius(context, 24),
+                              ),
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                        colors: [
+                                          Colors.white.withValues(alpha: 0.9),
+                                          AppColors.lightBlue.withValues(
+                                            alpha: 0.6,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  // PageView content
+                                  PageView(
+                                    controller: _pageController,
+                                    physics: const BouncingScrollPhysics(),
+                                    onPageChanged: (index) {
+                                      _currentPage.value = index;
+                                    },
+                                    children: [
+                                      _ValuePropositionPage(
+                                        pulseAnimation: _pulseAnimation,
+                                      ),
+                                      _FeaturesPreviewPage(),
+                                      _TransformationPage(),
+                                    ],
                                   ),
                                 ],
                               ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(
-                                  Responsive.borderRadius(context, 24),
-                                ),
-                                child: Stack(
-                                  children: [
-                                    Container(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topLeft,
-                                          end: Alignment.bottomRight,
-                                          colors: [
-                                            Colors.white.withValues(alpha: 0.9),
-                                            AppColors.lightBlue.withValues(alpha: 0.6),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    // PageView content
-                                    PageView(
-                                      controller: _pageController,
-                                      physics: const BouncingScrollPhysics(),
-                                      onPageChanged: (index) {
-                                        _currentPage.value = index;
-                                      },
-                                      children: [
-                                        _ValuePropositionPage(
-                                          pulseAnimation: _pulseAnimation,
-                                        ),
-                                        _FeaturesPreviewPage(),
-                                        _TransformationPage(),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
                             ),
-                            Positioned(
-                              top: Responsive.spacing(context, 24),
-                              right: Responsive.spacing(context, 24),
-                              child: custom.CloseButton(
-                                onTap: () => Navigator.of(context).pop(),
-                              ),
-                            ),
-                            Positioned(
-                              bottom: Responsive.spacing(context, 16),
-                              left: 0,
-                              right: 0,
-                              child: Center(
-                                child: _EnhancedPageIndicator(
-                                  currentPage: _currentPage.value,
-                                  totalPages: 3,
-                                  onPageTap: (index) {
-                                    _pageController.animateToPage(
-                                      index,
-                                      duration: const Duration(milliseconds: 400),
-                                      curve: Curves.easeInOutCubic,
-                                    );
-                                  },
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        padding: Responsive.horizontalPadding(context),
-                        decoration: BoxDecoration(
-                          color: AppColors.background,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.05),
-                              blurRadius: 10,
-                              offset: const Offset(0, -2),
-                            ),
-                          ],
-                        ),
-                        child: SafeArea(
-                          top: false,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SizedBox(height: Responsive.spacing(context, 12)),
-                              _SocialProofBanner(),
-                              SizedBox(height: Responsive.spacing(context, 16)),
-                              _PricingSection(subscriptionStore: subscriptionStore),
-                              SizedBox(height: Responsive.spacing(context, 12)),
-                              _TrialInfo(),
-                              SizedBox(height: Responsive.spacing(context, 16)),
-                              _TrustIndicators(),
-                              SizedBox(height: Responsive.spacing(context, 16)),
-                            ],
                           ),
-                        ),
+                          Positioned(
+                            top: Responsive.spacing(context, 24),
+                            right: Responsive.spacing(context, 24),
+                            child: custom.CloseButton(
+                              onTap: () => Navigator.of(context).pop(),
+                            ),
+                          ),
+                          Positioned(
+                            bottom: Responsive.spacing(context, 16),
+                            left: 0,
+                            right: 0,
+                            child: Center(
+                              child: _EnhancedPageIndicator(
+                                currentPage: _currentPage.value,
+                                totalPages: 3,
+                                onPageTap: (index) {
+                                  _pageController.animateToPage(
+                                    index,
+                                    duration: const Duration(milliseconds: 400),
+                                    curve: Curves.easeInOutCubic,
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                );
-              },
-            ),
+                    ),
+                    Container(
+                      padding: Responsive.horizontalPadding(context),
+                      decoration: BoxDecoration(
+                        color: AppColors.background,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.05),
+                            blurRadius: 10,
+                            offset: const Offset(0, -2),
+                          ),
+                        ],
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(height: Responsive.spacing(context, 12)),
+                          _SocialProofBanner(),
+                          SizedBox(height: Responsive.spacing(context, 16)),
+                          _PricingSection(subscriptionStore: subscriptionStore),
+                          SizedBox(height: Responsive.spacing(context, 12)),
+                          _TrialInfo(),
+                          SizedBox(height: Responsive.spacing(context, 16)),
+                          _TrustIndicators(),
+                          SizedBox(height: Responsive.spacing(context, 16)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -397,57 +396,40 @@ class _ValuePropositionPage extends StatelessWidget {
 }
 
 // Animated Benefits Grid
-class _AnimatedBenefitsGrid extends StatefulWidget {
+class _AnimatedBenefitsGrid extends HookWidget {
   @override
-  State<_AnimatedBenefitsGrid> createState() => _AnimatedBenefitsGridState();
-}
-
-class _AnimatedBenefitsGridState extends State<_AnimatedBenefitsGrid>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late List<Animation<double>> _animations;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
+  Widget build(BuildContext context) {
+    final controller = useAnimationController(
       duration: const Duration(milliseconds: 1200),
     );
 
-    _animations = List.generate(
-      3,
-      (index) => Tween<double>(
-        begin: 0.0,
-        end: 1.0,
-      ).animate(
-        CurvedAnimation(
-          parent: _controller,
-          curve: Interval(
-            (index * 0.2).clamp(0.0, 1.0),
-            (0.6 + (index * 0.2)).clamp(0.0, 1.0),
-            curve: Curves.easeOutBack,
+    final animations = useMemoized(
+      () => List.generate(
+        3,
+        (index) => Tween<double>(begin: 0.0, end: 1.0).animate(
+          CurvedAnimation(
+            parent: controller,
+            curve: Interval(
+              (index * 0.2).clamp(0.0, 1.0),
+              (0.6 + (index * 0.2)).clamp(0.0, 1.0),
+              curve: Curves.easeOutBack,
+            ),
           ),
         ),
       ),
+      [controller],
     );
 
-    _controller.forward();
-  }
+    useEffect(() {
+      controller.forward();
+      return null;
+    }, [controller]);
 
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return Row(
       children: [
         Expanded(
           child: _AnimatedBenefitCard(
-            animation: _animations[0],
+            animation: animations[0],
             emoji: '🧠',
             title: 'AI Planning',
             description: 'Smart automation',
@@ -456,7 +438,7 @@ class _AnimatedBenefitsGridState extends State<_AnimatedBenefitsGrid>
         SizedBox(width: Responsive.spacing(context, 10)),
         Expanded(
           child: _AnimatedBenefitCard(
-            animation: _animations[1],
+            animation: animations[1],
             emoji: '⏱',
             title: 'Priorities',
             description: 'Focus on what matters',
@@ -465,7 +447,7 @@ class _AnimatedBenefitsGridState extends State<_AnimatedBenefitsGrid>
         SizedBox(width: Responsive.spacing(context, 10)),
         Expanded(
           child: _AnimatedBenefitCard(
-            animation: _animations[2],
+            animation: animations[2],
             emoji: '📊',
             title: 'Progress',
             description: 'Track your growth',
@@ -617,9 +599,7 @@ class _FeaturesPreviewPage extends StatelessWidget {
             ],
           ),
           SizedBox(height: Responsive.spacing(context, 20)),
-          Expanded(
-            child: const VisualPreviewSection(),
-          ),
+          Expanded(child: const VisualPreviewSection()),
         ],
       ),
     );
@@ -670,9 +650,7 @@ class _TransformationPage extends StatelessWidget {
             ],
           ),
           SizedBox(height: Responsive.spacing(context, 20)),
-          Expanded(
-            child: _TransformationTimeline(),
-          ),
+          Expanded(child: _TransformationTimeline()),
         ],
       ),
     );
@@ -688,10 +666,7 @@ class _TransformationTimeline extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Colors.white,
-            AppColors.lightBlue.withValues(alpha: 0.4),
-          ],
+          colors: [Colors.white, AppColors.lightBlue.withValues(alpha: 0.4)],
         ),
         borderRadius: BorderRadius.circular(
           Responsive.borderRadius(context, 20),
@@ -755,7 +730,11 @@ class _TransformationStep extends StatelessWidget {
               Responsive.borderRadius(context, 12),
             ),
           ),
-          child: Icon(icon, color: color, size: Responsive.iconSize(context, 20)),
+          child: Icon(
+            icon,
+            color: color,
+            size: Responsive.iconSize(context, 20),
+          ),
         ),
         SizedBox(width: Responsive.spacing(context, 12)),
         Expanded(
@@ -885,9 +864,7 @@ class _SocialProofBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: Responsive.spacing(context, 16),
-      ),
+      margin: EdgeInsets.symmetric(horizontal: Responsive.spacing(context, 16)),
       padding: EdgeInsets.symmetric(
         horizontal: Responsive.spacing(context, 16),
         vertical: Responsive.spacing(context, 12),
@@ -954,9 +931,7 @@ class _PricingSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.only(
-              bottom: Responsive.spacing(context, 20),
-            ),
+            padding: EdgeInsets.only(bottom: Responsive.spacing(context, 20)),
             child: Row(
               children: [
                 Container(
@@ -1052,7 +1027,7 @@ class _PricingSection extends StatelessWidget {
 }
 
 // Enhanced Pricing Card
-class _EnhancedPricingCard extends StatefulWidget {
+class _EnhancedPricingCard extends HookWidget {
   final String title;
   final String price;
   final String period;
@@ -1074,49 +1049,30 @@ class _EnhancedPricingCard extends StatefulWidget {
   });
 
   @override
-  State<_EnhancedPricingCard> createState() => _EnhancedPricingCardState();
-}
-
-class _EnhancedPricingCardState extends State<_EnhancedPricingCard>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
+  Widget build(BuildContext context) {
+    final controller = useAnimationController(
       duration: const Duration(milliseconds: 150),
     );
-  }
 
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return GestureDetector(
       onTapDown: (_) {
-        _controller.forward();
+        controller.forward();
       },
       onTapUp: (_) {
-        _controller.reverse();
-        widget.onTap();
+        controller.reverse();
+        onTap();
       },
       onTapCancel: () {
-        _controller.reverse();
+        controller.reverse();
       },
       child: AnimatedBuilder(
-        animation: _controller,
+        animation: controller,
         builder: (context, child) {
           return Transform.scale(
-            scale: 1.0 - (_controller.value * 0.02),
+            scale: 1.0 - (controller.value * 0.02),
             child: Container(
               decoration: BoxDecoration(
-                gradient: widget.isRecommended
+                gradient: isRecommended
                     ? LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
@@ -1126,30 +1082,28 @@ class _EnhancedPricingCardState extends State<_EnhancedPricingCard>
                         ],
                       )
                     : null,
-                color: widget.isRecommended ? null : Colors.white,
+                color: isRecommended ? null : Colors.white,
                 borderRadius: BorderRadius.circular(
                   Responsive.borderRadius(context, 20),
                 ),
                 border: Border.all(
-                  color: widget.isRecommended
-                      ? AppColors.primary
-                      : AppColors.border,
-                  width: widget.isRecommended ? 2.5 : 1.5,
+                  color: isRecommended ? AppColors.primary : AppColors.border,
+                  width: isRecommended ? 2.5 : 1.5,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: widget.isRecommended
+                    color: isRecommended
                         ? AppColors.primary.withValues(alpha: 0.3)
                         : AppColors.primary.withValues(alpha: 0.1),
-                    blurRadius: widget.isRecommended ? 20 : 10,
-                    offset: Offset(0, widget.isRecommended ? 8 : 4),
+                    blurRadius: isRecommended ? 20 : 10,
+                    offset: Offset(0, isRecommended ? 8 : 4),
                     spreadRadius: 0,
                   ),
                 ],
               ),
               child: Stack(
                 children: [
-                  if (widget.badge != null && widget.isRecommended)
+                  if (badge != null && isRecommended)
                     Positioned(
                       top: -8,
                       right: 20,
@@ -1170,14 +1124,16 @@ class _EnhancedPricingCardState extends State<_EnhancedPricingCard>
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.priorityMedium.withValues(alpha: 0.4),
+                              color: AppColors.priorityMedium.withValues(
+                                alpha: 0.4,
+                              ),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
                           ],
                         ),
                         child: Text(
-                          widget.badge!,
+                          badge!,
                           style: TextStyle(
                             fontSize: Responsive.fontSize(context, 11),
                             fontWeight: FontWeight.w700,
@@ -1198,39 +1154,54 @@ class _EnhancedPricingCardState extends State<_EnhancedPricingCard>
                               Row(
                                 children: [
                                   Text(
-                                    widget.title,
+                                    title,
                                     style: TextStyle(
-                                      fontSize: Responsive.fontSize(context, 20),
+                                      fontSize: Responsive.fontSize(
+                                        context,
+                                        20,
+                                      ),
                                       fontWeight: FontWeight.w800,
-                                      color: widget.isRecommended
+                                      color: isRecommended
                                           ? Colors.white
                                           : AppColors.textPrimary,
                                     ),
                                   ),
-                                  if (widget.savings != null) ...[
+                                  if (savings != null) ...[
                                     SizedBox(
-                                        width: Responsive.spacing(context, 10)),
+                                      width: Responsive.spacing(context, 10),
+                                    ),
                                     Container(
                                       padding: EdgeInsets.symmetric(
-                                        horizontal: Responsive.spacing(context, 10),
-                                        vertical: Responsive.spacing(context, 6),
+                                        horizontal: Responsive.spacing(
+                                          context,
+                                          10,
+                                        ),
+                                        vertical: Responsive.spacing(
+                                          context,
+                                          6,
+                                        ),
                                       ),
                                       decoration: BoxDecoration(
-                                        color: widget.isRecommended
-                                            ? Colors.white.withValues(alpha: 0.25)
-                                            : AppColors.priorityLow
-                                                .withValues(alpha: 0.15),
+                                        color: isRecommended
+                                            ? Colors.white.withValues(
+                                                alpha: 0.25,
+                                              )
+                                            : AppColors.priorityLow.withValues(
+                                                alpha: 0.15,
+                                              ),
                                         borderRadius: BorderRadius.circular(
                                           Responsive.borderRadius(context, 10),
                                         ),
                                       ),
                                       child: Text(
-                                        widget.savings!,
+                                        savings!,
                                         style: TextStyle(
-                                          fontSize:
-                                              Responsive.fontSize(context, 12),
+                                          fontSize: Responsive.fontSize(
+                                            context,
+                                            12,
+                                          ),
                                           fontWeight: FontWeight.w700,
-                                          color: widget.isRecommended
+                                          color: isRecommended
                                               ? Colors.white
                                               : AppColors.priorityLow,
                                         ),
@@ -1244,14 +1215,17 @@ class _EnhancedPricingCardState extends State<_EnhancedPricingCard>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    widget.price,
+                                    price,
                                     style: TextStyle(
-                                      fontSize: Responsive.fontSize(context, 32),
+                                      fontSize: Responsive.fontSize(
+                                        context,
+                                        32,
+                                      ),
                                       fontWeight: FontWeight.w900,
-                                      color: widget.isRecommended
+                                      color: isRecommended
                                           ? Colors.white
                                           : AppColors.textPrimary,
-                                      ),
+                                    ),
                                   ),
                                   Padding(
                                     padding: EdgeInsets.only(
@@ -1259,12 +1233,17 @@ class _EnhancedPricingCardState extends State<_EnhancedPricingCard>
                                       left: Responsive.spacing(context, 4),
                                     ),
                                     child: Text(
-                                      widget.period,
+                                      period,
                                       style: TextStyle(
-                                        fontSize: Responsive.fontSize(context, 15),
+                                        fontSize: Responsive.fontSize(
+                                          context,
+                                          15,
+                                        ),
                                         fontWeight: FontWeight.w500,
-                                        color: widget.isRecommended
-                                            ? Colors.white.withValues(alpha: 0.9)
+                                        color: isRecommended
+                                            ? Colors.white.withValues(
+                                                alpha: 0.9,
+                                              )
                                             : AppColors.textSecondary,
                                       ),
                                     ),
@@ -1275,7 +1254,7 @@ class _EnhancedPricingCardState extends State<_EnhancedPricingCard>
                           ),
                         ),
                         SizedBox(width: Responsive.spacing(context, 16)),
-                        widget.isLoading
+                        isLoading
                             ? SizedBox(
                                 width: Responsive.iconSize(context, 24),
                                 height: Responsive.iconSize(context, 24),
@@ -1291,14 +1270,16 @@ class _EnhancedPricingCardState extends State<_EnhancedPricingCard>
                                   Responsive.spacing(context, 12),
                                 ),
                                 decoration: BoxDecoration(
-                                  color: widget.isRecommended
+                                  color: isRecommended
                                       ? Colors.white.withValues(alpha: 0.2)
-                                      : AppColors.primary.withValues(alpha: 0.1),
+                                      : AppColors.primary.withValues(
+                                          alpha: 0.1,
+                                        ),
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
                                   Icons.arrow_forward_ios,
-                                  color: widget.isRecommended
+                                  color: isRecommended
                                       ? Colors.white
                                       : AppColors.primary,
                                   size: Responsive.iconSize(context, 20),
@@ -1415,26 +1396,14 @@ class _TrustIndicators extends StatelessWidget {
         borderRadius: BorderRadius.circular(
           Responsive.borderRadius(context, 20),
         ),
-        border: Border.all(
-          color: AppColors.border,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _TrustItem(
-            icon: Icons.lock,
-            text: 'Secure',
-          ),
-          _TrustItem(
-            icon: Icons.refresh,
-            text: 'Cancel Anytime',
-          ),
-          _TrustItem(
-            icon: Icons.support_agent,
-            text: '24/7 Support',
-          ),
+          _TrustItem(icon: Icons.lock, text: 'Secure'),
+          _TrustItem(icon: Icons.refresh, text: 'Cancel Anytime'),
+          _TrustItem(icon: Icons.support_agent, text: '24/7 Support'),
         ],
       ),
     );
@@ -1445,10 +1414,7 @@ class _TrustItem extends StatelessWidget {
   final IconData icon;
   final String text;
 
-  const _TrustItem({
-    required this.icon,
-    required this.text,
-  });
+  const _TrustItem({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {

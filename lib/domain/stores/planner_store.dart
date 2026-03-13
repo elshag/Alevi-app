@@ -3,7 +3,10 @@ import 'package:injectable/injectable.dart';
 import '../entities/schedule_item.dart';
 import '../entities/task.dart';
 import '../entities/task_status.dart';
-import 'task_store.dart';
+import '../entities/draft_plan.dart';
+import '../stores/auth_store.dart';
+import '../stores/task_store.dart';
+import '../../core/services/ai_planning_service.dart';
 
 part 'planner_store.g.dart';
 
@@ -34,10 +37,13 @@ abstract class _PlannerStore with Store {
   DateTime? rangeEnd;
 
   @observable
-  ObservableList<SchedulePeriod> schedule = ObservableList<SchedulePeriod>.of([]);
+  ObservableList<SchedulePeriod> schedule = ObservableList<SchedulePeriod>.of(
+    [],
+  );
 
   @observable
-  ObservableMap<DateTime, ObservableList<SchedulePeriod>> plannedByDate = ObservableMap<DateTime, ObservableList<SchedulePeriod>>.of({});
+  ObservableMap<DateTime, ObservableList<SchedulePeriod>> plannedByDate =
+      ObservableMap<DateTime, ObservableList<SchedulePeriod>>.of({});
 
   @observable
   bool isLoading = false;
@@ -112,38 +118,44 @@ abstract class _PlannerStore with Store {
 
   void _updateSingleDaySchedule() {
     final todayTasks = _taskStore.todayTasks;
-    
+
     final morningTasks = todayTasks
         .where((t) => t.plannedBlock == PlannedBlock.morning)
-        .map((t) => ScheduleTask(
-              title: t.title,
-              time: _formatTime(t.startTime),
-              duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
-              taskId: t.id,
-              task: t,
-            ))
+        .map(
+          (t) => ScheduleTask(
+            title: t.title,
+            time: _formatTime(t.startTime),
+            duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+            taskId: t.id,
+            task: t,
+          ),
+        )
         .toList();
 
     final afternoonTasks = todayTasks
         .where((t) => t.plannedBlock == PlannedBlock.afternoon)
-        .map((t) => ScheduleTask(
-              title: t.title,
-              time: _formatTime(t.startTime),
-              duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
-              taskId: t.id,
-              task: t,
-            ))
+        .map(
+          (t) => ScheduleTask(
+            title: t.title,
+            time: _formatTime(t.startTime),
+            duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+            taskId: t.id,
+            task: t,
+          ),
+        )
         .toList();
 
     final eveningTasks = todayTasks
         .where((t) => t.plannedBlock == PlannedBlock.evening)
-        .map((t) => ScheduleTask(
-              title: t.title,
-              time: _formatTime(t.startTime),
-              duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
-              taskId: t.id,
-              task: t,
-            ))
+        .map(
+          (t) => ScheduleTask(
+            title: t.title,
+            time: _formatTime(t.startTime),
+            duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+            taskId: t.id,
+            task: t,
+          ),
+        )
         .toList();
 
     schedule = ObservableList<SchedulePeriod>.of([
@@ -173,42 +185,66 @@ abstract class _PlannerStore with Store {
 
   void _updateMultiDaySchedule() {
     final newPlannedByDate = <DateTime, ObservableList<SchedulePeriod>>{};
-    
+
     for (final date in selectedRangeDays) {
       final dateKey = DateTime(date.year, date.month, date.day);
       final tasksForDate = _getTasksForDate(date);
-      
+
       final morningTasks = tasksForDate
-          .where((t) => t.plannedBlock == PlannedBlock.morning && t.status != TaskStatus.completed)
-          .map((t) => ScheduleTask(
-                title: t.title,
-                time: _formatTime(t.startTime),
-                duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
-                taskId: t.id,
-                task: t,
-              ))
+          .where(
+            (t) =>
+                t.plannedBlock == PlannedBlock.morning &&
+                t.status != TaskStatus.completed,
+          )
+          .map(
+            (t) => ScheduleTask(
+              title: t.title,
+              time: _formatTime(t.startTime),
+              duration: t.estimate != null
+                  ? '${t.estimate} min'
+                  : 'No estimate',
+              taskId: t.id,
+              task: t,
+            ),
+          )
           .toList();
 
       final afternoonTasks = tasksForDate
-          .where((t) => t.plannedBlock == PlannedBlock.afternoon && t.status != TaskStatus.completed)
-          .map((t) => ScheduleTask(
-                title: t.title,
-                time: _formatTime(t.startTime),
-                duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
-                taskId: t.id,
-                task: t,
-              ))
+          .where(
+            (t) =>
+                t.plannedBlock == PlannedBlock.afternoon &&
+                t.status != TaskStatus.completed,
+          )
+          .map(
+            (t) => ScheduleTask(
+              title: t.title,
+              time: _formatTime(t.startTime),
+              duration: t.estimate != null
+                  ? '${t.estimate} min'
+                  : 'No estimate',
+              taskId: t.id,
+              task: t,
+            ),
+          )
           .toList();
 
       final eveningTasks = tasksForDate
-          .where((t) => t.plannedBlock == PlannedBlock.evening && t.status != TaskStatus.completed)
-          .map((t) => ScheduleTask(
-                title: t.title,
-                time: _formatTime(t.startTime),
-                duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
-                taskId: t.id,
-                task: t,
-              ))
+          .where(
+            (t) =>
+                t.plannedBlock == PlannedBlock.evening &&
+                t.status != TaskStatus.completed,
+          )
+          .map(
+            (t) => ScheduleTask(
+              title: t.title,
+              time: _formatTime(t.startTime),
+              duration: t.estimate != null
+                  ? '${t.estimate} min'
+                  : 'No estimate',
+              taskId: t.id,
+              task: t,
+            ),
+          )
           .toList();
 
       newPlannedByDate[dateKey] = ObservableList<SchedulePeriod>.of([
@@ -235,27 +271,42 @@ abstract class _PlannerStore with Store {
         ),
       ]);
     }
-    
-    plannedByDate = ObservableMap<DateTime, ObservableList<SchedulePeriod>>.of(newPlannedByDate);
-    
+
+    plannedByDate = ObservableMap<DateTime, ObservableList<SchedulePeriod>>.of(
+      newPlannedByDate,
+    );
+
     if (selectedRangeDays.isNotEmpty) {
       final firstDay = selectedRangeDays.first;
       final firstDayKey = DateTime(firstDay.year, firstDay.month, firstDay.day);
-      schedule = plannedByDate[firstDayKey] ?? ObservableList<SchedulePeriod>.of([]);
+      schedule =
+          plannedByDate[firstDayKey] ?? ObservableList<SchedulePeriod>.of([]);
     }
   }
 
   List<Task> _getTasksForDate(DateTime date) {
     final allTasks = _taskStore.tasks;
     final dateKey = DateTime(date.year, date.month, date.day);
-    
+
     if (plannedByDate.containsKey(dateKey)) {
       final periods = plannedByDate[dateKey]!;
-      final taskIds = periods.expand((p) => p.tasks.map((t) => t.taskId)).whereType<String>().toSet();
+      final taskIds = periods
+          .expand((p) => p.tasks.map((t) => t.taskId))
+          .whereType<String>()
+          .toSet();
       return allTasks.where((t) => taskIds.contains(t.id)).toList();
     }
-    
-    return allTasks;
+
+    return allTasks.where((task) {
+      if (task.plannedForDate == null) return false;
+      final plannedDate = DateTime(
+        task.plannedForDate!.year,
+        task.plannedForDate!.month,
+        task.plannedForDate!.day,
+      );
+      if (plannedDate != dateKey) return false;
+      return task.status == TaskStatus.planned && task.plannedBlock != null;
+    }).toList();
   }
 
   String _formatTime(DateTime? time) {
@@ -268,46 +319,58 @@ abstract class _PlannerStore with Store {
   }
 
   @action
-  void setPlannedTasksForDate(DateTime date, Map<String, PlannedBlock> taskBlocks) {
+  void setPlannedTasksForDate(
+    DateTime date,
+    Map<String, PlannedBlock> taskBlocks,
+  ) {
     final dateKey = DateTime(date.year, date.month, date.day);
     final tasksForDate = <Task>[];
-    
+
     for (final entry in taskBlocks.entries) {
-      final task = _taskStore.tasks.firstWhere((t) => t.id == entry.key, orElse: () => throw Exception('Task not found'));
+      final task = _taskStore.tasks.firstWhere(
+        (t) => t.id == entry.key,
+        orElse: () => throw Exception('Task not found'),
+      );
       tasksForDate.add(task);
     }
-    
+
     final morningTasks = tasksForDate
         .where((t) => taskBlocks[t.id] == PlannedBlock.morning)
-        .map((t) => ScheduleTask(
-              title: t.title,
-              time: _formatTime(t.startTime),
-              duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
-              taskId: t.id,
-              task: t,
-            ))
+        .map(
+          (t) => ScheduleTask(
+            title: t.title,
+            time: _formatTime(t.startTime),
+            duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+            taskId: t.id,
+            task: t,
+          ),
+        )
         .toList();
 
     final afternoonTasks = tasksForDate
         .where((t) => taskBlocks[t.id] == PlannedBlock.afternoon)
-        .map((t) => ScheduleTask(
-              title: t.title,
-              time: _formatTime(t.startTime),
-              duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
-              taskId: t.id,
-              task: t,
-            ))
+        .map(
+          (t) => ScheduleTask(
+            title: t.title,
+            time: _formatTime(t.startTime),
+            duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+            taskId: t.id,
+            task: t,
+          ),
+        )
         .toList();
 
     final eveningTasks = tasksForDate
         .where((t) => taskBlocks[t.id] == PlannedBlock.evening)
-        .map((t) => ScheduleTask(
-              title: t.title,
-              time: _formatTime(t.startTime),
-              duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
-              taskId: t.id,
-              task: t,
-            ))
+        .map(
+          (t) => ScheduleTask(
+            title: t.title,
+            time: _formatTime(t.startTime),
+            duration: t.estimate != null ? '${t.estimate} min' : 'No estimate',
+            taskId: t.id,
+            task: t,
+          ),
+        )
         .toList();
 
     plannedByDate[dateKey] = ObservableList<SchedulePeriod>.of([
@@ -333,7 +396,86 @@ abstract class _PlannerStore with Store {
         tasks: eveningTasks,
       ),
     ]);
-    
+
+    _updateSchedule();
+  }
+
+  @action
+  Future<DraftPlan> createDraftPlanForToday({
+    required AuthStore authStore,
+    required AiPlanningService aiPlanningService,
+  }) async {
+    try {
+      isLoading = true;
+      final dayStartTime = authStore.auth?.user.dayStartTime;
+      final dayEndTime = authStore.auth?.user.dayEndTime;
+
+      return await aiPlanningService.createDraftPlan(
+        allTasks: _taskStore.tasks,
+        dayStartTime: dayStartTime,
+        dayEndTime: dayEndTime,
+      );
+    } finally {
+      isLoading = false;
+    }
+  }
+
+  @action
+  Future<MultiDayDraftPlan> createMultiDayDraftPlan({
+    required AuthStore authStore,
+    required AiPlanningService aiPlanningService,
+  }) async {
+    try {
+      isLoading = true;
+      final dayStartTime = authStore.auth?.user.dayStartTime;
+      final dayEndTime = authStore.auth?.user.dayEndTime;
+
+      final rangeDays = selectedRangeDays;
+
+      return await aiPlanningService.createDraftPlanForRange(
+        allTasks: _taskStore.tasks,
+        dayStartTime: dayStartTime,
+        dayEndTime: dayEndTime,
+        dateRange: rangeDays,
+      );
+    } finally {
+      isLoading = false;
+    }
+  }
+
+  @action
+  Future<void> applyDraftPlan(DraftPlan draftPlan) async {
+    final taskBlocks = <String, PlannedBlock>{};
+    for (final block in draftPlan.tasksByBlock.keys) {
+      for (final item in draftPlan.tasksByBlock[block]!) {
+        taskBlocks[item.task.id] = item.plannedBlock;
+      }
+    }
+
+    await _taskStore.applyAiPlan(taskBlocks);
+    _updateSchedule();
+  }
+
+  @action
+  Future<void> applyMultiDayDraftPlan(MultiDayDraftPlan multiDayPlan) async {
+    final allTaskBlocks = <String, PlannedBlock>{};
+
+    for (final entry in multiDayPlan.plansByDate.entries) {
+      final date = entry.key;
+      final plan = entry.value;
+      final taskBlocksForDate = <String, PlannedBlock>{};
+
+      for (final block in plan.tasksByBlock.keys) {
+        for (final item in plan.tasksByBlock[block]!) {
+          taskBlocksForDate[item.task.id] = item.plannedBlock;
+          allTaskBlocks[item.task.id] = item.plannedBlock;
+        }
+      }
+
+      setPlannedTasksForDate(date, taskBlocksForDate);
+    }
+
+    await _taskStore.applyAiPlan(allTaskBlocks);
     _updateSchedule();
   }
 
@@ -346,13 +488,14 @@ abstract class _PlannerStore with Store {
   @action
   Future<void> scheduleTask(Task task, int hour) async {
     final scheduleHour = hour.clamp(6, 23);
-    
+
     final scheduledTasksForDate = _taskStore.tasks.where((t) {
       if (t.id == task.id) return false;
-      
+
       if (t.startTime == null || t.endTime == null) return false;
-      if (t.status != TaskStatus.planned && t.status != TaskStatus.inProgress) return false;
-      
+      if (t.status != TaskStatus.planned && t.status != TaskStatus.inProgress)
+        return false;
+
       final taskDate = DateTime(
         t.startTime!.year,
         t.startTime!.month,
@@ -365,21 +508,21 @@ abstract class _PlannerStore with Store {
       );
       return taskDate.isAtSameMomentAs(selectedDateOnly);
     }).toList();
-    
+
     DateTime? latestEndTime;
     for (final scheduledTask in scheduledTasksForDate) {
       if (scheduledTask.endTime != null) {
-        if (latestEndTime == null || 
+        if (latestEndTime == null ||
             scheduledTask.endTime!.isAfter(latestEndTime)) {
           latestEndTime = scheduledTask.endTime;
         }
       }
     }
-    
+
     DateTime scheduleDate;
     if (latestEndTime != null) {
       scheduleDate = latestEndTime;
-      
+
       if (scheduleDate.hour >= 24) {
         scheduleDate = DateTime(
           selectedDate.year,
@@ -398,7 +541,7 @@ abstract class _PlannerStore with Store {
         0,
       );
     }
-    
+
     PlannedBlock plannedBlock;
     final finalHour = scheduleDate.hour;
     if (finalHour < 12) {
@@ -408,10 +551,10 @@ abstract class _PlannerStore with Store {
     } else {
       plannedBlock = PlannedBlock.evening;
     }
-    
+
     final estimate = task.estimate ?? 30;
     final endTime = scheduleDate.add(Duration(minutes: estimate));
-    
+
     final updatedTask = task.copyWith(
       startTime: scheduleDate,
       endTime: endTime,
@@ -420,7 +563,7 @@ abstract class _PlannerStore with Store {
       estimate: estimate,
       status: TaskStatus.planned,
     );
-    
+
     await _taskStore.updateTask(updatedTask);
   }
 }

@@ -2,6 +2,7 @@ import 'package:injectable/injectable.dart';
 import 'package:flutter/foundation.dart';
 import 'ai_service.dart';
 import '../../domain/entities/focus_session.dart';
+import '../../domain/entities/ai_chat_message.dart';
 
 @singleton
 class AiFocusService {
@@ -32,7 +33,8 @@ Your role is to:
     final durationMinutes = durationSeconds ~/ 60;
     final completedFullSession = durationSeconds >= 25 * 60;
 
-    final prompt = '''
+    final prompt =
+        '''
 Analyze this focus session and provide a clear productivity assessment.
 
 PLANNED to do: "$intention"
@@ -57,14 +59,14 @@ Be direct, honest, and helpful. Focus on actionable improvements.
     try {
       debugPrint('📤 Sending productivity assessment request to AI...');
       final response = await _aiService.chatCompletion(
-        messages: [
-          {'role': 'user', 'content': prompt}
-        ],
+        messages: [AiChatMessage.user(prompt)],
         systemPrompt: _systemPrompt,
         temperature: 0.7,
         maxTokens: 300,
       );
-      debugPrint('📥 Received AI response: ${response.substring(0, response.length > 100 ? 100 : response.length)}...');
+      debugPrint(
+        '📥 Received AI response: ${response.substring(0, response.length > 100 ? 100 : response.length)}...',
+      );
       return response;
     } catch (e, stackTrace) {
       debugPrint('❌ Error assessing productivity: $e');
@@ -76,7 +78,8 @@ Be direct, honest, and helpful. Focus on actionable improvements.
 
   /// Generates a motivational message to start a focus session
   Future<String> generateMotivationMessage(String intention) async {
-    final prompt = '''
+    final prompt =
+        '''
 The user is about to start a 25-minute focus session with this intention: "$intention"
 
 Provide a brief, motivating message (1-2 sentences) to encourage them.
@@ -85,9 +88,7 @@ Be energetic and supportive.
 
     try {
       return await _aiService.chatCompletion(
-        messages: [
-          {'role': 'user', 'content': prompt}
-        ],
+        messages: [AiChatMessage.user(prompt)],
         systemPrompt: _systemPrompt,
         temperature: 0.9,
         maxTokens: 100,
@@ -114,12 +115,10 @@ Be energetic and supportive.
         .where((s) => s.reflection != null && s.reflection!.isNotEmpty)
         .length;
 
-    final recentIntentions = sessions
-        .take(5)
-        .map((s) => s.intention)
-        .toList();
+    final recentIntentions = sessions.take(5).map((s) => s.intention).toList();
 
-    final prompt = '''
+    final prompt =
+        '''
 Analyze these focus session patterns and provide insights:
 
 Total sessions: $totalSessions
@@ -139,9 +138,7 @@ Be encouraging and actionable.
 
     try {
       return await _aiService.chatCompletion(
-        messages: [
-          {'role': 'user', 'content': prompt}
-        ],
+        messages: [AiChatMessage.user(prompt)],
         systemPrompt: _systemPrompt,
         temperature: 0.7,
         maxTokens: 250,
@@ -152,21 +149,25 @@ Be encouraging and actionable.
     }
   }
 
-  String _getFallbackAssessment(String intention, String reflection, int minutes) {
+  String _getFallbackAssessment(
+    String intention,
+    String reflection,
+    int minutes,
+  ) {
     // Simple comparison for fallback
     final intentionLower = intention.toLowerCase();
     final reflectionLower = reflection.toLowerCase();
-    
+
     // Check if reflection mentions key words from intention
     final intentionWords = intentionLower.split(' ');
-    final matches = intentionWords.where((word) => 
-      word.length > 3 && reflectionLower.contains(word)
-    ).length;
-    
-    final matchRatio = intentionWords.isNotEmpty 
-        ? matches / intentionWords.length 
+    final matches = intentionWords
+        .where((word) => word.length > 3 && reflectionLower.contains(word))
+        .length;
+
+    final matchRatio = intentionWords.isNotEmpty
+        ? matches / intentionWords.length
         : 0.0;
-    
+
     if (matchRatio >= 0.5) {
       return 'Yes, you were productive! You completed your $minutes-minute focus session and worked on "$intention". You achieved your goal. Great job staying focused!';
     } else if (matchRatio > 0.2) {

@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class DragScrollListener extends StatefulWidget {
+class DragScrollListener extends HookWidget {
   final Widget child;
   final ScrollController scrollController;
   final double scrollThreshold;
@@ -15,97 +16,114 @@ class DragScrollListener extends StatefulWidget {
     this.scrollSpeed = 15.0,
   });
 
-  @override
-  State<DragScrollListener> createState() => _DragScrollListenerState();
-}
-
-class _DragScrollListenerState extends State<DragScrollListener> {
-  Timer? _scrollTimer;
-  bool _isDragging = false;
-  bool _pointerDown = false;
-
-  @override
-  void dispose() {
-    _scrollTimer?.cancel();
-    super.dispose();
-  }
-
-  void _handlePointerMove(PointerEvent event) {
-    if (!_isDragging || !widget.scrollController.hasClients) {
+  void _handlePointerMove(
+    PointerEvent event,
+    BuildContext context,
+    ScrollController scrollController,
+    double scrollThreshold,
+    double scrollSpeed,
+    ObjectRef<Timer?> scrollTimerNotifier,
+    ValueNotifier<bool> isDraggingNotifier,
+  ) {
+    if (!isDraggingNotifier.value || !scrollController.hasClients) {
       return;
     }
 
     final screenHeight = MediaQuery.of(context).size.height;
     final dragY = event.position.dy;
-    final scrollPosition = widget.scrollController.position;
+    final scrollPosition = scrollController.position;
 
     final distanceFromTop = dragY;
     final distanceFromBottom = screenHeight - dragY;
 
     double? scrollDelta;
 
-    if (distanceFromTop < widget.scrollThreshold && scrollPosition.pixels > 0) {
-      final speed = (widget.scrollThreshold - distanceFromTop) / widget.scrollThreshold;
-      scrollDelta = -widget.scrollSpeed * speed;
-    } else if (distanceFromBottom < widget.scrollThreshold &&
+    if (distanceFromTop < scrollThreshold && scrollPosition.pixels > 0) {
+      final speed = (scrollThreshold - distanceFromTop) / scrollThreshold;
+      scrollDelta = -scrollSpeed * speed;
+    } else if (distanceFromBottom < scrollThreshold &&
         scrollPosition.pixels < scrollPosition.maxScrollExtent) {
-      final speed = (widget.scrollThreshold - distanceFromBottom) / widget.scrollThreshold;
-      scrollDelta = widget.scrollSpeed * speed;
+      final speed = (scrollThreshold - distanceFromBottom) / scrollThreshold;
+      scrollDelta = scrollSpeed * speed;
     }
 
     if (scrollDelta != null && scrollDelta != 0) {
-      _scrollTimer?.cancel();
-      _scrollTimer = Timer.periodic(const Duration(milliseconds: 16), (timer) {
-        if (!widget.scrollController.hasClients || !_isDragging) {
-          timer.cancel();
-          return;
-        }
+      scrollTimerNotifier.value?.cancel();
+      scrollTimerNotifier.value = Timer.periodic(
+        const Duration(milliseconds: 16),
+        (timer) {
+          if (!scrollController.hasClients || !isDraggingNotifier.value) {
+            timer.cancel();
+            return;
+          }
 
-        final newPosition = (widget.scrollController.position.pixels + scrollDelta!)
-            .clamp(0.0, widget.scrollController.position.maxScrollExtent);
+          final newPosition = (scrollController.position.pixels + scrollDelta!)
+              .clamp(0.0, scrollController.position.maxScrollExtent);
 
-        if (newPosition != widget.scrollController.position.pixels) {
-          widget.scrollController.jumpTo(newPosition);
-        } else {
-          timer.cancel();
-        }
-      });
+          if (newPosition != scrollController.position.pixels) {
+            scrollController.jumpTo(newPosition);
+          } else {
+            timer.cancel();
+          }
+        },
+      );
     } else {
-      _scrollTimer?.cancel();
+      scrollTimerNotifier.value?.cancel();
     }
-
   }
 
-  void _stopDragging() {
-    _scrollTimer?.cancel();
-    _isDragging = false;
-    _pointerDown = false;
+  void _stopDragging(
+    ObjectRef<Timer?> scrollTimerNotifier,
+    ValueNotifier<bool> isDraggingNotifier,
+    ValueNotifier<bool> pointerDownNotifier,
+  ) {
+    scrollTimerNotifier.value?.cancel();
+    isDraggingNotifier.value = false;
+    pointerDownNotifier.value = false;
   }
 
   @override
   Widget build(BuildContext context) {
+    final scrollTimer = useRef<Timer?>(null);
+    final isDragging = useState<bool>(false);
+    final pointerDown = useState<bool>(false);
+
+    useEffect(() {
+      return () {
+        scrollTimer.value?.cancel();
+      };
+    }, const []);
+
     return Listener(
       behavior: HitTestBehavior.translucent,
       onPointerMove: (event) {
         // Track pointer movement when dragging (buttons pressed or pointer was down)
-        if (event.buttons != 0 || _pointerDown) {
-          if (!_isDragging) {
-            _isDragging = true;
+        if (event.buttons != 0 || pointerDown.value) {
+          if (!isDragging.value) {
+            isDragging.value = true;
           }
-          _handlePointerMove(event);
+          _handlePointerMove(
+            event,
+            context,
+            scrollController,
+            scrollThreshold,
+            scrollSpeed,
+            scrollTimer,
+            isDragging,
+          );
         }
       },
       onPointerUp: (_) {
-        _stopDragging();
+        _stopDragging(scrollTimer, isDragging, pointerDown);
       },
       onPointerCancel: (_) {
-        _stopDragging();
+        _stopDragging(scrollTimer, isDragging, pointerDown);
       },
       onPointerDown: (_) {
         // Pointer down - track this for touch devices
-        _pointerDown = true;
+        pointerDown.value = true;
       },
-      child: widget.child,
+      child: child,
     );
   }
 }

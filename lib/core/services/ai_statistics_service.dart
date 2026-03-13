@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'ai_service.dart';
 import '../../domain/entities/task.dart';
 import '../../domain/entities/task_status.dart';
+import '../../domain/entities/ai_chat_message.dart';
 
 /// Service for AI-powered statistics analysis
 /// Provides insights and analysis based on task data
@@ -24,7 +25,7 @@ Your role is to:
 ''';
 
   /// Analyzes task statistics and provides insights
-  /// 
+  ///
   /// [tasks] - List of all tasks to analyze
   /// [dateRange] - Optional date range for analysis
   /// Returns AI-generated insights about productivity patterns
@@ -47,16 +48,28 @@ Your role is to:
 
     // Calculate statistics
     final totalTasks = filteredTasks.length;
-    final completedTasks = filteredTasks.where((t) => t.status == TaskStatus.completed).length;
-    final inProgressTasks = filteredTasks.where((t) => t.status == TaskStatus.inProgress).length;
+    final completedTasks = filteredTasks
+        .where((t) => t.status == TaskStatus.completed)
+        .length;
+    final inProgressTasks = filteredTasks
+        .where((t) => t.status == TaskStatus.inProgress)
+        .length;
     final plannedTasks = filteredTasks.where((t) => t.isPlanned).length;
     final unplannedTasks = filteredTasks.where((t) => t.isUnplanned).length;
 
-    final highPriorityTasks = filteredTasks.where((t) => t.priority == 'high').length;
-    final mediumPriorityTasks = filteredTasks.where((t) => t.priority == 'medium').length;
-    final lowPriorityTasks = filteredTasks.where((t) => t.priority == 'low').length;
+    final highPriorityTasks = filteredTasks
+        .where((t) => t.priority == 'high')
+        .length;
+    final mediumPriorityTasks = filteredTasks
+        .where((t) => t.priority == 'medium')
+        .length;
+    final lowPriorityTasks = filteredTasks
+        .where((t) => t.priority == 'low')
+        .length;
 
-    final completionRate = totalTasks > 0 ? (completedTasks / totalTasks * 100).round() : 0;
+    final completionRate = totalTasks > 0
+        ? (completedTasks / totalTasks * 100).round()
+        : 0;
 
     final totalEstimatedMinutes = filteredTasks
         .where((t) => t.estimate != null)
@@ -71,7 +84,8 @@ Your role is to:
         ? 'from ${DateFormat('MMM d').format(startDate)} to ${DateFormat('MMM d').format(endDate)}'
         : 'overall';
 
-    final prompt = '''
+    final prompt =
+        '''
 Analyze the following task statistics and provide insights:
 
 Period: $dateRangeStr
@@ -94,9 +108,7 @@ Provide 3-5 key insights and actionable recommendations based on these statistic
 ''';
 
     return await _aiService.chatCompletion(
-      messages: [
-        {'role': 'user', 'content': prompt}
-      ],
+      messages: [AiChatMessage.user(prompt)],
       systemPrompt: _systemPrompt,
       temperature: 0.6, // More analytical, less creative
       maxTokens: 500,
@@ -115,11 +127,14 @@ Provide 3-5 key insights and actionable recommendations based on these statistic
       return !taskDate.isBefore(weekStart) && !taskDate.isAfter(weekEnd);
     }).toList();
 
-    final completed = weekTasks.where((t) => t.status == TaskStatus.completed).length;
+    final completed = weekTasks
+        .where((t) => t.status == TaskStatus.completed)
+        .length;
     final total = weekTasks.length;
     final completionRate = total > 0 ? (completed / total * 100).round() : 0;
 
-    final prompt = '''
+    final prompt =
+        '''
 Generate a weekly productivity report for the week of ${DateFormat('MMM d').format(weekStart)} to ${DateFormat('MMM d').format(weekEnd)}.
 
 Statistics:
@@ -131,9 +146,7 @@ Create a brief, encouraging weekly summary (2-3 paragraphs) highlighting achieve
 ''';
 
     return await _aiService.chatCompletion(
-      messages: [
-        {'role': 'user', 'content': prompt}
-      ],
+      messages: [AiChatMessage.user(prompt)],
       systemPrompt: _systemPrompt,
       temperature: 0.7,
       maxTokens: 400,

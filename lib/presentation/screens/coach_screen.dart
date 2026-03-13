@@ -17,14 +17,13 @@ import '../widgets/coach/message_input.dart';
 import '../widgets/coach/typing_indicator.dart';
 
 class CoachScreen extends HookWidget {
-  final CoachStore coachStore;
-
-  const CoachScreen({super.key, required this.coachStore});
+  const CoachScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final messageController = useTextEditingController();
     final scrollController = useScrollController();
+    final coachStore = useMemoized(() => getIt<CoachStore>());
     final authStore = useMemoized(() => getIt<AuthStore>());
     final navigationService = useMemoized(() => getIt<NavigationService>());
 
@@ -211,18 +210,24 @@ class CoachScreen extends HookWidget {
                 Expanded(
                   child: Observer(
                     builder: (_) {
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (scrollController.hasClients) {
-                          scrollController.animateTo(
-                            scrollController.position.maxScrollExtent,
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeOut,
-                          );
-                        }
-                      });
                       final itemCount =
                           coachStore.messages.length +
                           (coachStore.isLoading ? 1 : 0);
+                      void scrollToLast() {
+                        if (!scrollController.hasClients) return;
+                        final max = scrollController.position.maxScrollExtent;
+                        scrollController.animateTo(
+                          max,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOut,
+                        );
+                      }
+
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          scrollToLast();
+                        });
+                      });
                       return ListView.builder(
                         controller: scrollController,
                         padding: const EdgeInsets.all(24),

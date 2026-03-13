@@ -19,6 +19,8 @@ import 'package:alevi/core/services/ai_service.dart' as _i491;
 import 'package:alevi/core/services/ai_statistics_service.dart' as _i646;
 import 'package:alevi/core/services/ai_task_creation_service.dart' as _i915;
 import 'package:alevi/core/services/app_date_service.dart' as _i847;
+import 'package:alevi/core/services/coach_conversation_persistence_service.dart'
+    as _i456;
 import 'package:alevi/core/services/coaching_message_service.dart' as _i820;
 import 'package:alevi/core/services/focus_statistics_service.dart' as _i146;
 import 'package:alevi/core/services/focus_timer_persistence_service.dart'
@@ -56,8 +58,14 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
     gh.singleton<_i978.NavigationService>(() => _i978.NavigationService());
+    gh.singleton<_i757.FocusTimerPersistenceService>(
+      () => _i757.FocusTimerPersistenceService(),
+    );
     gh.singleton<_i206.AiConfigService>(() => _i206.AiConfigService());
     gh.singleton<_i773.ReminderService>(() => _i773.ReminderService());
+    gh.singleton<_i456.CoachConversationPersistenceService>(
+      () => _i456.CoachConversationPersistenceService(),
+    );
     gh.singleton<_i847.AppDateService>(() => _i847.AppDateService());
     gh.singleton<_i820.CoachingMessageService>(
       () => _i820.CoachingMessageService(),
@@ -72,9 +80,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i53.FocusFirestoreService(),
     );
     gh.singleton<_i974.SubscriptionStore>(() => _i974.SubscriptionStore());
-    gh.singleton<_i757.FocusTimerPersistenceService>(
-      () => _i757.FocusTimerPersistenceService(),
-    );
     gh.lazySingleton<_i361.Dio>(() => dioModule.dio());
     gh.singleton<_i284.PushNotificationService>(
       () => _i284.PushNotificationService(gh<_i820.CoachingMessageService>()),
@@ -119,23 +124,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i757.FocusTimerPersistenceService>(),
       ),
     );
-    gh.singleton<_i238.LanguageStore>(
-      () => _i238.LanguageStore(gh<_i764.LanguageService>()),
-    );
-    gh.singleton<_i226.TaskStore>(
-      () => _i226.TaskStore(
-        gh<_i303.TaskFirestoreService>(),
-        gh<_i505.AuthStore>(),
-        gh<_i516.TaskTimerService>(),
-        gh<_i847.AppDateService>(),
-        gh<_i773.ReminderService>(),
-      ),
-    );
     gh.singleton<_i258.CoachStore>(
       () => _i258.CoachStore(
         gh<_i334.AiChatService>(),
-        taskStore: gh<_i226.TaskStore>(),
+        gh<_i456.CoachConversationPersistenceService>(),
       ),
+    );
+    gh.singleton<_i238.LanguageStore>(
+      () => _i238.LanguageStore(gh<_i764.LanguageService>()),
     );
     gh.singleton<_i593.AiPlanningService>(
       () => _i593.AiPlanningService(
@@ -153,6 +149,15 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i437.FocusReflectionStore(
         gh<_i37.AiFocusService>(),
         gh<_i84.FocusStore>(),
+      ),
+    );
+    gh.singleton<_i226.TaskStore>(
+      () => _i226.TaskStore(
+        gh<_i303.TaskFirestoreService>(),
+        gh<_i505.AuthStore>(),
+        gh<_i516.TaskTimerService>(),
+        gh<_i847.AppDateService>(),
+        gh<_i773.ReminderService>(),
       ),
     );
     gh.singleton<_i925.PlannerStore>(

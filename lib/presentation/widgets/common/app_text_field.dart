@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../../core/utils/responsive.dart';
 import '../../theme/app_colors.dart';
 
-class AppTextField extends StatefulWidget {
+class AppTextField extends HookWidget {
   final TextEditingController controller;
   final String? hintText;
   final int? maxLines;
@@ -21,28 +22,8 @@ class AppTextField extends StatefulWidget {
   });
 
   @override
-  State<AppTextField> createState() => _AppTextFieldState();
-}
-
-class _AppTextFieldState extends State<AppTextField> {
-  @override
-  void initState() {
-    super.initState();
-    widget.controller.addListener(_onTextChanged);
-  }
-
-  @override
-  void dispose() {
-    widget.controller.removeListener(_onTextChanged);
-    super.dispose();
-  }
-
-  void _onTextChanged() {
-    setState(() {});
-  }
-
-  @override
   Widget build(BuildContext context) {
+    useListenable(controller);
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: Responsive.spacing(context, 16),
@@ -54,20 +35,20 @@ class _AppTextFieldState extends State<AppTextField> {
           Responsive.borderRadius(context, 16),
         ),
         border: Border.all(
-          color: widget.controller.text.isNotEmpty
+          color: controller.text.isNotEmpty
               ? AppColors.primary
               : AppColors.border,
           width: 2,
         ),
       ),
       child: TextField(
-         onTapOutside: (_) => FocusScope.of(context).unfocus(),
-        controller: widget.controller,
-        maxLines: widget.maxLines,
-        enabled: widget.enabled,
-        keyboardType: widget.keyboardType,
+        onTapOutside: (_) => FocusScope.of(context).unfocus(),
+        controller: controller,
+        maxLines: maxLines,
+        enabled: enabled,
+        keyboardType: keyboardType,
         decoration: InputDecoration(
-          hintText: widget.hintText,
+          hintText: hintText,
           hintStyle: const TextStyle(color: AppColors.textSecondary),
           border: InputBorder.none,
           contentPadding: EdgeInsets.all(Responsive.spacing(context, 16)),
@@ -76,7 +57,7 @@ class _AppTextFieldState extends State<AppTextField> {
           fontSize: Responsive.fontSize(context, 16),
           color: AppColors.textPrimary,
         ),
-        onChanged: widget.onChanged,
+        onChanged: onChanged,
       ),
     );
   }

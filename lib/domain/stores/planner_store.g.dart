@@ -150,6 +150,66 @@ mixin _$PlannerStore on _PlannerStore, Store {
     });
   }
 
+  late final _$createDraftPlanForTodayAsyncAction = AsyncAction(
+    '_PlannerStore.createDraftPlanForToday',
+    context: context,
+  );
+
+  @override
+  Future<DraftPlan> createDraftPlanForToday({
+    required AuthStore authStore,
+    required AiPlanningService aiPlanningService,
+  }) {
+    return _$createDraftPlanForTodayAsyncAction.run(
+      () => super.createDraftPlanForToday(
+        authStore: authStore,
+        aiPlanningService: aiPlanningService,
+      ),
+    );
+  }
+
+  late final _$createMultiDayDraftPlanAsyncAction = AsyncAction(
+    '_PlannerStore.createMultiDayDraftPlan',
+    context: context,
+  );
+
+  @override
+  Future<MultiDayDraftPlan> createMultiDayDraftPlan({
+    required AuthStore authStore,
+    required AiPlanningService aiPlanningService,
+  }) {
+    return _$createMultiDayDraftPlanAsyncAction.run(
+      () => super.createMultiDayDraftPlan(
+        authStore: authStore,
+        aiPlanningService: aiPlanningService,
+      ),
+    );
+  }
+
+  late final _$applyDraftPlanAsyncAction = AsyncAction(
+    '_PlannerStore.applyDraftPlan',
+    context: context,
+  );
+
+  @override
+  Future<void> applyDraftPlan(DraftPlan draftPlan) {
+    return _$applyDraftPlanAsyncAction.run(
+      () => super.applyDraftPlan(draftPlan),
+    );
+  }
+
+  late final _$applyMultiDayDraftPlanAsyncAction = AsyncAction(
+    '_PlannerStore.applyMultiDayDraftPlan',
+    context: context,
+  );
+
+  @override
+  Future<void> applyMultiDayDraftPlan(MultiDayDraftPlan multiDayPlan) {
+    return _$applyMultiDayDraftPlanAsyncAction.run(
+      () => super.applyMultiDayDraftPlan(multiDayPlan),
+    );
+  }
+
   late final _$scheduleTaskAsyncAction = AsyncAction(
     '_PlannerStore.scheduleTask',
     context: context,

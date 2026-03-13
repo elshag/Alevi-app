@@ -19,7 +19,6 @@ import '../../core/constants/app_routes.dart';
 import '../../domain/stores/task_store.dart';
 import '../../domain/stores/coach_store.dart';
 import '../../domain/stores/focus_store.dart';
-import '../../domain/stores/planner_store.dart';
 import '../../domain/stores/auth_store.dart';
 import '../widgets/custom_icons.dart';
 import '../theme/app_colors.dart';
@@ -41,23 +40,19 @@ class AppRouter {
         routes: [
           GoRoute(
             path: AppRoutes.home,
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: HomeScreen(taskStore: getIt<TaskStore>()),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: HomeScreen()),
           ),
           GoRoute(
             path: AppRoutes.planner,
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: PlannerScreen(plannerStore: getIt<PlannerStore>()),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: PlannerScreen()),
           ),
           GoRoute(
             path: AppRoutes.coach,
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,
-              child: CoachScreen(coachStore: getIt<CoachStore>()),
+              child: const CoachScreen(),
             ),
           ),
           GoRoute(
@@ -98,10 +93,8 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.focus,
-        pageBuilder: (context, state) => NoTransitionPage(
-          key: state.pageKey,
-          child: FocusScreen(focusStore: getIt<FocusStore>()),
-        ),
+        pageBuilder: (context, state) =>
+            NoTransitionPage(key: state.pageKey, child: const FocusScreen()),
       ),
       GoRoute(
         path: AppRoutes.onboarding,
@@ -190,45 +183,43 @@ class MainShell extends StatelessWidget {
             ),
           ],
         ),
-        child: SafeArea(
-          child: Container(
-            padding: EdgeInsets.only(top: Responsive.spacing(context, 8)),
-            height: Responsive.spacing(context, 70),
-            child: Observer(
-              builder: (_) => Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _NavItem(
-                    icon: CustomIcons.home,
-                    label: context.l10n.home,
-                    route: AppRoutes.home,
-                    isActive: currentLocation == AppRoutes.home,
-                    onTap: () => navigationService.go(AppRoutes.home),
-                  ),
-                  _NavItem(
-                    icon: CustomIcons.calendar,
-                    label: context.l10n.planner,
-                    route: AppRoutes.planner,
-                    isActive: currentLocation == AppRoutes.planner,
-                    onTap: () => navigationService.go(AppRoutes.planner),
-                  ),
-                  _NavItem(
-                    icon: CustomIcons.message,
-                    label: context.l10n.coach,
-                    route: AppRoutes.coach,
-                    isActive: currentLocation == AppRoutes.coach,
-                    onTap: () => navigationService.go(AppRoutes.coach),
-                  ),
-                  _ProfileNavItem(
-                    isActive: currentLocation == AppRoutes.profile,
-                    isAuthenticated: authStore.isAuthenticated,
-                    userName: authStore.isAuthenticated
-                        ? authStore.auth!.user.name
-                        : null,
-                    onTap: () => navigationService.go(AppRoutes.profile),
-                  ),
-                ],
-              ),
+        child: Container(
+          padding: EdgeInsets.only(top: Responsive.spacing(context, 8)),
+          height: Responsive.spacing(context, 70),
+          child: Observer(
+            builder: (_) => Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _NavItem(
+                  icon: CustomIcons.home,
+                  label: context.l10n.home,
+                  route: AppRoutes.home,
+                  isActive: currentLocation == AppRoutes.home,
+                  onTap: () => navigationService.go(AppRoutes.home),
+                ),
+                _NavItem(
+                  icon: CustomIcons.calendar,
+                  label: context.l10n.planner,
+                  route: AppRoutes.planner,
+                  isActive: currentLocation == AppRoutes.planner,
+                  onTap: () => navigationService.go(AppRoutes.planner),
+                ),
+                _NavItem(
+                  icon: CustomIcons.message,
+                  label: context.l10n.coach,
+                  route: AppRoutes.coach,
+                  isActive: currentLocation == AppRoutes.coach,
+                  onTap: () => navigationService.go(AppRoutes.coach),
+                ),
+                _ProfileNavItem(
+                  isActive: currentLocation == AppRoutes.profile,
+                  isAuthenticated: authStore.isAuthenticated,
+                  userName: authStore.isAuthenticated
+                      ? authStore.auth!.user.name
+                      : null,
+                  onTap: () => navigationService.go(AppRoutes.profile),
+                ),
+              ],
             ),
           ),
         ),

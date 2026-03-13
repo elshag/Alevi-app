@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 import 'ai_service.dart';
 import '../../domain/entities/message.dart';
+import '../../domain/entities/ai_chat_message.dart';
 
 /// Service for AI-powered chat functionality
 /// Handles conversational interactions with AI coach
@@ -30,15 +31,15 @@ Only add the flag when the user explicitly wants to create a task or mentions so
 ''';
 
   /// Sends a chat message and gets AI response
-  /// 
+  ///
   /// [userMessage] - The user's message
   /// [conversationHistory] - Previous messages in the conversation (optional)
   /// Returns a map with 'response' (the AI text) and optional 'taskSuggestion' if task creation was detected
   Future<Map<String, dynamic>> sendMessage(
     String userMessage, {
-    List<Map<String, String>>? conversationHistory,
+    List<AiChatMessage>? conversationHistory,
   }) async {
-    final messages = <Map<String, String>>[];
+    final messages = <AiChatMessage>[];
 
     // Add conversation history if provided
     if (conversationHistory != null && conversationHistory.isNotEmpty) {
@@ -46,10 +47,7 @@ Only add the flag when the user explicitly wants to create a task or mentions so
     }
 
     // Add current user message
-    messages.add({
-      'role': 'user',
-      'content': userMessage,
-    });
+    messages.add(AiChatMessage.user(userMessage));
 
     final response = await _aiService.chatCompletion(
       messages: messages,
@@ -62,10 +60,7 @@ Only add the flag when the user explicitly wants to create a task or mentions so
     final taskSuggestion = _parseTaskSuggestion(response);
     final cleanResponse = _removeTaskFlag(response);
 
-    return {
-      'response': cleanResponse,
-      'taskSuggestion': taskSuggestion,
-    };
+    return {'response': cleanResponse, 'taskSuggestion': taskSuggestion};
   }
 
   /// Parses task creation flag from AI response
@@ -129,7 +124,9 @@ Only add the flag when the user explicitly wants to create a task or mentions so
     }
     if (completedTasksToday != null && totalTasksToday != null) {
       final progress = (completedTasksToday / totalTasksToday * 100).round();
-      context.write('They have completed $completedTasksToday out of $totalTasksToday tasks today ($progress% progress). ');
+      context.write(
+        'They have completed $completedTasksToday out of $totalTasksToday tasks today ($progress% progress). ',
+      );
     }
 
     final prompt = context.isEmpty
@@ -137,9 +134,7 @@ Only add the flag when the user explicitly wants to create a task or mentions so
         : 'Give a warm, encouraging greeting to the user. $context';
 
     return await _aiService.chatCompletion(
-      messages: [
-        {'role': 'user', 'content': prompt}
-      ],
+      messages: [AiChatMessage.user(prompt)],
       systemPrompt: _systemPrompt,
       temperature: 0.9,
       maxTokens: 150,

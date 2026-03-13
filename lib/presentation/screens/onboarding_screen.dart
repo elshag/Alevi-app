@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../core/services/onboarding_service.dart';
 import '../../core/services/navigation_service.dart';
 import '../../core/injection/injection.dart';
@@ -7,105 +8,89 @@ import '../../core/constants/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/submit_button.dart';
 
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends HookWidget {
   const OnboardingScreen({super.key});
 
   @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
-}
-
-class _OnboardingScreenState extends State<OnboardingScreen>
-    with TickerProviderStateMixin {
-  final PageController _pageController = PageController();
-  final OnboardingService _onboardingService = getIt<OnboardingService>();
-  final NavigationService _navigationService = getIt<NavigationService>();
-  
-  int _currentPage = 0;
-  bool _autoSwipeEnabled = true;
-  late AnimationController _fadeController;
-  late AnimationController _slideController;
-  late Animation<double> _fadeAnimation;
-  late Animation<Offset> _slideAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    
-    _fadeController = AnimationController(
-      duration: const Duration(milliseconds: 800),
-      vsync: this,
-    );
-    
-    _slideController = AnimationController(
-      duration: const Duration(milliseconds: 600),
-      vsync: this,
-    );
-    
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _fadeController, curve: Curves.easeOut),
-    );
-    
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, 0.3),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(parent: _slideController, curve: Curves.easeOutCubic),
-    );
-    
-    _fadeController.forward();
-    _slideController.forward();
-    _startAutoSwipe();
-  }
-
-  void _startAutoSwipe() {
-    Future.delayed(const Duration(seconds: 4), () {
-      if (mounted && _currentPage < 2 && _autoSwipeEnabled) {
-        _nextPage();
-        _startAutoSwipe();
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    _fadeController.dispose();
-    _slideController.dispose();
-    super.dispose();
-  }
-
-  void _nextPage() {
-    if (_currentPage < 2) {
-      _pageController.nextPage(
-        duration: const Duration(milliseconds: 500),
-        curve: Curves.easeInOutCubic,
-      );
-    }
-  }
-
-  void _onPageChanged(int index) {
-    if (index != _currentPage) {
-      _autoSwipeEnabled = false;
-    }
-    
-    setState(() {
-      _currentPage = index;
-    });
-    _fadeController.reset();
-    _slideController.reset();
-    _fadeController.forward();
-    _slideController.forward();
-  }
-
-  Future<void> _completeOnboarding() async {
-    await _onboardingService.completeOnboarding();
-    if (mounted) {
-      _navigationService.go(AppRoutes.home);
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final pageController = usePageController();
+    final onboardingService = useMemoized(() => getIt<OnboardingService>());
+    final navigationService = useMemoized(() => getIt<NavigationService>());
+    final currentPage = useState<int>(0);
+    final autoSwipeEnabled = useState<bool>(true);
+
+    final fadeController = useAnimationController(
+      duration: const Duration(milliseconds: 800),
+    );
+    final slideController = useAnimationController(
+      duration: const Duration(milliseconds: 600),
+    );
+
+    final fadeAnimation = useMemoized(
+      () => Tween<double>(
+        begin: 0.0,
+        end: 1.0,
+      ).animate(CurvedAnimation(parent: fadeController, curve: Curves.easeOut)),
+      [fadeController],
+    );
+
+    final slideAnimation = useMemoized(
+      () =>
+          Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero).animate(
+            CurvedAnimation(
+              parent: slideController,
+              curve: Curves.easeOutCubic,
+            ),
+          ),
+      [slideController],
+    );
+
+    void nextPage() {
+      if (currentPage.value < 2) {
+        pageController.nextPage(
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeInOutCubic,
+        );
+      }
+    }
+
+    Future<void> completeOnboarding() async {
+      await onboardingService.completeOnboarding();
+      navigationService.go(AppRoutes.home);
+    }
+
+    void onPageChanged(int index) {
+      if (index != currentPage.value) {
+        autoSwipeEnabled.value = false;
+      }
+
+      currentPage.value = index;
+      fadeController
+        ..reset()
+        ..forward();
+      slideController
+        ..reset()
+        ..forward();
+    }
+
+    useEffect(() {
+      fadeController.forward();
+      slideController.forward();
+
+      void startAutoSwipe() {
+        Future.delayed(const Duration(seconds: 4), () {
+          if (currentPage.value < 2 && autoSwipeEnabled.value) {
+            nextPage();
+            startAutoSwipe();
+          }
+        });
+      }
+
+      startAutoSwipe();
+
+      return null;
+    }, [fadeController, slideController, currentPage, autoSwipeEnabled]);
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -116,7 +101,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               child: Align(
                 alignment: Alignment.topRight,
                 child: TextButton(
-                  onPressed: _completeOnboarding,
+                  onPressed: completeOnboarding,
                   child: Text(
                     'Skip',
                     style: TextStyle(
@@ -130,8 +115,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             ),
             Expanded(
               child: PageView(
-                controller: _pageController,
-                onPageChanged: _onPageChanged,
+                controller: pageController,
+                onPageChanged: onPageChanged,
                 physics: const BouncingScrollPhysics(),
                 children: [
                   _OnboardingPage(
@@ -140,8 +125,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         'Your personal productivity companion that helps you stay focused, organized, and achieve your goals.',
                     icon: Icons.rocket_launch,
                     color: AppColors.primary,
-                    fadeAnimation: _fadeAnimation,
-                    slideAnimation: _slideAnimation,
+                    fadeAnimation: fadeAnimation,
+                    slideAnimation: slideAnimation,
                   ),
                   _OnboardingPage(
                     title: 'Focus & Achieve',
@@ -149,8 +134,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         'Use our focus timer to eliminate distractions and complete your most important tasks with deep concentration.',
                     icon: Icons.psychology,
                     color: AppColors.eveningColor,
-                    fadeAnimation: _fadeAnimation,
-                    slideAnimation: _slideAnimation,
+                    fadeAnimation: fadeAnimation,
+                    slideAnimation: slideAnimation,
                   ),
                   _OnboardingPage(
                     title: 'Plan Your Success',
@@ -158,8 +143,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         'Organize your tasks, schedule your day, and get AI-powered insights to maximize your productivity.',
                     icon: Icons.auto_awesome,
                     color: AppColors.morningColor,
-                    fadeAnimation: _fadeAnimation,
-                    slideAnimation: _slideAnimation,
+                    fadeAnimation: fadeAnimation,
+                    slideAnimation: slideAnimation,
                   ),
                 ],
               ),
@@ -177,12 +162,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     margin: EdgeInsets.symmetric(
                       horizontal: Responsive.spacing(context, 4),
                     ),
-                    width: _currentPage == index
+                    width: currentPage.value == index
                         ? Responsive.spacing(context, 24)
                         : Responsive.spacing(context, 8),
                     height: Responsive.spacing(context, 8),
                     decoration: BoxDecoration(
-                      color: _currentPage == index
+                      color: currentPage.value == index
                           ? AppColors.primary
                           : AppColors.border,
                       borderRadius: BorderRadius.circular(
@@ -201,13 +186,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 Responsive.spacing(context, 32),
               ),
               child: SubmitButton(
-                text: _currentPage == 2 ? 'Get Started' : 'Next',
+                text: currentPage.value == 2 ? 'Get Started' : 'Next',
                 onPressed: () {
-                  _autoSwipeEnabled = false;
-                  if (_currentPage == 2) {
-                    _completeOnboarding();
+                  autoSwipeEnabled.value = false;
+                  if (currentPage.value == 2) {
+                    completeOnboarding();
                   } else {
-                    _nextPage();
+                    nextPage();
                   }
                 },
               ),
@@ -301,4 +286,3 @@ class _OnboardingPage extends StatelessWidget {
     );
   }
 }
-

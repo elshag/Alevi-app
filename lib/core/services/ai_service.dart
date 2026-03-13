@@ -2,12 +2,13 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:flutter/foundation.dart';
 import 'ai_config_service.dart';
+import '../../domain/entities/ai_chat_message.dart';
 
 @singleton
 class AiService {
   final AiConfigService _configService;
   final Dio _dio;
-  
+
   static const String _baseUrl = 'https://api.openai.com/v1';
   static const String _defaultModel = 'gpt-4o-mini';
   static const int _defaultMaxTokens = 2000;
@@ -16,7 +17,7 @@ class AiService {
   AiService(this._configService, this._dio);
 
   Future<String> chatCompletion({
-    required List<Map<String, String>> messages,
+    required List<AiChatMessage> messages,
     String? model,
     double? temperature,
     int? maxTokens,
@@ -24,23 +25,22 @@ class AiService {
   }) async {
     try {
       final apiKey = await _configService.getApiKey();
-      
+
       if (apiKey.contains('placeholder')) {
-        throw Exception('OpenAI API key not configured. Please set it in Firebase Remote Config with key: api_gpt_key');
+        throw Exception(
+          'OpenAI API key not configured. Please set it in Firebase Remote Config with key: api_gpt_key',
+        );
       }
 
-      final requestMessages = <Map<String, String>>[];
-      
+      final requestMessages = <Map<String, dynamic>>[];
+
       // Add system prompt if provided
       if (systemPrompt != null && systemPrompt.isNotEmpty) {
-        requestMessages.add({
-          'role': 'system',
-          'content': systemPrompt,
-        });
+        requestMessages.add(AiChatMessage.system(systemPrompt).toJson());
       }
-      
-      // Add user messages
-      requestMessages.addAll(messages);
+
+      // Add user / assistant messages
+      requestMessages.addAll(messages.map((m) => m.toJson()));
 
       final response = await _dio.post(
         '$_baseUrl/chat/completions',
@@ -59,7 +59,8 @@ class AiService {
       );
 
       if (response.statusCode == 200 && response.data != null) {
-        final content = response.data['choices']?[0]?['message']?['content'] as String?;
+        final content =
+            response.data['choices']?[0]?['message']?['content'] as String?;
         if (content != null) {
           return content.trim();
         }
@@ -87,9 +88,7 @@ class AiService {
     double? temperature,
     int? maxTokens,
   }) async {
-    final messages = [
-      {'role': 'user', 'content': prompt}
-    ];
+    final messages = [AiChatMessage.user(prompt)];
     return chatCompletion(
       messages: messages,
       model: model,

@@ -3,6 +3,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/entities/task.dart';
 import '../../../domain/entities/task_status.dart';
 import '../../../domain/stores/task_store.dart';
+import '../../../core/injection/injection.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
@@ -11,13 +12,12 @@ import 'task_estimate_modal.dart';
 
 class UnfinishedTasksModal extends StatelessWidget {
   final List<Task> tasks;
-  final TaskStore taskStore;
   final VoidCallback onDismiss;
+  final TaskStore taskStore = getIt<TaskStore>();
 
-  const UnfinishedTasksModal({
+  UnfinishedTasksModal({
     super.key,
     required this.tasks,
-    required this.taskStore,
     required this.onDismiss,
   });
 
@@ -125,7 +125,8 @@ class UnfinishedTasksModal extends StatelessWidget {
 
   Future<void> _handleRestart(BuildContext context, Task task) async {
     final hasValidEstimate =
-        task.estimate != null && task.estimate! >= TaskEstimateModal.minEstimateMinutes;
+        task.estimate != null &&
+        task.estimate! >= TaskEstimateModal.minEstimateMinutes;
     if (hasValidEstimate) {
       await taskStore.startTask(task.id);
       return;
@@ -226,7 +227,9 @@ class _UnfinishedTaskCard extends StatelessWidget {
       padding: EdgeInsets.all(Responsive.spacing(context, 16)),
       decoration: BoxDecoration(
         color: AppColors.cardBackground,
-        borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 16)),
+        borderRadius: BorderRadius.circular(
+          Responsive.borderRadius(context, 16),
+        ),
         border: Border.all(color: AppColors.border, width: 1),
       ),
       child: Column(
@@ -302,14 +305,19 @@ class _ActionChip extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: AppColors.primary.withOpacity(0.1),
-          borderRadius:
-              BorderRadius.circular(Responsive.borderRadius(context, 10)),
+          borderRadius: BorderRadius.circular(
+            Responsive.borderRadius(context, 10),
+          ),
           border: Border.all(color: AppColors.primary.withOpacity(0.3)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: Responsive.iconSize(context, 16), color: AppColors.primary),
+            Icon(
+              icon,
+              size: Responsive.iconSize(context, 16),
+              color: AppColors.primary,
+            ),
             SizedBox(width: Responsive.spacing(context, 6)),
             Text(
               label,
@@ -347,8 +355,9 @@ class _BlockOption extends StatelessWidget {
         padding: EdgeInsets.all(Responsive.spacing(context, 16)),
         decoration: BoxDecoration(
           color: color.withOpacity(0.1),
-          borderRadius:
-              BorderRadius.circular(Responsive.borderRadius(context, 12)),
+          borderRadius: BorderRadius.circular(
+            Responsive.borderRadius(context, 12),
+          ),
           border: Border.all(color: color.withOpacity(0.3)),
         ),
         child: Row(

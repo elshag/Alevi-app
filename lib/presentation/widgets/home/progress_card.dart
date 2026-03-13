@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/task_store.dart';
+import '../../../core/injection/injection.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
@@ -8,12 +9,11 @@ import '../../theme/app_colors.dart';
 import '../common/app_card.dart';
 
 class ProgressCard extends StatelessWidget {
-  final TaskStore taskStore;
-
-  const ProgressCard({super.key, required this.taskStore});
+  const ProgressCard({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final taskStore = getIt<TaskStore>();
     final isTablet = Responsive.isTablet(context);
     return Observer(
       builder: (_) => AppCard(
@@ -33,7 +33,10 @@ class ProgressCard extends StatelessWidget {
                   ),
                   SizedBox(height: Responsive.spacing(context, 8)),
                   Text(
-                    context.l10n.tasksCompleted(taskStore.todayCompletedCount, taskStore.todayTasksForProgress.length),
+                    context.l10n.tasksCompleted(
+                      taskStore.todayCompletedCount,
+                      taskStore.todayTasksForProgress.length,
+                    ),
                     style: context.responsiveTextStyle(
                       fontSize: 14,
                       color: AppColors.textSecondary,
