@@ -28,7 +28,6 @@ import '../widgets/planner/no_tasks_modal.dart';
 import '../widgets/auth/login_modal.dart';
 import '../widgets/common/create_task_fab.dart';
 
-part '../widgets/planner/planner_screen_locked_content.dart';
 part '../widgets/planner/planner_screen_content.dart';
 
 enum PlanPreviewAction { apply, edit, tryAnother }
