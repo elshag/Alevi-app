@@ -30,13 +30,7 @@ abstract class _FocusStore with Store {
   int timeLeft = 25 * 60; // default focus duration in seconds
 
   @observable
-  String mode = "focus";
-
-  @observable
   int focusDurationMinutes = 25;
-
-  @observable
-  int breakDurationMinutes = 5;
 
   @observable
   String? focusIntention;
@@ -54,8 +48,7 @@ abstract class _FocusStore with Store {
   int get seconds => timeLeft % 60;
 
   @computed
-  int get totalDurationSeconds =>
-      mode == "focus" ? focusDurationMinutes * 60 : breakDurationMinutes * 60;
+  int get totalDurationSeconds => focusDurationMinutes * 60;
 
   @computed
   double get progress {
@@ -67,28 +60,15 @@ abstract class _FocusStore with Store {
   void setFocusDurationMinutes(int minutes) {
     if (minutes < 1 || minutes > 120) return;
     focusDurationMinutes = minutes;
-    if (!isRunning && mode == "focus") {
+    if (!isRunning) {
       timeLeft = focusDurationMinutes * 60;
     }
     _persistState();
   }
 
   @action
-  void setBreakDurationMinutes(int minutes) {
-    if (minutes < 1 || minutes > 60) return;
-    breakDurationMinutes = minutes;
-    if (!isRunning && mode == "break") {
-      timeLeft = breakDurationMinutes * 60;
-    }
-    _persistState();
-  }
-
-  @action
   void toggleTimer({String? intention}) {
-    if (!isRunning &&
-        mode == "focus" &&
-        intention != null &&
-        intention.trim().isNotEmpty) {
+    if (!isRunning && intention != null && intention.trim().isNotEmpty) {
       focusIntention = intention.trim();
       _timerStartTime = DateTime.now();
     }
@@ -112,26 +92,8 @@ abstract class _FocusStore with Store {
     _timerStartTime = null;
     _timerEndsAt = null;
     timeLeft = totalDurationSeconds;
-    if (mode == "focus") {
-      focusIntention = null;
-      focusReflection = null;
-    }
-    _persistState();
-  }
-
-  @action
-  void switchMode(String newMode) {
-    mode = newMode;
-    isRunning = false;
-    _stopTimer();
-    _hasShownWarning = false;
-    _timerStartTime = null;
-    _timerEndsAt = null;
-    timeLeft = totalDurationSeconds;
-    if (newMode == "focus") {
-      focusIntention = null;
-      focusReflection = null;
-    }
+    focusIntention = null;
+    focusReflection = null;
     _persistState();
   }
 
@@ -148,9 +110,7 @@ abstract class _FocusStore with Store {
   Future<void> restoreFromPersistence() async {
     final state = await _persistence.load();
     if (state == null) return;
-    mode = state.mode;
     focusDurationMinutes = state.focusDurationMinutes;
-    breakDurationMinutes = state.breakDurationMinutes;
     focusIntention = state.focusIntention;
     if (state.timeLeftSeconds != null) {
       timeLeft = state.timeLeftSeconds!;
@@ -166,7 +126,7 @@ abstract class _FocusStore with Store {
         isRunning = false;
         _timerEndsAt = null;
         timeLeft = 0;
-        if (mode == "focus" && focusIntention != null) {
+        if (focusIntention != null) {
           onTimerComplete?.call();
         }
       } else {
@@ -190,7 +150,7 @@ abstract class _FocusStore with Store {
       isRunning = false;
       _timerEndsAt = null;
       timeLeft = 0;
-      if (mode == "focus" && focusIntention != null) {
+      if (focusIntention != null) {
         onTimerComplete?.call();
       }
       _persistState();
@@ -203,9 +163,7 @@ abstract class _FocusStore with Store {
 
   void _persistState() {
     _persistence.save(
-      mode: mode,
       focusDurationMinutes: focusDurationMinutes,
-      breakDurationMinutes: breakDurationMinutes,
       isRunning: isRunning,
       timerEndsAtMillis: _timerEndsAt?.millisecondsSinceEpoch,
       focusIntention: focusIntention,
@@ -257,7 +215,7 @@ abstract class _FocusStore with Store {
         _stopTimer();
         isRunning = false;
         _timerEndsAt = null;
-        if (mode == "focus" && focusIntention != null) {
+        if (focusIntention != null) {
           onTimerComplete?.call();
         }
         _persistState();

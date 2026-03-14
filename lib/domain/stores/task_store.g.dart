@@ -212,6 +212,21 @@ mixin _$TaskStore on _TaskStore, Store {
     return _$updateTaskAsyncAction.run(() => super.updateTask(task));
   }
 
+  late final _$moveTasksOutsideDayRangeToNextDayAsyncAction = AsyncAction(
+    '_TaskStore.moveTasksOutsideDayRangeToNextDay',
+    context: context,
+  );
+
+  @override
+  Future<int> moveTasksOutsideDayRangeToNextDay(
+    int startMinutes,
+    int endMinutes,
+  ) {
+    return _$moveTasksOutsideDayRangeToNextDayAsyncAction.run(
+      () => super.moveTasksOutsideDayRangeToNextDay(startMinutes, endMinutes),
+    );
+  }
+
   late final _$extendTaskTimeAsyncAction = AsyncAction(
     '_TaskStore.extendTaskTime',
     context: context,

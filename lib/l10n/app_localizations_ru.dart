@@ -97,6 +97,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get taskTitle => 'Название задачи';
 
   @override
+  String get taskTitleRequired => 'Название задачи *';
+
+  @override
   String get whatNeedsToBeDone => 'Что нужно сделать?';
 
   @override
@@ -106,7 +109,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addDetails => 'Добавить детали...';
 
   @override
-  String get timeEstimate => 'Оценка времени (минуты) *';
+  String get timeEstimate => 'Оценка времени (минуты)';
 
   @override
   String get timeEstimateExample => 'например: 30, 60, 120';
@@ -270,6 +273,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сфокусируйтесь на 25 минут, затем сделайте 5-минутный перерыв';
 
   @override
+  String focusFor(int minutes) {
+    return 'Сфокусируйтесь на $minutes минут';
+  }
+
+  @override
   String get welcomeToAlevi => 'Добро пожаловать в Alevi';
 
   @override
@@ -415,6 +423,17 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get pleaseLoginToAddTasks =>
       'Пожалуйста, войдите, чтобы добавлять задачи и получать доступ ко всем функциям.';
+
+  @override
+  String get signInToSeeYourTasks =>
+      'Войдите, чтобы видеть свои задачи и прогресс.';
+
+  @override
+  String get loginToCreateTask => 'Войдите, чтобы создавать задачи';
+
+  @override
+  String get whatYouGetAfterLogin =>
+      'После входа вы получите: задачи, планировщик, отслеживание прогресса и многое другое.';
 
   @override
   String get askMeAnything => 'Спросите меня что угодно...';
@@ -644,6 +663,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dayRangeSaved => 'Диапазон дней успешно сохранен';
+
+  @override
+  String dayRangeSavedWithTasksMoved(int count) {
+    return 'Диапазон дней сохранён. $count задание(й) перенесено на следующий день, так как они были вне ваших новых активных часов.';
+  }
 
   @override
   String get dayRangeNotSet => 'Не установлено';

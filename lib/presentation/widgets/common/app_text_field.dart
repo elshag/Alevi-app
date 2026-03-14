@@ -37,7 +37,7 @@ class AppTextField extends HookWidget {
         ),
         border: Border.all(
           color: controller.text.isNotEmpty
-              ? AppColors.primary
+              ? AppColors.primary.withOpacity(0.2)
               : AppColors.border,
           width: 2,
         ),

@@ -18,7 +18,6 @@ import '../navigation/app_router.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
-import '../widgets/planner/planner_header.dart';
 import '../widgets/planner/timeline_view.dart';
 import '../widgets/planner/unscheduled_tasks_card.dart';
 import '../widgets/home/date_range_selector.dart';
@@ -251,28 +250,17 @@ class PlannerPage extends HookWidget {
       }
     }
 
-    return Observer(
-      builder: (_) {
-        if (!authStore.isAuthenticated) {
-          return const _PlannerLockedContent();
-        }
-
-        return Scaffold(
-          backgroundColor: AppColors.background,
-          body: SafeArea(
-            child: PlannerContent(
-              plannerStore: plannerStore,
-              taskStore: taskStore,
-              scrollController: scrollController,
-              isDragging: isDragging,
-              onAiPlanMyDay: handleAiPlanMyDay,
-            ),
-          ),
-          floatingActionButton: const CreateTaskFAB(),
-          floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerFloat,
-        );
-      },
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: PlannerContent(
+          scrollController: scrollController,
+          isDragging: isDragging,
+          onAiPlanMyDay: handleAiPlanMyDay,
+        ),
+      ),
+      floatingActionButton: const CreateTaskFAB(),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }

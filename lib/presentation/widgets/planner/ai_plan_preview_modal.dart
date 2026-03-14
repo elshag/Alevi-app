@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../domain/entities/draft_plan.dart';
 import '../../../domain/entities/task_status.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';

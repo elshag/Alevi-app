@@ -75,21 +75,6 @@ mixin _$FocusStore on _FocusStore, Store {
     });
   }
 
-  late final _$modeAtom = Atom(name: '_FocusStore.mode', context: context);
-
-  @override
-  String get mode {
-    _$modeAtom.reportRead();
-    return super.mode;
-  }
-
-  @override
-  set mode(String value) {
-    _$modeAtom.reportWrite(value, super.mode, () {
-      super.mode = value;
-    });
-  }
-
   late final _$focusDurationMinutesAtom = Atom(
     name: '_FocusStore.focusDurationMinutes',
     context: context,
@@ -108,28 +93,6 @@ mixin _$FocusStore on _FocusStore, Store {
       super.focusDurationMinutes,
       () {
         super.focusDurationMinutes = value;
-      },
-    );
-  }
-
-  late final _$breakDurationMinutesAtom = Atom(
-    name: '_FocusStore.breakDurationMinutes',
-    context: context,
-  );
-
-  @override
-  int get breakDurationMinutes {
-    _$breakDurationMinutesAtom.reportRead();
-    return super.breakDurationMinutes;
-  }
-
-  @override
-  set breakDurationMinutes(int value) {
-    _$breakDurationMinutesAtom.reportWrite(
-      value,
-      super.breakDurationMinutes,
-      () {
-        super.breakDurationMinutes = value;
       },
     );
   }
@@ -200,18 +163,6 @@ mixin _$FocusStore on _FocusStore, Store {
   }
 
   @override
-  void setBreakDurationMinutes(int minutes) {
-    final _$actionInfo = _$_FocusStoreActionController.startAction(
-      name: '_FocusStore.setBreakDurationMinutes',
-    );
-    try {
-      return super.setBreakDurationMinutes(minutes);
-    } finally {
-      _$_FocusStoreActionController.endAction(_$actionInfo);
-    }
-  }
-
-  @override
   void toggleTimer({String? intention}) {
     final _$actionInfo = _$_FocusStoreActionController.startAction(
       name: '_FocusStore.toggleTimer',
@@ -230,18 +181,6 @@ mixin _$FocusStore on _FocusStore, Store {
     );
     try {
       return super.resetTimer();
-    } finally {
-      _$_FocusStoreActionController.endAction(_$actionInfo);
-    }
-  }
-
-  @override
-  void switchMode(String newMode) {
-    final _$actionInfo = _$_FocusStoreActionController.startAction(
-      name: '_FocusStore.switchMode',
-    );
-    try {
-      return super.switchMode(newMode);
     } finally {
       _$_FocusStoreActionController.endAction(_$actionInfo);
     }
@@ -276,9 +215,7 @@ mixin _$FocusStore on _FocusStore, Store {
     return '''
 isRunning: ${isRunning},
 timeLeft: ${timeLeft},
-mode: ${mode},
 focusDurationMinutes: ${focusDurationMinutes},
-breakDurationMinutes: ${breakDurationMinutes},
 focusIntention: ${focusIntention},
 focusReflection: ${focusReflection},
 minutes: ${minutes},

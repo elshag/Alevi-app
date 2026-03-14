@@ -35,10 +35,11 @@
   "createAccountAction": "Konto erstellen",
   "newTask": "Neue Aufgabe",
   "taskTitle": "Aufgabentitel",
+  "taskTitleRequired": "Aufgabentitel *",
   "whatNeedsToBeDone": "Was muss erledigt werden?",
   "description": "Beschreibung",
   "addDetails": "Details hinzufügen...",
-  "timeEstimate": "Zeitschätzung (Minuten) *",
+  "timeEstimate": "Zeitschätzung (Minuten)",
   "timeEstimateExample": "z.B. 30, 60, 120",
   "priority": "Priorität",
   "quickOptions": "Schnelloptionen",
@@ -90,6 +91,7 @@
   "complete": "Abgeschlossen",
   "timeAboutToExpire": "⏰ Ihre Zeit läuft gleich ab! Noch 10 Sekunden...",
   "focusFor25Minutes": "Konzentrieren Sie sich 25 Minuten lang, dann machen Sie eine 5-minütige Pause",
+  "focusFor": "Konzentrieren Sie sich {minutes} Minuten lang",
   "welcomeToAlevi": "Willkommen bei Alevi",
   "welcomeDescription": "Ihr persönlicher Produktivitätsbegleiter, der Ihnen hilft, fokussiert, organisiert zu bleiben und Ihre Ziele zu erreichen.",
   "focusAchieve": "Fokus & Erfolg",
@@ -136,6 +138,9 @@
   "aiInsightMessage": "Ihre produktivsten Stunden sind zwischen 13-15 Uhr. Ich habe Ihre Tiefenarbeits-Session für diese Zeit geplant.",
   "timeEstimateOptional": "Optional - z.B. 30, 60, 120",
   "pleaseLoginToAddTasks": "Bitte melden Sie sich an, um Aufgaben hinzuzufügen und auf alle Funktionen zuzugreifen.",
+  "signInToSeeYourTasks": "Melden Sie sich an, um Ihre Aufgaben und Ihren Fortschritt zu sehen.",
+  "loginToCreateTask": "Melden Sie sich an, um Aufgaben zu erstellen",
+  "whatYouGetAfterLogin": "Nach der Anmeldung erhalten Sie: Ihre Aufgaben, Planer, Fortschrittsverfolgung und mehr.",
   "askMeAnything": "Fragen Sie mich alles...",
   "relaxFor5Minutes": "Entspannen Sie sich 5 Minuten lang, dann zurück an die Arbeit",
   "youHaveUnplannedTasks": "Sie haben {count} ungeplante Aufgabe{plural}",
@@ -238,6 +243,14 @@
   "editDayRange": "Tagesbereich bearbeiten",
   "saveDayRange": "Tagesbereich speichern",
   "dayRangeSaved": "Tagesbereich erfolgreich gespeichert",
+  "dayRangeSavedWithTasksMoved": "Tagesbereich gespeichert. {count} Aufgabe(n) wurden auf den nächsten Tag verschoben, da sie außerhalb Ihrer neuen aktiven Stunden lagen.",
+  "@dayRangeSavedWithTasksMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dayRangeNotSet": "Nicht festgelegt",
   "activeHoursCardTitle": "Möchten Sie, dass Alevi Ihren Tag besser versteht?",
   "activeHoursCardMessage": "Stellen Sie Ihre aktiven Stunden ein (dauert 10 Sekunden).",
@@ -332,4 +345,3 @@
     }
   }
 }
-

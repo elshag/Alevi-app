@@ -276,6 +276,12 @@ abstract class AppLocalizations {
   /// **'Task Title'**
   String get taskTitle;
 
+  /// No description provided for @taskTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Title *'**
+  String get taskTitleRequired;
+
   /// No description provided for @whatNeedsToBeDone.
   ///
   /// In en, this message translates to:
@@ -297,7 +303,7 @@ abstract class AppLocalizations {
   /// No description provided for @timeEstimate.
   ///
   /// In en, this message translates to:
-  /// **'Time Estimate (minutes) *'**
+  /// **'Time Estimate (minutes)'**
   String get timeEstimate;
 
   /// No description provided for @timeEstimateExample.
@@ -606,6 +612,12 @@ abstract class AppLocalizations {
   /// **'Focus for 25 minutes, then take a 5-minute break'**
   String get focusFor25Minutes;
 
+  /// Focus duration message with dynamic minutes
+  ///
+  /// In en, this message translates to:
+  /// **'Focus for {minutes} minutes'**
+  String focusFor(int minutes);
+
   /// No description provided for @welcomeToAlevi.
   ///
   /// In en, this message translates to:
@@ -881,6 +893,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please login to add tasks and access all features.'**
   String get pleaseLoginToAddTasks;
+
+  /// No description provided for @signInToSeeYourTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see your tasks and track your progress.'**
+  String get signInToSeeYourTasks;
+
+  /// No description provided for @loginToCreateTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to create tasks'**
+  String get loginToCreateTask;
+
+  /// No description provided for @whatYouGetAfterLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'After signing in you\'ll get: your tasks, planner, progress tracking, and more.'**
+  String get whatYouGetAfterLogin;
 
   /// No description provided for @askMeAnything.
   ///
@@ -1295,6 +1325,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day range saved successfully'**
   String get dayRangeSaved;
+
+  /// No description provided for @dayRangeSavedWithTasksMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Day range saved. {count} task(s) were moved to the next day because they were outside your new active hours.'**
+  String dayRangeSavedWithTasksMoved(int count);
 
   /// No description provided for @dayRangeNotSet.
   ///

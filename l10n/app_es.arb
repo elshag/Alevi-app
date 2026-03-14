@@ -35,10 +35,11 @@
   "createAccountAction": "Crear cuenta",
   "newTask": "Nueva tarea",
   "taskTitle": "Título de la tarea",
+  "taskTitleRequired": "Título de la tarea *",
   "whatNeedsToBeDone": "¿Qué necesita hacerse?",
   "description": "Descripción",
   "addDetails": "Agregar detalles...",
-  "timeEstimate": "Estimación de tiempo (minutos) *",
+  "timeEstimate": "Estimación de tiempo (minutos)",
   "timeEstimateExample": "ej: 30, 60, 120",
   "priority": "Prioridad",
   "quickOptions": "Opciones rápidas",
@@ -90,6 +91,7 @@
   "complete": "Completar",
   "timeAboutToExpire": "⏰ ¡Tu tiempo está a punto de expirar! Quedan 10 segundos...",
   "focusFor25Minutes": "Concéntrate durante 25 minutos, luego toma un descanso de 5 minutos",
+  "focusFor": "Concéntrate durante {minutes} minutos",
   "welcomeToAlevi": "Bienvenido a Alevi",
   "welcomeDescription": "Tu compañero personal de productividad que te ayuda a mantenerte concentrado, organizado y alcanzar tus objetivos.",
   "focusAchieve": "Concentración y logros",
@@ -136,6 +138,9 @@
   "aiInsightMessage": "Tus horas más productivas son entre 1-3 PM. He programado tu sesión de trabajo profundo durante este tiempo.",
   "timeEstimateOptional": "Opcional - ej: 30, 60, 120",
   "pleaseLoginToAddTasks": "Por favor, inicia sesión para agregar tareas y acceder a todas las funciones.",
+  "signInToSeeYourTasks": "Inicia sesión para ver tus tareas y tu progreso.",
+  "loginToCreateTask": "Inicia sesión para crear tareas",
+  "whatYouGetAfterLogin": "Después de iniciar sesión tendrás: tus tareas, planificador, seguimiento de progreso y más.",
   "askMeAnything": "Pregúntame cualquier cosa...",
   "relaxFor5Minutes": "Relájate durante 5 minutos, luego vuelve al trabajo",
   "youHaveUnplannedTasks": "Tienes {count} tarea no planificada{plural}",
@@ -238,6 +243,14 @@
   "editDayRange": "Editar rango de días",
   "saveDayRange": "Guardar rango de días",
   "dayRangeSaved": "Rango de días guardado exitosamente",
+  "dayRangeSavedWithTasksMoved": "Rango de días guardado. {count} tarea(s) se movieron al día siguiente porque estaban fuera de tus nuevas horas activas.",
+  "@dayRangeSavedWithTasksMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dayRangeNotSet": "No establecido",
   "activeHoursCardTitle": "¿Quieres que Alevi entienda mejor tu día?",
   "activeHoursCardMessage": "Establece tus horas activas (toma 10 segundos).",
@@ -332,4 +345,3 @@
     }
   }
 }
-

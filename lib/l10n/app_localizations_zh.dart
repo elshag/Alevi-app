@@ -95,6 +95,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get taskTitle => '任务标题';
 
   @override
+  String get taskTitleRequired => '任务标题 *';
+
+  @override
   String get whatNeedsToBeDone => '需要做什么？';
 
   @override
@@ -104,7 +107,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get addDetails => '添加详细信息...';
 
   @override
-  String get timeEstimate => '时间估算（分钟） *';
+  String get timeEstimate => '时间估算（分钟）';
 
   @override
   String get timeEstimateExample => '例如：30、60、120';
@@ -260,6 +263,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get focusFor25Minutes => '专注25分钟，然后休息5分钟';
 
   @override
+  String focusFor(int minutes) {
+    return '专注$minutes分钟';
+  }
+
+  @override
   String get welcomeToAlevi => '欢迎使用 Alevi';
 
   @override
@@ -396,6 +404,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pleaseLoginToAddTasks => '请登录以添加任务并访问所有功能。';
+
+  @override
+  String get signInToSeeYourTasks => '登录以查看您的任务和进度。';
+
+  @override
+  String get loginToCreateTask => '登录以创建任务';
+
+  @override
+  String get whatYouGetAfterLogin => '登录后您将获得：任务、计划器、进度跟踪等。';
 
   @override
   String get askMeAnything => '问我任何问题...';
@@ -611,6 +628,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dayRangeSaved => '日期范围已成功保存';
+
+  @override
+  String dayRangeSavedWithTasksMoved(int count) {
+    return '日期范围已保存。$count 个任务因超出新的活跃时间范围已移至次日。';
+  }
 
   @override
   String get dayRangeNotSet => '未设置';

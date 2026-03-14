@@ -1,8 +1,10 @@
 import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/day_range_store.dart';
+import '../../domain/stores/task_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
@@ -11,44 +13,71 @@ import '../theme/app_colors.dart';
 import '../widgets/day_range_editor.dart';
 
 @RoutePage()
-class DayRangeSetupPage extends StatelessWidget {
+class DayRangeSetupPage extends HookWidget {
   final bool isInitialSetup;
-  final DayRangeStore dayRangeStore = getIt<DayRangeStore>();
-  final AppNavigator appNavigator = getIt<AppNavigator>();
 
-  DayRangeSetupPage({super.key, this.isInitialSetup = false});
-
-  Future<void> _handleSave(BuildContext context) async {
-    final success = await dayRangeStore.saveDayRange();
-
-    if (!context.mounted) return;
-
-    if (success) {
-      if (isInitialSetup) {
-        appNavigator.pop();
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(context.l10n.dayRangeSaved),
-            backgroundColor: AppColors.primary,
-          ),
-        );
-        appNavigator.pop();
-      }
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            dayRangeStore.errorMessage ?? context.l10n.failedToSaveDayRange,
-          ),
-          backgroundColor: AppColors.priorityHigh,
-        ),
-      );
-    }
-  }
+  const DayRangeSetupPage({super.key, this.isInitialSetup = false});
 
   @override
   Widget build(BuildContext context) {
+    final dayRangeStore = useMemoized(() => getIt<DayRangeStore>());
+    final taskStore = useMemoized(() => getIt<TaskStore>());
+    final appNavigator = useMemoized(() => getIt<AppNavigator>());
+    final didSaveRef = useRef(false);
+
+    useEffect(() {
+      return () {
+        if (!didSaveRef.value) {
+          dayRangeStore.resetFromUser();
+        }
+      };
+    }, const []);
+
+    Future<void> handleSave() async {
+      final success = await dayRangeStore.saveDayRange();
+
+      if (!context.mounted) return;
+
+      if (success) {
+        didSaveRef.value = true;
+        final startMinutes =
+            dayRangeStore.startTime.hour * 60 + dayRangeStore.startTime.minute;
+        final endMinutes =
+            dayRangeStore.endTime.hour * 60 + dayRangeStore.endTime.minute;
+        final movedCount = await taskStore.moveTasksOutsideDayRangeToNextDay(
+          startMinutes,
+          endMinutes,
+        );
+
+        if (!context.mounted) return;
+
+        if (isInitialSetup) {
+          appNavigator.pop();
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                movedCount > 0
+                    ? context.l10n.dayRangeSavedWithTasksMoved(movedCount)
+                    : context.l10n.dayRangeSaved,
+              ),
+              backgroundColor: AppColors.primary,
+            ),
+          );
+          appNavigator.pop();
+        }
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              dayRangeStore.errorMessage ?? context.l10n.failedToSaveDayRange,
+            ),
+            backgroundColor: AppColors.priorityHigh,
+          ),
+        );
+      }
+    }
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -107,7 +136,7 @@ class DayRangeSetupPage extends StatelessWidget {
                     child: ElevatedButton(
                       onPressed: dayRangeStore.isLoading
                           ? null
-                          : () => _handleSave(context),
+                          : () => handleSave(),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         padding: EdgeInsets.symmetric(

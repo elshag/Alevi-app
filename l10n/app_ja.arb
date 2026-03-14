@@ -35,10 +35,11 @@
   "createAccountAction": "アカウント作成",
   "newTask": "新しいタスク",
   "taskTitle": "タスクタイトル",
+  "taskTitleRequired": "タスクタイトル *",
   "whatNeedsToBeDone": "何をする必要がありますか？",
   "description": "説明",
   "addDetails": "詳細を追加...",
-  "timeEstimate": "時間見積もり（分） *",
+  "timeEstimate": "時間見積もり（分）",
   "timeEstimateExample": "例：30、60、120",
   "priority": "優先度",
   "quickOptions": "クイックオプション",
@@ -90,6 +91,7 @@
   "complete": "完了",
   "timeAboutToExpire": "⏰ 時間がまもなく終了します！残り10秒...",
   "focusFor25Minutes": "25分間集中し、その後5分間休憩してください",
+  "focusFor": "{minutes}分間集中",
   "welcomeToAlevi": "Aleviへようこそ",
   "welcomeDescription": "集中力を持続し、整理整頓し、目標を達成するための個人用生産性コンパニオン。",
   "focusAchieve": "集中と達成",
@@ -136,6 +138,9 @@
   "aiInsightMessage": "最も生産性の高い時間は午後1時から3時です。この時間にディープワークセッションをスケジュールしました。",
   "timeEstimateOptional": "オプション - 例: 30、60、120",
   "pleaseLoginToAddTasks": "タスクを追加し、すべての機能にアクセスするには、ログインしてください。",
+  "signInToSeeYourTasks": "サインインしてタスクと進捗を確認しましょう。",
+  "loginToCreateTask": "タスクを作成するにはサインイン",
+  "whatYouGetAfterLogin": "サインイン後：タスク、プランナー、進捗トラッキングなどが利用できます。",
   "askMeAnything": "何でも聞いてください...",
   "relaxFor5Minutes": "5分間リラックスしてから、仕事に戻りましょう",
   "youHaveUnplannedTasks": "未計画のタスクが{count}つ{plural}あります",
@@ -238,6 +243,14 @@
   "editDayRange": "日の範囲を編集",
   "saveDayRange": "日の範囲を保存",
   "dayRangeSaved": "日の範囲が正常に保存されました",
+  "dayRangeSavedWithTasksMoved": "日の範囲を保存しました。{count}件のタスクが新しいアクティブ時間外のため翌日に移動されました。",
+  "@dayRangeSavedWithTasksMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dayRangeNotSet": "設定されていません",
   "activeHoursCardTitle": "Aleviにあなたの1日をより良く理解してもらいたいですか？",
   "activeHoursCardMessage": "アクティブな時間を設定してください（10秒かかります）。",
@@ -332,4 +345,3 @@
     }
   }
 }
-

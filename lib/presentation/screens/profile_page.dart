@@ -1,6 +1,7 @@
 import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'dart:async';
@@ -112,9 +113,9 @@ class _UnauthenticatedView extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppColors.gradientIndigo,
+            const Color.fromARGB(255, 105, 92, 137),
             AppColors.gradientPurple,
-            AppColors.gradientPurpleDark,
+            const Color.fromARGB(255, 109, 22, 117),
           ],
         ),
       ),
@@ -136,13 +137,10 @@ class _UnauthenticatedView extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: Responsive.spacing(context, 8)),
-                // Tagline with typing animation
                 _TypingText(text: context.l10n.appTagline),
                 SizedBox(height: Responsive.spacing(context, 60)),
-                // White Card
                 _buildLoginCard(context, authStore, handleGoogleSignIn),
                 SizedBox(height: Responsive.spacing(context, 32)),
-                // Terms Text
                 Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: Responsive.spacing(context, 16),
@@ -375,7 +373,7 @@ class _TypingText extends HookWidget {
 
     return Text(
       displayText.value,
-      style: context.appTheme.body3.copyWith(color: AppColors.textPrimary),
+      style: context.appTheme.subtitle1.copyWith(color: AppColors.white),
     );
   }
 
@@ -401,6 +399,7 @@ class _TypingText extends HookWidget {
     ObjectRef<Timer?> timerRef,
   ) {
     if (currentIndex.value < text.length && isTyping.value) {
+      HapticFeedback.selectionClick();
       displayText.value = text.substring(0, currentIndex.value + 1);
       currentIndex.value++;
 

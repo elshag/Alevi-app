@@ -1,19 +1,17 @@
+import 'package:alevi/core/injection/injection.dart';
 import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/focus_store.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
-import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 
 class DurationSelector extends StatelessWidget {
-  const DurationSelector({super.key, required this.focusStore});
+  DurationSelector({super.key});
 
-  final FocusStore focusStore;
+  final FocusStore focusStore = getIt<FocusStore>();
 
   static const List<int> focusDurationOptions = [15, 25, 45, 60];
-  static const List<int> breakDurationOptions = [5, 10, 15];
 
   @override
   Widget build(BuildContext context) {
@@ -26,38 +24,10 @@ class DurationSelector extends StatelessWidget {
             right: Responsive.spacing(context, 24),
             bottom: Responsive.spacing(context, 16),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.l10n.selectDuration,
-                style: context.appTheme.body3.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              SizedBox(height: Responsive.spacing(context, 8)),
-              Row(
-                children: [
-                  Expanded(
-                    child: _DurationChips(
-                      label: context.l10n.focus,
-                      options: focusDurationOptions,
-                      selectedMinutes: focusStore.focusDurationMinutes,
-                      onSelect: (m) => focusStore.setFocusDurationMinutes(m),
-                    ),
-                  ),
-                  SizedBox(width: Responsive.spacing(context, 12)),
-                  Expanded(
-                    child: _DurationChips(
-                      label: context.l10n.breakMode,
-                      options: breakDurationOptions,
-                      selectedMinutes: focusStore.breakDurationMinutes,
-                      onSelect: (m) => focusStore.setBreakDurationMinutes(m),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+          child: _DurationChips(
+            options: focusDurationOptions,
+            selectedMinutes: focusStore.focusDurationMinutes,
+            onSelect: (m) => focusStore.setFocusDurationMinutes(m),
           ),
         );
       },
@@ -67,13 +37,11 @@ class DurationSelector extends StatelessWidget {
 
 class _DurationChips extends StatelessWidget {
   const _DurationChips({
-    required this.label,
     required this.options,
     required this.selectedMinutes,
     required this.onSelect,
   });
 
-  final String label;
   final List<int> options;
   final int selectedMinutes;
   final ValueChanged<int> onSelect;
@@ -81,15 +49,7 @@ class _DurationChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: context.appTheme.body3.copyWith(
-            color: AppColors.textSecondary,
-          ),
-        ),
-        SizedBox(height: Responsive.spacing(context, 6)),
         Wrap(
           spacing: Responsive.spacing(context, 8),
           runSpacing: Responsive.spacing(context, 6),

@@ -1,4 +1,4 @@
-part of 'home_page.dart';
+part of '../../screens/home_page.dart';
 
 class _QuickActionsSection extends StatelessWidget {
   const _QuickActionsSection();
@@ -62,18 +62,21 @@ class _QuickActionsSection extends StatelessWidget {
 }
 
 class _ActiveTasksTab extends StatelessWidget {
-  const _ActiveTasksTab();
-
+  _ActiveTasksTab();
+  final AuthStore authStore = getIt<AuthStore>();
   @override
   Widget build(BuildContext context) {
     final taskStore = getIt<TaskStore>();
     return Observer(
       builder: (_) {
         final activeTasks = taskStore.todayActivePlannedTasks;
+        final isAuthenticated = authStore.isAuthenticated;
 
         if (activeTasks.isEmpty) {
           return _EmptyTasksPlaceholder(
-            message: context.l10n.noPlannedTasksYet,
+            message: isAuthenticated
+                ? context.l10n.noPlannedTasksYet
+                : context.l10n.signInToSeeYourTasks,
           );
         }
 
@@ -115,8 +118,8 @@ class _ActiveTasksTab extends StatelessWidget {
 }
 
 class _CompletedTasksTab extends StatelessWidget {
-  const _CompletedTasksTab();
-
+  _CompletedTasksTab();
+  final AuthStore authStore = getIt<AuthStore>();
   @override
   Widget build(BuildContext context) {
     final taskStore = getIt<TaskStore>();
@@ -125,10 +128,13 @@ class _CompletedTasksTab extends StatelessWidget {
         final completedTasks = taskStore.todayTasksForProgress
             .where((task) => task.status == TaskStatus.completed)
             .toList();
+        final isAuthenticated = authStore.isAuthenticated;
 
         if (completedTasks.isEmpty) {
           return _EmptyTasksPlaceholder(
-            message: context.l10n.noCompletedTasksYet,
+            message: isAuthenticated
+                ? context.l10n.noCompletedTasksYet
+                : context.l10n.signInToSeeYourTasks,
           );
         }
 

@@ -45,6 +45,7 @@ import 'package:alevi/domain/stores/language_store.dart' as _i238;
 import 'package:alevi/domain/stores/planner_store.dart' as _i925;
 import 'package:alevi/domain/stores/subscription_store.dart' as _i974;
 import 'package:alevi/domain/stores/task_store.dart' as _i226;
+import 'package:alevi/domain/stores/timeline_store.dart' as _i422;
 import 'package:alevi/presentation/navigation/app_router.dart' as _i972;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
@@ -131,7 +132,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i906.AppNavigator>(
       () => _i906.AppNavigator(gh<_i972.AppRouter>()),
     );
-    gh.singleton<_i350.PaywallService>(() => _i350.PaywallService());
     gh.singleton<_i593.AiPlanningService>(
       () => _i593.AiPlanningService(
         gh<_i974.SubscriptionStore>(),
@@ -150,6 +150,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i84.FocusStore>(),
       ),
     );
+    gh.singleton<_i350.PaywallService>(
+      () => _i350.PaywallService(
+        gh<_i974.SubscriptionStore>(),
+        gh<_i906.AppNavigator>(),
+      ),
+    );
     gh.singleton<_i226.TaskStore>(
       () => _i226.TaskStore(
         gh<_i303.TaskFirestoreService>(),
@@ -164,6 +170,10 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.singleton<_i398.AddTaskStore>(
       () => _i398.AddTaskStore(gh<_i226.TaskStore>()),
+    );
+    gh.singleton<_i422.TimelineStore>(
+      () =>
+          _i422.TimelineStore(gh<_i226.TaskStore>(), gh<_i982.DayRangeStore>()),
     );
     return this;
   }

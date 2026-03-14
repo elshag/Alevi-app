@@ -1,3 +1,4 @@
+import 'package:alevi/domain/stores/auth_store.dart';
 import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,6 @@ import '../navigation/app_router.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
-import '../widgets/common/app_header.dart';
 import '../widgets/common/section_title.dart';
 import '../widgets/home/progress_card.dart';
 import '../widgets/home/task_item.dart';
@@ -22,9 +22,10 @@ import '../widgets/task/unfinished_tasks_modal.dart';
 import '../widgets/custom_icons.dart';
 import '../widgets/common/create_task_fab.dart';
 
-part 'home_page_content.dart';
-part 'home_page_components.dart';
-part 'home_page_empty_state.dart';
+part '../widgets/home/home_page_content.dart';
+part '../widgets/home/home_page_components.dart';
+part '../widgets/home/home_page_empty_state.dart';
+part '../widgets/common/app_header.dart';
 
 @RoutePage()
 class HomePage extends HookWidget {

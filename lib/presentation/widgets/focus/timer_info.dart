@@ -1,53 +1,21 @@
-import 'package:alevi/presentation/theme/app_theme.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_mobx/flutter_mobx.dart';
-import '../../../domain/stores/focus_store.dart';
-import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
-import '../../../core/utils/localization_extension.dart';
-import '../../theme/app_colors.dart';
-import '../common/app_card.dart';
+part of '../../screens/focus_page.dart';
 
-class TimerInfo extends StatelessWidget {
-  final FocusStore focusStore;
+class _TimerInfo extends StatelessWidget {
+  _TimerInfo();
 
-  const TimerInfo({super.key, required this.focusStore});
+  final FocusStore _focusStore = getIt<FocusStore>();
 
   @override
   Widget build(BuildContext context) {
     return Observer(
       builder: (_) {
-        final isFocus = focusStore.mode == "focus";
-        final duration = isFocus
-            ? focusStore.focusDurationMinutes
-            : focusStore.breakDurationMinutes;
-        return AppCard(
-          padding: EdgeInsets.all(Responsive.spacing(context, 20)),
-          borderRadius: Responsive.borderRadius(context, 20),
-          backgroundColor: AppColors.cardBackground,
-          boxShadow: null,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                isFocus
-                    ? context.l10n.focusFor25Minutes
-                    : context.l10n.relaxFor5Minutes,
-                style: context.appTheme.body3.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: Responsive.spacing(context, 4)),
-              Text(
-                '$duration min',
-                style: context.appTheme.body3.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
+        final duration = _focusStore.focusDurationMinutes;
+        return Text(
+          context.l10n.focusFor(duration),
+          style: context.appTheme.body3.copyWith(
+            color: AppColors.textSecondary,
           ),
+          textAlign: TextAlign.center,
         );
       },
     );

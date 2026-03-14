@@ -10,7 +10,6 @@ class _PlannerLockedContent extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const PlannerHeader(),
             Expanded(
               child: Center(
                 child: Column(

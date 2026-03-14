@@ -97,6 +97,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get taskTitle => 'Aufgabentitel';
 
   @override
+  String get taskTitleRequired => 'Aufgabentitel *';
+
+  @override
   String get whatNeedsToBeDone => 'Was muss erledigt werden?';
 
   @override
@@ -106,7 +109,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get addDetails => 'Details hinzufügen...';
 
   @override
-  String get timeEstimate => 'Zeitschätzung (Minuten) *';
+  String get timeEstimate => 'Zeitschätzung (Minuten)';
 
   @override
   String get timeEstimateExample => 'z.B. 30, 60, 120';
@@ -272,6 +275,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Konzentrieren Sie sich 25 Minuten lang, dann machen Sie eine 5-minütige Pause';
 
   @override
+  String focusFor(int minutes) {
+    return 'Konzentrieren Sie sich $minutes Minuten lang';
+  }
+
+  @override
   String get welcomeToAlevi => 'Willkommen bei Alevi';
 
   @override
@@ -421,6 +429,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get pleaseLoginToAddTasks =>
       'Bitte melden Sie sich an, um Aufgaben hinzuzufügen und auf alle Funktionen zuzugreifen.';
+
+  @override
+  String get signInToSeeYourTasks =>
+      'Melden Sie sich an, um Ihre Aufgaben und Ihren Fortschritt zu sehen.';
+
+  @override
+  String get loginToCreateTask =>
+      'Melden Sie sich an, um Aufgaben zu erstellen';
+
+  @override
+  String get whatYouGetAfterLogin =>
+      'Nach der Anmeldung erhalten Sie: Ihre Aufgaben, Planer, Fortschrittsverfolgung und mehr.';
 
   @override
   String get askMeAnything => 'Fragen Sie mich alles...';
@@ -649,6 +669,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dayRangeSaved => 'Tagesbereich erfolgreich gespeichert';
+
+  @override
+  String dayRangeSavedWithTasksMoved(int count) {
+    return 'Tagesbereich gespeichert. $count Aufgabe(n) wurden auf den nächsten Tag verschoben, da sie außerhalb Ihrer neuen aktiven Stunden lagen.';
+  }
 
   @override
   String get dayRangeNotSet => 'Nicht festgelegt';

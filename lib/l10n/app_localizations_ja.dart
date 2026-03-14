@@ -95,6 +95,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get taskTitle => 'タスクタイトル';
 
   @override
+  String get taskTitleRequired => 'タスクタイトル *';
+
+  @override
   String get whatNeedsToBeDone => '何をする必要がありますか？';
 
   @override
@@ -104,7 +107,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get addDetails => '詳細を追加...';
 
   @override
-  String get timeEstimate => '時間見積もり（分） *';
+  String get timeEstimate => '時間見積もり（分）';
 
   @override
   String get timeEstimateExample => '例：30、60、120';
@@ -261,6 +264,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get focusFor25Minutes => '25分間集中し、その後5分間休憩してください';
 
   @override
+  String focusFor(int minutes) {
+    return '$minutes分間集中';
+  }
+
+  @override
   String get welcomeToAlevi => 'Aleviへようこそ';
 
   @override
@@ -401,6 +409,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pleaseLoginToAddTasks => 'タスクを追加し、すべての機能にアクセスするには、ログインしてください。';
+
+  @override
+  String get signInToSeeYourTasks => 'サインインしてタスクと進捗を確認しましょう。';
+
+  @override
+  String get loginToCreateTask => 'タスクを作成するにはサインイン';
+
+  @override
+  String get whatYouGetAfterLogin => 'サインイン後：タスク、プランナー、進捗トラッキングなどが利用できます。';
 
   @override
   String get askMeAnything => '何でも聞いてください...';
@@ -618,6 +635,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dayRangeSaved => '日の範囲が正常に保存されました';
+
+  @override
+  String dayRangeSavedWithTasksMoved(int count) {
+    return '日の範囲を保存しました。$count件のタスクが新しいアクティブ時間外のため翌日に移動されました。';
+  }
 
   @override
   String get dayRangeNotSet => '設定されていません';

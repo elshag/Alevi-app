@@ -39,10 +39,11 @@
   "createAccountAction": "Create Account",
   "newTask": "New Task",
   "taskTitle": "Task Title",
+  "taskTitleRequired": "Task Title *",
   "whatNeedsToBeDone": "What needs to be done?",
   "description": "Description",
   "addDetails": "Add details...",
-  "timeEstimate": "Time Estimate (minutes) *",
+  "timeEstimate": "Time Estimate (minutes)",
   "timeEstimateExample": "e.g. 30, 60, 120",
   "priority": "Priority",
   "quickOptions": "Quick Options",
@@ -94,6 +95,15 @@
   "complete": "Complete",
   "timeAboutToExpire": "⏰ Your time is about to expire! 10 seconds remaining...",
   "focusFor25Minutes": "Focus for 25 minutes, then take a 5-minute break",
+  "focusFor": "Focus for {minutes} minutes",
+  "@focusFor": {
+    "description": "Focus duration message with dynamic minutes",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "welcomeToAlevi": "Welcome to Alevi",
   "welcomeDescription": "Your personal productivity companion that helps you stay focused, organized, and achieve your goals.",
   "focusAchieve": "Focus & Achieve",
@@ -140,6 +150,9 @@
   "aiInsightMessage": "Your most productive hours are between 1-3 PM. I've scheduled your deep work session during this time.",
   "timeEstimateOptional": "Optional - e.g. 30, 60, 120",
   "pleaseLoginToAddTasks": "Please login to add tasks and access all features.",
+  "signInToSeeYourTasks": "Sign in to see your tasks and track your progress.",
+  "loginToCreateTask": "Sign in to create tasks",
+  "whatYouGetAfterLogin": "After signing in you'll get: your tasks, planner, progress tracking, and more.",
   "askMeAnything": "Ask me anything...",
   "relaxFor5Minutes": "Relax for 5 minutes, then get back to work",
   "selectDuration": "Select duration",
@@ -247,6 +260,14 @@
   "editDayRange": "Edit Day Range",
   "saveDayRange": "Save Day Range",
   "dayRangeSaved": "Day range saved successfully",
+  "dayRangeSavedWithTasksMoved": "Day range saved. {count} task(s) were moved to the next day because they were outside your new active hours.",
+  "@dayRangeSavedWithTasksMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dayRangeNotSet": "Not set",
   "activeHoursCardTitle": "Want Alevi to understand your day better?",
   "activeHoursCardMessage": "Set your active hours (takes 10 seconds).",

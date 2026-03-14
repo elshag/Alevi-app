@@ -280,6 +280,69 @@ abstract class _TaskStore with Store {
   }
 
   @action
+  Future<int> moveTasksOutsideDayRangeToNextDay(
+    int startMinutes,
+    int endMinutes,
+  ) async {
+    final auth = _authStore.auth;
+    if (auth == null) return 0;
+
+    int movedCount = 0;
+    for (final task in tasks) {
+      if (task.plannedForDate == null || task.startTime == null) {
+        continue;
+      }
+
+      final plannedDate = task.plannedForDate!;
+      final startTime = task.startTime!;
+      if (startTime.year != plannedDate.year ||
+          startTime.month != plannedDate.month ||
+          startTime.day != plannedDate.day) {
+        continue;
+      }
+
+      final taskMinutes = startTime.hour * 60 + startTime.minute;
+      if (taskMinutes >= startMinutes && taskMinutes < endMinutes) {
+        continue;
+      }
+
+      final nextDate = DateTime(
+        plannedDate.year,
+        plannedDate.month,
+        plannedDate.day + 1,
+      );
+      final startHour = startMinutes ~/ 60;
+      final startMin = startMinutes % 60;
+      final newStartTime = DateTime(
+        nextDate.year,
+        nextDate.month,
+        nextDate.day,
+        startHour,
+        startMin,
+      );
+      final duration = task.estimate ?? 30;
+      final newEndTime = newStartTime.add(Duration(minutes: duration));
+      final plannedBlock = _plannedBlockForHour(startHour);
+
+      final updatedTask = task.copyWith(
+        plannedForDate: nextDate,
+        startTime: newStartTime,
+        endTime: newEndTime,
+        plannedBlock: plannedBlock,
+      );
+      await updateTask(updatedTask);
+      movedCount++;
+    }
+    return movedCount;
+  }
+
+  static PlannedBlock _plannedBlockForHour(int hour) {
+    if (hour < 12) return PlannedBlock.morning;
+    if (hour < 18) return PlannedBlock.afternoon;
+    return PlannedBlock.evening;
+  }
+
+  @action
   Future<void> extendTaskTime(String id, int minutes) async {
     final auth = _authStore.auth;
     if (auth == null) return;

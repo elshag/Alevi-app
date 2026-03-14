@@ -1,15 +1,13 @@
 part of '../../screens/add_task_page.dart';
 
 class _AddTaskForm extends StatelessWidget {
-  final AddTaskStore store;
   final TextEditingController titleController;
   final TextEditingController descriptionController;
   final TextEditingController timeEstimateController;
   final String Function() getReminderDisplayText;
   final VoidCallback openReminderPicker;
 
-  const _AddTaskForm({
-    required this.store,
+  _AddTaskForm({
     required this.titleController,
     required this.descriptionController,
     required this.timeEstimateController,
@@ -17,12 +15,13 @@ class _AddTaskForm extends StatelessWidget {
     required this.openReminderPicker,
   });
 
+  final AddTaskStore store = getIt<AddTaskStore>();
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        FormFieldLabel(label: context.l10n.taskTitle),
+        FormFieldLabel(label: context.l10n.taskTitleRequired),
         SizedBox(height: Responsive.spacing(context, 12)),
         AppTextField(
           controller: titleController,
@@ -59,13 +58,8 @@ class _AddTaskForm extends StatelessWidget {
         SizedBox(height: Responsive.spacing(context, 24)),
         FormFieldLabel(label: context.l10n.quickOptions),
         SizedBox(height: Responsive.spacing(context, 12)),
-        QuickOptionItem(
-          icon: CustomIcons.calendar,
-          title: context.l10n.setDueDate,
-          subtitle: context.l10n.today,
-        ),
         Observer(
-          builder: (_) => QuickOptionItem(
+          builder: (_) => _QuickOptionItem(
             icon: CustomIcons.clock,
             title: context.l10n.setReminder,
             subtitle: getReminderDisplayText(),

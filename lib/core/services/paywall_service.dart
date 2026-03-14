@@ -1,13 +1,14 @@
-import 'package:alevi/core/injection/injection.dart';
 import 'package:injectable/injectable.dart';
-import '../../core/services/app_navigator.dart';
+import 'app_navigator.dart';
 import '../../domain/stores/subscription_store.dart';
 import '../../presentation/navigation/app_router.dart';
 
 @singleton
 class PaywallService {
-  final _subscriptionStore = getIt<SubscriptionStore>();
-  final _appNavigator = getIt<AppNavigator>();
+  PaywallService(this._subscriptionStore, this._appNavigator);
+
+  final SubscriptionStore _subscriptionStore;
+  final AppNavigator _appNavigator;
   Future<void> showPaywallIfNeeded({
     bool hasClickedWhatsNext = false,
     bool hasTriedAiPlanner = false,

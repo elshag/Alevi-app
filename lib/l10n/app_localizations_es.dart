@@ -97,6 +97,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taskTitle => 'Título de la tarea';
 
   @override
+  String get taskTitleRequired => 'Título de la tarea *';
+
+  @override
   String get whatNeedsToBeDone => '¿Qué necesita hacerse?';
 
   @override
@@ -106,7 +109,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get addDetails => 'Agregar detalles...';
 
   @override
-  String get timeEstimate => 'Estimación de tiempo (minutos) *';
+  String get timeEstimate => 'Estimación de tiempo (minutos)';
 
   @override
   String get timeEstimateExample => 'ej: 30, 60, 120';
@@ -273,6 +276,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Concéntrate durante 25 minutos, luego toma un descanso de 5 minutos';
 
   @override
+  String focusFor(int minutes) {
+    return 'Concéntrate durante $minutes minutos';
+  }
+
+  @override
   String get welcomeToAlevi => 'Bienvenido a Alevi';
 
   @override
@@ -418,6 +426,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get pleaseLoginToAddTasks =>
       'Por favor, inicia sesión para agregar tareas y acceder a todas las funciones.';
+
+  @override
+  String get signInToSeeYourTasks =>
+      'Inicia sesión para ver tus tareas y tu progreso.';
+
+  @override
+  String get loginToCreateTask => 'Inicia sesión para crear tareas';
+
+  @override
+  String get whatYouGetAfterLogin =>
+      'Después de iniciar sesión tendrás: tus tareas, planificador, seguimiento de progreso y más.';
 
   @override
   String get askMeAnything => 'Pregúntame cualquier cosa...';
@@ -646,6 +665,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dayRangeSaved => 'Rango de días guardado exitosamente';
+
+  @override
+  String dayRangeSavedWithTasksMoved(int count) {
+    return 'Rango de días guardado. $count tarea(s) se movieron al día siguiente porque estaban fuera de tus nuevas horas activas.';
+  }
 
   @override
   String get dayRangeNotSet => 'No establecido';

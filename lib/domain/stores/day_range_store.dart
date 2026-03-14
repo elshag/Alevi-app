@@ -17,7 +17,7 @@ abstract class _DayRangeStore with Store {
 
   void _init() {
     _initializeFromUser();
-    
+
     reaction((_) => _authStore.auth, (auth) {
       _initializeFromUser();
     });
@@ -41,6 +41,13 @@ abstract class _DayRangeStore with Store {
       endTime = const TimeOfDay(hour: 18, minute: 0);
       dailyEstimate = _calculateDuration(startTime, endTime);
     }
+  }
+
+  /// Reloads start/end time and daily estimate from the current user.
+  /// Call this when leaving the day range setup without saving to discard edits.
+  @action
+  void resetFromUser() {
+    _initializeFromUser();
   }
 
   @observable
@@ -114,4 +121,3 @@ abstract class _DayRangeStore with Store {
     }
   }
 }
-

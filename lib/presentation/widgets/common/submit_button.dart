@@ -1,7 +1,6 @@
 import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../theme/app_colors.dart';
 
 class SubmitButton extends StatelessWidget {

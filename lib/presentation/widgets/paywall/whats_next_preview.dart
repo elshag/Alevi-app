@@ -48,7 +48,7 @@ class WhatsNextPreview extends StatelessWidget {
           SizedBox(height: Responsive.spacing(context, 12)),
           _TaskItem(
             title: 'Review emails',
-            time: 'After break',
+            time: '11:00 AM',
             priority: 'Medium',
             priorityColor: AppColors.priorityMedium,
           ),

@@ -97,6 +97,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskTitle => 'Task Title';
 
   @override
+  String get taskTitleRequired => 'Task Title *';
+
+  @override
   String get whatNeedsToBeDone => 'What needs to be done?';
 
   @override
@@ -106,7 +109,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addDetails => 'Add details...';
 
   @override
-  String get timeEstimate => 'Time Estimate (minutes) *';
+  String get timeEstimate => 'Time Estimate (minutes)';
 
   @override
   String get timeEstimateExample => 'e.g. 30, 60, 120';
@@ -267,6 +270,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Focus for 25 minutes, then take a 5-minute break';
 
   @override
+  String focusFor(int minutes) {
+    return 'Focus for $minutes minutes';
+  }
+
+  @override
   String get welcomeToAlevi => 'Welcome to Alevi';
 
   @override
@@ -410,6 +418,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pleaseLoginToAddTasks =>
       'Please login to add tasks and access all features.';
+
+  @override
+  String get signInToSeeYourTasks =>
+      'Sign in to see your tasks and track your progress.';
+
+  @override
+  String get loginToCreateTask => 'Sign in to create tasks';
+
+  @override
+  String get whatYouGetAfterLogin =>
+      'After signing in you\'ll get: your tasks, planner, progress tracking, and more.';
 
   @override
   String get askMeAnything => 'Ask me anything...';
@@ -636,6 +655,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dayRangeSaved => 'Day range saved successfully';
+
+  @override
+  String dayRangeSavedWithTasksMoved(int count) {
+    return 'Day range saved. $count task(s) were moved to the next day because they were outside your new active hours.';
+  }
 
   @override
   String get dayRangeNotSet => 'Not set';

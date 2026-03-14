@@ -1,15 +1,13 @@
 part of planner_screen;
 
 class PlannerContent extends StatelessWidget {
-  final PlannerStore plannerStore;
-  final TaskStore taskStore;
   final ScrollController scrollController;
   final ValueNotifier<bool> isDragging;
   final VoidCallback onAiPlanMyDay;
 
-  const PlannerContent({
-    required this.plannerStore,
-    required this.taskStore,
+  final PlannerStore plannerStore = getIt<PlannerStore>();
+  final TaskStore taskStore = getIt<TaskStore>();
+  PlannerContent({
     required this.scrollController,
     required this.isDragging,
     required this.onAiPlanMyDay,
@@ -21,10 +19,9 @@ class PlannerContent extends StatelessWidget {
       children: [
         Column(
           children: [
-            PlannerHeader(onAiPlanMyDay: onAiPlanMyDay),
             Padding(
               padding: Responsive.horizontalPadding(context),
-              child: DateRangeSelector(plannerStore: plannerStore),
+              child: DateRangeSelector(onAiPlanMyDay: onAiPlanMyDay),
             ),
             SizedBox(height: Responsive.spacing(context, 24)),
             Expanded(
@@ -75,7 +72,6 @@ class PlannerContent extends StatelessWidget {
                                   ),
                                   TimelineView(
                                     schedule: [],
-                                    taskStore: taskStore,
                                     selectedDate: date,
                                     scrollController: scrollController,
                                     isDraggingNotifier: isDragging,
@@ -103,7 +99,6 @@ class PlannerContent extends StatelessWidget {
                                 ),
                                 TimelineView(
                                   schedule: daySchedule,
-                                  taskStore: taskStore,
                                   selectedDate: date,
                                   scrollController: scrollController,
                                   isDraggingNotifier: isDragging,
@@ -121,7 +116,6 @@ class PlannerContent extends StatelessWidget {
                         padding: Responsive.horizontalPadding(context),
                         child: TimelineView(
                           schedule: plannerStore.schedule,
-                          taskStore: taskStore,
                           selectedDate: plannerStore.selectedDate,
                           scrollController: scrollController,
                           isDraggingNotifier: isDragging,

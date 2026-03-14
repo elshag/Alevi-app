@@ -1,4 +1,4 @@
-part of 'home_page.dart';
+part of '../../screens/home_page.dart';
 
 class _EmptyTasksPlaceholder extends StatelessWidget {
   const _EmptyTasksPlaceholder({required this.message});

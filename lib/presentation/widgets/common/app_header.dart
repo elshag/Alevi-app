@@ -1,27 +1,16 @@
-import 'package:flutter/material.dart';
-import '../../../core/utils/responsive.dart';
-import '../../theme/app_colors.dart';
-import '../../theme/app_theme.dart';
+part of '../../screens/home_page.dart';
 
-class AppHeader extends StatelessWidget {
+class _AppHeader extends StatelessWidget {
+  const _AppHeader({required this.title, this.actionIcon, this.onActionTap});
+
   final String title;
   final IconData? actionIcon;
   final VoidCallback? onActionTap;
 
-  const AppHeader({
-    super.key,
-    required this.title,
-    this.actionIcon,
-    this.onActionTap,
-  });
-
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: Responsive.horizontalPadding(context).copyWith(
-        top: Responsive.spacing(context, 20),
-        bottom: Responsive.spacing(context, 20),
-      ),
+      padding: Responsive.horizontalPadding(context),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -36,10 +25,10 @@ class AppHeader extends StatelessWidget {
 }
 
 class _HeaderActionButton extends StatelessWidget {
+  const _HeaderActionButton({required this.icon, required this.onTap});
+
   final IconData icon;
   final VoidCallback onTap;
-
-  const _HeaderActionButton({required this.icon, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

@@ -58,6 +58,13 @@ class LoginModal extends StatelessWidget {
             context.l10n.pleaseLoginToAddTasks,
             style: context.appTheme.body3,
           ),
+          SizedBox(height: Responsive.spacing(context, 12)),
+          Text(
+            context.l10n.whatYouGetAfterLogin,
+            style: context.appTheme.body3.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
           SizedBox(height: Responsive.spacing(context, 32)),
           Observer(
             builder: (_) => _buildGoogleSignInButton(

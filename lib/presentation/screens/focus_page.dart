@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/focus_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/app_navigator.dart';
@@ -11,12 +12,13 @@ import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/screen_header.dart';
-import '../widgets/focus/mode_selector.dart';
-import '../widgets/focus/timer_display.dart';
-import '../widgets/focus/timer_controls.dart';
-import '../widgets/focus/timer_info.dart';
+import '../widgets/custom_icons.dart';
 import '../widgets/focus/duration_selector.dart';
 import '../navigation/app_router.dart';
+
+part '../widgets/focus/timer_info.dart';
+part '../widgets/focus/timer_display.dart';
+part '../widgets/focus/timer_controls.dart';
 
 @RoutePage()
 class FocusPage extends HookWidget {
@@ -148,31 +150,16 @@ class FocusPage extends HookWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    ModeSelector(focusStore: focusStore),
-                    TimerDisplay(
-                      focusStore: focusStore,
-                      pulseScale: pulseScale.value,
-                    ),
+                    _TimerDisplay(pulseScale: pulseScale.value),
                     SizedBox(height: Responsive.spacing(context, 24)),
-                    DurationSelector(focusStore: focusStore),
+                    DurationSelector(),
                     SizedBox(height: Responsive.spacing(context, 36)),
-                    TimerControls(
-                      focusStore: focusStore,
-                      onStartFocus: showIntentionScreen,
-                    ),
+                    _TimerControls(onStartFocus: showIntentionScreen),
                   ],
                 ),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                Responsive.spacing(context, 24),
-                0,
-                Responsive.spacing(context, 24),
-                Responsive.spacing(context, 24),
-              ),
-              child: TimerInfo(focusStore: focusStore),
-            ),
+            _TimerInfo(),
           ],
         ),
       ),

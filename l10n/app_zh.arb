@@ -35,10 +35,11 @@
   "createAccountAction": "创建账户",
   "newTask": "新任务",
   "taskTitle": "任务标题",
+  "taskTitleRequired": "任务标题 *",
   "whatNeedsToBeDone": "需要做什么？",
   "description": "描述",
   "addDetails": "添加详细信息...",
-  "timeEstimate": "时间估算（分钟） *",
+  "timeEstimate": "时间估算（分钟）",
   "timeEstimateExample": "例如：30、60、120",
   "priority": "优先级",
   "quickOptions": "快速选项",
@@ -90,6 +91,7 @@
   "complete": "完成",
   "timeAboutToExpire": "⏰ 您的时间即将到期！还剩10秒...",
   "focusFor25Minutes": "专注25分钟，然后休息5分钟",
+  "focusFor": "专注{minutes}分钟",
   "welcomeToAlevi": "欢迎使用 Alevi",
   "welcomeDescription": "您的个人生产力伙伴，帮助您保持专注、有条理并实现目标。",
   "focusAchieve": "专注与成就",
@@ -136,6 +138,9 @@
   "aiInsightMessage": "您最高效的时间是下午1-3点。我已经在这个时间段为您安排了深度工作会话。",
   "timeEstimateOptional": "可选 - 例如：30、60、120",
   "pleaseLoginToAddTasks": "请登录以添加任务并访问所有功能。",
+  "signInToSeeYourTasks": "登录以查看您的任务和进度。",
+  "loginToCreateTask": "登录以创建任务",
+  "whatYouGetAfterLogin": "登录后您将获得：任务、计划器、进度跟踪等。",
   "askMeAnything": "问我任何问题...",
   "relaxFor5Minutes": "放松5分钟，然后继续工作",
   "youHaveUnplannedTasks": "您有{count}个未计划的任务{plural}",
@@ -238,6 +243,14 @@
   "editDayRange": "编辑日期范围",
   "saveDayRange": "保存日期范围",
   "dayRangeSaved": "日期范围已成功保存",
+  "dayRangeSavedWithTasksMoved": "日期范围已保存。{count} 个任务因超出新的活跃时间范围已移至次日。",
+  "@dayRangeSavedWithTasksMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "dayRangeNotSet": "未设置",
   "activeHoursCardTitle": "想让Alevi更好地了解您的一天吗？",
   "activeHoursCardMessage": "设置您的活跃时间（需要10秒）。",
@@ -332,4 +345,3 @@
     }
   }
 }
-

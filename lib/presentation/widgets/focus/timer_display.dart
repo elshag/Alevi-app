@@ -1,21 +1,10 @@
-import 'package:alevi/presentation/theme/app_theme.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_mobx/flutter_mobx.dart';
-import '../../../domain/stores/focus_store.dart';
-import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
-import '../../../core/utils/localization_extension.dart';
-import '../../theme/app_colors.dart';
+part of '../../screens/focus_page.dart';
 
-class TimerDisplay extends StatelessWidget {
-  final FocusStore focusStore;
+class _TimerDisplay extends StatelessWidget {
+  _TimerDisplay({required this.pulseScale});
+
   final double pulseScale;
-
-  const TimerDisplay({
-    super.key,
-    required this.focusStore,
-    required this.pulseScale,
-  });
+  final FocusStore _focusStore = getIt<FocusStore>();
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +37,7 @@ class TimerDisplay extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    '${focusStore.minutes.toString().padLeft(2, '0')}:${focusStore.seconds.toString().padLeft(2, '0')}',
+                    '${_focusStore.minutes.toString().padLeft(2, '0')}:${_focusStore.seconds.toString().padLeft(2, '0')}',
                     style: context.appTheme.body3
                         .copyWith(color: AppColors.textPrimary, height: 1.0)
                         .copyWith(
@@ -57,9 +46,7 @@ class TimerDisplay extends StatelessWidget {
                   ),
                   SizedBox(height: Responsive.spacing(context, 8)),
                   Text(
-                    focusStore.mode == "focus"
-                        ? context.l10n.stayFocused
-                        : context.l10n.takeABreak,
+                    context.l10n.stayFocused,
                     style: context.appTheme.body3.copyWith(
                       color: AppColors.textSecondary,
                     ),

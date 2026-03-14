@@ -1,19 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_mobx/flutter_mobx.dart';
-import '../../../domain/stores/focus_store.dart';
-import '../../../core/utils/responsive.dart';
-import '../../theme/app_colors.dart';
-import '../custom_icons.dart';
+part of '../../screens/focus_page.dart';
 
-class TimerControls extends StatelessWidget {
-  final FocusStore focusStore;
+class _TimerControls extends StatelessWidget {
+  _TimerControls({this.onStartFocus});
+
   final VoidCallback? onStartFocus;
-
-  const TimerControls({
-    super.key,
-    required this.focusStore,
-    this.onStartFocus,
-  });
+  final FocusStore _focusStore = getIt<FocusStore>();
 
   @override
   Widget build(BuildContext context) {
@@ -23,24 +14,21 @@ class TimerControls extends StatelessWidget {
         children: [
           _ControlButton(
             icon: CustomIcons.rotateCcw,
-            onTap: focusStore.resetTimer,
+            onTap: _focusStore.resetTimer,
           ),
           SizedBox(width: Responsive.spacing(context, 16)),
           _MainControlButton(
-            icon: focusStore.isRunning ? CustomIcons.pause : CustomIcons.play,
+            icon: _focusStore.isRunning ? CustomIcons.pause : CustomIcons.play,
             onTap: () {
-              if (!focusStore.isRunning && 
-                  focusStore.mode == "focus" && 
-                  focusStore.focusIntention == null &&
+              if (!_focusStore.isRunning &&
+                  _focusStore.focusIntention == null &&
                   onStartFocus != null) {
                 onStartFocus!();
               } else {
-                focusStore.toggleTimer();
+                _focusStore.toggleTimer();
               }
             },
           ),
-          SizedBox(width: Responsive.spacing(context, 16)),
-          SizedBox(width: Responsive.iconSize(context, 56)),
         ],
       ),
     );
@@ -48,10 +36,10 @@ class TimerControls extends StatelessWidget {
 }
 
 class _ControlButton extends StatelessWidget {
+  const _ControlButton({required this.icon, required this.onTap});
+
   final IconData icon;
   final VoidCallback onTap;
-
-  const _ControlButton({required this.icon, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -75,10 +63,10 @@ class _ControlButton extends StatelessWidget {
 }
 
 class _MainControlButton extends StatelessWidget {
+  const _MainControlButton({required this.icon, required this.onTap});
+
   final IconData icon;
   final VoidCallback onTap;
-
-  const _MainControlButton({required this.icon, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

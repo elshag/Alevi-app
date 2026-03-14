@@ -1,3 +1,4 @@
+import 'package:alevi/core/injection/injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/planner_store.dart';
@@ -7,13 +8,11 @@ import 'date_range_day_item.dart';
 import 'date_range_stats.dart';
 
 class DateRangeSelector extends StatelessWidget {
-  final PlannerStore plannerStore;
+  final VoidCallback? onAiPlanMyDay;
 
-  const DateRangeSelector({
-    super.key,
-    required this.plannerStore,
-  });
+  DateRangeSelector({super.key, this.onAiPlanMyDay});
 
+  final PlannerStore plannerStore = getIt<PlannerStore>();
   bool _isSameDay(DateTime date1, DateTime date2) {
     return date1.year == date2.year &&
         date1.month == date2.month &&
@@ -35,9 +34,9 @@ class DateRangeSelector extends StatelessWidget {
     final startOfWeek = DateTime(date.year, date.month, date.day);
     final weekday = startOfWeek.weekday;
     final dayOfWeek = weekday == 7 ? 0 : weekday;
-    
+
     final weekStart = startOfWeek.subtract(Duration(days: dayOfWeek));
-    
+
     for (int i = 0; i < 7; i++) {
       days.add(weekStart.add(Duration(days: i)));
     }
@@ -56,9 +55,9 @@ class DateRangeSelector extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             DateRangeHeader(
-              plannerStore: plannerStore,
               selectedDate: selectedDate,
               weekStart: weekDays[0],
+              onAiPlanMyDay: onAiPlanMyDay,
             ),
             SizedBox(height: Responsive.spacing(context, 16)),
             SizedBox(

@@ -1,22 +1,17 @@
-import 'package:alevi/presentation/theme/app_theme.dart';
-import 'package:flutter/material.dart';
-import '../../../core/utils/responsive.dart';
-import '../../theme/app_colors.dart';
-import '../common/app_card.dart';
+part of '../../screens/add_task_page.dart';
 
-class QuickOptionItem extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String? subtitle;
-  final VoidCallback? onTap;
-
-  const QuickOptionItem({
-    super.key,
+class _QuickOptionItem extends StatelessWidget {
+  const _QuickOptionItem({
     required this.icon,
     required this.title,
     this.subtitle,
     this.onTap,
   });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -39,14 +34,14 @@ class QuickOptionItem extends StatelessWidget {
               width: Responsive.iconSize(context, 40),
               height: Responsive.iconSize(context, 40),
               decoration: BoxDecoration(
-                color: AppColors.lightBlue,
+                color: AppColors.textSecondary.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(
                   Responsive.iconSize(context, 20),
                 ),
               ),
               child: Icon(
                 icon,
-                color: AppColors.primary,
+                color: AppColors.textSecondary,
                 size: Responsive.iconSize(context, 20),
               ),
             ),

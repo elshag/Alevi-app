@@ -115,6 +115,18 @@ mixin _$DayRangeStore on _DayRangeStore, Store {
   );
 
   @override
+  void resetFromUser() {
+    final _$actionInfo = _$_DayRangeStoreActionController.startAction(
+      name: '_DayRangeStore.resetFromUser',
+    );
+    try {
+      return super.resetFromUser();
+    } finally {
+      _$_DayRangeStoreActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   void setStartTime(TimeOfDay time) {
     final _$actionInfo = _$_DayRangeStoreActionController.startAction(
       name: '_DayRangeStore.setStartTime',

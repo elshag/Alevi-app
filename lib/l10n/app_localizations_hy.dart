@@ -97,6 +97,9 @@ class AppLocalizationsHy extends AppLocalizations {
   String get taskTitle => 'Առաջադրանքի վերնագիր';
 
   @override
+  String get taskTitleRequired => 'Առաջադրանքի վերնագիր *';
+
+  @override
   String get whatNeedsToBeDone => 'Ի՞նչ է պետք անել:';
 
   @override
@@ -106,7 +109,7 @@ class AppLocalizationsHy extends AppLocalizations {
   String get addDetails => 'Ավելացնել մանրամասներ...';
 
   @override
-  String get timeEstimate => 'Ժամանակի գնահատական (րոպե) *';
+  String get timeEstimate => 'Ժամանակի գնահատական (րոպե)';
 
   @override
   String get timeEstimateExample => 'օր. 30, 60, 120';
@@ -271,6 +274,11 @@ class AppLocalizationsHy extends AppLocalizations {
   String get focusFor25Minutes => 'Կենտրոնացեք 25 րոպե, ապա 5 րոպե հանգստացեք';
 
   @override
+  String focusFor(int minutes) {
+    return 'Կենտրոնացեք $minutes րոպե';
+  }
+
+  @override
   String get welcomeToAlevi => 'Բարի գալուստ Alevi';
 
   @override
@@ -420,6 +428,17 @@ class AppLocalizationsHy extends AppLocalizations {
   @override
   String get pleaseLoginToAddTasks =>
       'Խնդրում ենք մուտք գործել առաջադրանքներ ավելացնելու և բոլոր գործառույթներին մուտք ունենալու համար:';
+
+  @override
+  String get signInToSeeYourTasks =>
+      'Մուտք գործեք՝ ձեր առաջադրանքներն ու առաջընթացը տեսնելու համար:';
+
+  @override
+  String get loginToCreateTask => 'Մուտք գործեք առաջադրանք ստեղծելու համար';
+
+  @override
+  String get whatYouGetAfterLogin =>
+      'Մուտքից հետո կստանաք. ձեր առաջադրանքները, պլանավորիչը, առաջընթացի հաշվարկը և ավելին:';
 
   @override
   String get askMeAnything => 'Հարցրեք ինձ ցանկացած բան...';
@@ -647,6 +666,11 @@ class AppLocalizationsHy extends AppLocalizations {
 
   @override
   String get dayRangeSaved => 'Օրերի միջակայքը հաջողությամբ պահպանվեց';
+
+  @override
+  String dayRangeSavedWithTasksMoved(int count) {
+    return 'Օրերի միջակայքը պահպանվեց: $count առաջադրանք(ներ) տեղափոխվեցին հաջորդ օր, քանի որ դուրս էին ձեր նոր ակտիվ ժամերից:';
+  }
 
   @override
   String get dayRangeNotSet => 'Չի սահմանվել';
