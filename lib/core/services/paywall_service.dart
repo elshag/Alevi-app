@@ -1,15 +1,13 @@
+import 'package:alevi/core/injection/injection.dart';
 import 'package:injectable/injectable.dart';
-import '../../core/services/navigation_service.dart';
-import '../../core/constants/app_routes.dart';
+import '../../core/services/app_navigator.dart';
 import '../../domain/stores/subscription_store.dart';
+import '../../presentation/navigation/app_router.dart';
 
 @singleton
 class PaywallService {
-  final NavigationService _navigationService;
-  final SubscriptionStore _subscriptionStore;
-
-  PaywallService(this._navigationService, this._subscriptionStore);
-
+  final _subscriptionStore = getIt<SubscriptionStore>();
+  final _appNavigator = getIt<AppNavigator>();
   Future<void> showPaywallIfNeeded({
     bool hasClickedWhatsNext = false,
     bool hasTriedAiPlanner = false,
@@ -27,7 +25,7 @@ class PaywallService {
 
     if (shouldShow) {
       _subscriptionStore.markPaywallSeen();
-      _navigationService.push(AppRoutes.paywall);
+      _appNavigator.push(const PaywallRoute());
     }
   }
 
@@ -49,7 +47,6 @@ class PaywallService {
   }
 
   void showPaywall() {
-    _navigationService.push(AppRoutes.paywall);
+    _appNavigator.push(const PaywallRoute());
   }
 }
-

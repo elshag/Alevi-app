@@ -513,6 +513,19 @@ abstract class _TaskStore with Store {
   }
 
   @computed
+  List<Task> get todayActivePlannedTasks {
+    return todayTasks
+        .where(
+          (task) =>
+              (task.status == TaskStatus.todo ||
+                  task.status == TaskStatus.planned ||
+                  task.status == TaskStatus.inProgress) &&
+              !task.isUnplanned,
+        )
+        .toList();
+  }
+
+  @computed
   List<Task> get unfinishedPreviousDayTasks {
     return tasks.where((task) {
       if (task.createdAt == null) return false;

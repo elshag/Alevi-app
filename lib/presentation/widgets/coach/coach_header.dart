@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
@@ -42,14 +43,7 @@ class CoachHeader extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                context.l10n.aiCoach,
-                style: context.responsiveTextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
-              ),
+              Text(context.l10n.aiCoach, style: context.appTheme.title3),
               SizedBox(height: Responsive.spacing(context, 2)),
               Row(
                 children: [
@@ -59,13 +53,7 @@ class CoachHeader extends StatelessWidget {
                     color: AppColors.priorityLow,
                   ),
                   SizedBox(width: Responsive.spacing(context, 6)),
-                  Text(
-                    context.l10n.online,
-                    style: context.responsiveTextStyle(
-                      fontSize: 13,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
+                  Text(context.l10n.online, style: context.appTheme.body3),
                 ],
               ),
             ],

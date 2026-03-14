@@ -1,7 +1,6 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
-import '../../theme/app_colors.dart';
 
 class DateRangeStatCard extends StatelessWidget {
   final String label;
@@ -29,30 +28,14 @@ class DateRangeStatCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(
           Responsive.borderRadius(context, 10),
         ),
-        border: Border(
-          left: BorderSide(color: color, width: 3),
-        ),
+        border: Border(left: BorderSide(color: color, width: 3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: context.responsiveTextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: color.withOpacity(0.8),
-            ),
-          ),
+          Text(label, style: context.appTheme.body3.copyWith(color: color)),
           SizedBox(height: Responsive.spacing(context, 2)),
-          Text(
-            value,
-            style: context.responsiveTextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: color.withOpacity(0.9),
-            ),
-          ),
+          Text(value, style: context.appTheme.body3.copyWith(color: color)),
         ],
       ),
     );

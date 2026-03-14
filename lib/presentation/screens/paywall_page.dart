@@ -1,3 +1,5 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -9,8 +11,9 @@ import '../widgets/common/close_button.dart' as custom;
 import '../widgets/paywall/visual_preview_section.dart';
 import '../../domain/stores/subscription_store.dart';
 
-class PaywallScreen extends HookWidget {
-  const PaywallScreen({super.key});
+@RoutePage()
+class PaywallPage extends HookWidget {
+  const PaywallPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -324,13 +327,7 @@ class _ValuePropositionPage extends StatelessWidget {
                   child: Text(
                     'Transform Your\nProductivity Today',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 32),
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.textPrimary,
-                      height: 1.2,
-                      letterSpacing: -0.5,
-                    ),
+                    style: context.appTheme.title2,
                   ),
                 ),
               );
@@ -375,11 +372,7 @@ class _ValuePropositionPage extends StatelessWidget {
                     child: Text(
                       'AI plans your perfect day in seconds',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 16),
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
+                      style: context.appTheme.body3,
                     ),
                   ),
                 ),
@@ -510,30 +503,18 @@ class _AnimatedBenefitCard extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    emoji,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 32),
-                    ),
-                  ),
+                  Text(emoji, style: context.appTheme.title2),
                   SizedBox(height: Responsive.spacing(context, 8)),
                   Text(
                     title,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 14),
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: context.appTheme.body3,
                   ),
                   SizedBox(height: Responsive.spacing(context, 4)),
                   Text(
                     description,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 11),
-                      color: AppColors.textSecondary,
-                    ),
+                    style: context.appTheme.body3,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -587,14 +568,7 @@ class _FeaturesPreviewPage extends StatelessWidget {
               ),
               SizedBox(width: Responsive.spacing(context, 12)),
               Flexible(
-                child: Text(
-                  'See it in action',
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 22),
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
+                child: Text('See it in action', style: context.appTheme.title2),
               ),
             ],
           ),
@@ -640,11 +614,7 @@ class _TransformationPage extends StatelessWidget {
               Flexible(
                 child: Text(
                   'Your transformation',
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 22),
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
-                  ),
+                  style: context.appTheme.title2,
                 ),
               ),
             ],
@@ -741,22 +711,9 @@ class _TransformationStep extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 16),
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
-              ),
+              Text(title, style: context.appTheme.body3),
               SizedBox(height: Responsive.spacing(context, 4)),
-              Text(
-                description,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 13),
-                  color: AppColors.textSecondary,
-                ),
-              ),
+              Text(description, style: context.appTheme.body3),
             ],
           ),
         ),
@@ -893,14 +850,7 @@ class _SocialProofBanner extends StatelessWidget {
             size: Responsive.iconSize(context, 18),
           ),
           SizedBox(width: Responsive.spacing(context, 8)),
-          Text(
-            'Join 50,000+ productive users',
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 13),
-              fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
-            ),
-          ),
+          Text('Join 50,000+ productive users', style: context.appTheme.body3),
           SizedBox(width: Responsive.spacing(context, 8)),
           Row(
             children: List.generate(
@@ -952,22 +902,11 @@ class _PricingSection extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Choose your plan',
-                        style: TextStyle(
-                          fontSize: Responsive.fontSize(context, 26),
-                          fontWeight: FontWeight.w900,
-                          color: AppColors.textPrimary,
-                          letterSpacing: -0.5,
-                        ),
-                      ),
+                      Text('Choose your plan', style: context.appTheme.title2),
                       SizedBox(height: Responsive.spacing(context, 4)),
                       Text(
                         'Start your 7-day free trial today',
-                        style: TextStyle(
-                          fontSize: Responsive.fontSize(context, 14),
-                          color: AppColors.textSecondary,
-                        ),
+                        style: context.appTheme.body3,
                       ),
                     ],
                   ),
@@ -1132,14 +1071,7 @@ class _EnhancedPricingCard extends HookWidget {
                             ),
                           ],
                         ),
-                        child: Text(
-                          badge!,
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 11),
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
+                        child: Text(badge!, style: context.appTheme.body3),
                       ),
                     ),
                   Padding(
@@ -1153,19 +1085,7 @@ class _EnhancedPricingCard extends HookWidget {
                             children: [
                               Row(
                                 children: [
-                                  Text(
-                                    title,
-                                    style: TextStyle(
-                                      fontSize: Responsive.fontSize(
-                                        context,
-                                        20,
-                                      ),
-                                      fontWeight: FontWeight.w800,
-                                      color: isRecommended
-                                          ? Colors.white
-                                          : AppColors.textPrimary,
-                                    ),
-                                  ),
+                                  Text(title, style: context.appTheme.title2),
                                   if (savings != null) ...[
                                     SizedBox(
                                       width: Responsive.spacing(context, 10),
@@ -1195,16 +1115,7 @@ class _EnhancedPricingCard extends HookWidget {
                                       ),
                                       child: Text(
                                         savings!,
-                                        style: TextStyle(
-                                          fontSize: Responsive.fontSize(
-                                            context,
-                                            12,
-                                          ),
-                                          fontWeight: FontWeight.w700,
-                                          color: isRecommended
-                                              ? Colors.white
-                                              : AppColors.priorityLow,
-                                        ),
+                                        style: context.appTheme.body3,
                                       ),
                                     ),
                                   ],
@@ -1214,19 +1125,7 @@ class _EnhancedPricingCard extends HookWidget {
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    price,
-                                    style: TextStyle(
-                                      fontSize: Responsive.fontSize(
-                                        context,
-                                        32,
-                                      ),
-                                      fontWeight: FontWeight.w900,
-                                      color: isRecommended
-                                          ? Colors.white
-                                          : AppColors.textPrimary,
-                                    ),
-                                  ),
+                                  Text(price, style: context.appTheme.title2),
                                   Padding(
                                     padding: EdgeInsets.only(
                                       top: Responsive.spacing(context, 6),
@@ -1234,18 +1133,7 @@ class _EnhancedPricingCard extends HookWidget {
                                     ),
                                     child: Text(
                                       period,
-                                      style: TextStyle(
-                                        fontSize: Responsive.fontSize(
-                                          context,
-                                          15,
-                                        ),
-                                        fontWeight: FontWeight.w500,
-                                        color: isRecommended
-                                            ? Colors.white.withValues(
-                                                alpha: 0.9,
-                                              )
-                                            : AppColors.textSecondary,
-                                      ),
+                                      style: context.appTheme.body3,
                                     ),
                                   ),
                                 ],
@@ -1360,21 +1248,11 @@ class _TrialInfo extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '7-day free trial',
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 18),
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.primary,
-                  ),
-                ),
+                Text('7-day free trial', style: context.appTheme.title3),
                 SizedBox(height: Responsive.spacing(context, 4)),
                 Text(
                   'Cancel anytime • No commitment • Full access',
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 13),
-                    color: AppColors.textSecondary,
-                  ),
+                  style: context.appTheme.body3,
                 ),
               ],
             ),
@@ -1427,14 +1305,7 @@ class _TrustItem extends StatelessWidget {
           size: Responsive.iconSize(context, 20),
         ),
         SizedBox(height: Responsive.spacing(context, 6)),
-        Text(
-          text,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 11),
-            fontWeight: FontWeight.w600,
-            color: AppColors.textSecondary,
-          ),
-        ),
+        Text(text, style: context.appTheme.body3),
       ],
     );
   }

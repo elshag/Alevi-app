@@ -1,8 +1,8 @@
 import 'dart:math' as math;
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
@@ -115,9 +115,7 @@ class PlanSuccessCelebration extends HookWidget {
                       SizedBox(height: Responsive.spacing(context, 24)),
                       Text(
                         'Your day is planned!',
-                        style: context.responsiveTextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
+                        style: context.appTheme.body3.copyWith(
                           color: AppColors.textPrimary,
                         ),
                         textAlign: TextAlign.center,
@@ -125,8 +123,7 @@ class PlanSuccessCelebration extends HookWidget {
                       SizedBox(height: Responsive.spacing(context, 12)),
                       Text(
                         'AI organized $tasksPlanned task${tasksPlanned == 1 ? '' : 's'} for you',
-                        style: context.responsiveTextStyle(
-                          fontSize: 16,
+                        style: context.appTheme.body3.copyWith(
                           color: AppColors.textSecondary,
                         ),
                         textAlign: TextAlign.center,
@@ -134,8 +131,7 @@ class PlanSuccessCelebration extends HookWidget {
                       SizedBox(height: Responsive.spacing(context, 8)),
                       Text(
                         context.l10n.youCanNowFocus,
-                        style: context.responsiveTextStyle(
-                          fontSize: 14,
+                        style: context.appTheme.body3.copyWith(
                           color: AppColors.textSecondary,
                         ),
                         textAlign: TextAlign.center,

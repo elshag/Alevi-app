@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class CustomIcons {
   static IconData home = Icons.home;
   static IconData calendar = Icons.calendar_today;
+  static IconData eventNote = Icons.event_note;
   static IconData message = Icons.message;
   static IconData plus = Icons.add;
   static IconData sparkles = Icons.auto_awesome;

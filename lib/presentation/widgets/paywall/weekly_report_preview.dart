@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/localization_extension.dart';
@@ -16,10 +17,7 @@ class WeeklyReportPreview extends StatelessWidget {
         borderRadius: BorderRadius.circular(
           Responsive.borderRadius(context, 12),
         ),
-        border: Border.all(
-          color: AppColors.border,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,7 +32,7 @@ class WeeklyReportPreview extends StatelessWidget {
               SizedBox(width: Responsive.spacing(context, 8)),
               Text(
                 context.l10n.weeklyReport,
-                style: TextStyle(
+                style: context.appTheme.body3.copyWith(
                   fontSize: Responsive.fontSize(context, 14),
                   fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
@@ -86,9 +84,7 @@ class WeeklyReportPreview extends StatelessWidget {
               children: [
                 Text(
                   context.l10n.focusImprovement,
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 12),
-                    fontWeight: FontWeight.w600,
+                  style: context.appTheme.body3.copyWith(
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -109,8 +105,7 @@ class WeeklyReportPreview extends StatelessWidget {
                 SizedBox(height: Responsive.spacing(context, 4)),
                 Text(
                   '73% better than last week',
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 11),
+                  style: context.appTheme.body3.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),
@@ -149,9 +144,7 @@ class _StatItem extends StatelessWidget {
         SizedBox(height: Responsive.spacing(context, 6)),
         Text(
           value,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 16),
-            fontWeight: FontWeight.w700,
+          style: context.appTheme.body3.copyWith(
             color: isPositive ? AppColors.priorityLow : AppColors.textPrimary,
           ),
           maxLines: 1,
@@ -160,8 +153,7 @@ class _StatItem extends StatelessWidget {
         SizedBox(height: Responsive.spacing(context, 2)),
         Text(
           label,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 10),
+          style: context.appTheme.body3.copyWith(
             color: AppColors.textSecondary,
           ),
           textAlign: TextAlign.center,
@@ -172,4 +164,3 @@ class _StatItem extends StatelessWidget {
     );
   }
 }
-

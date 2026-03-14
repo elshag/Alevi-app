@@ -1,10 +1,10 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../../domain/entities/task.dart';
 import '../../../domain/stores/task_store.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
@@ -42,10 +42,7 @@ class UnscheduledTasksCard extends HookWidget {
       duration: const Duration(milliseconds: 300),
     );
     final expandAnimation = useMemoized(
-      () => CurvedAnimation(
-        parent: expandController,
-        curve: Curves.easeInOut,
-      ),
+      () => CurvedAnimation(parent: expandController, curve: Curves.easeInOut),
       [expandController],
     );
 
@@ -81,10 +78,7 @@ class UnscheduledTasksCard extends HookWidget {
         builder: (context, value, child) {
           return Transform.translate(
             offset: Offset(0, 20 * (1 - value)),
-            child: Opacity(
-              opacity: value,
-              child: child,
-            ),
+            child: Opacity(opacity: value, child: child),
           );
         },
         child: AppCard(
@@ -127,9 +121,7 @@ class UnscheduledTasksCard extends HookWidget {
                         child: Center(
                           child: Text(
                             '${tasks.length}',
-                            style: context.responsiveTextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
+                            style: context.appTheme.body3.copyWith(
                               color: AppColors.priorityMedium,
                             ),
                           ),
@@ -142,16 +134,13 @@ class UnscheduledTasksCard extends HookWidget {
                           children: [
                             Text(
                               context.l10n.unscheduledTasks,
-                              style: context.responsiveTextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
+                              style: context.appTheme.body3.copyWith(
                                 color: AppColors.textPrimary,
                               ),
                             ),
                             Text(
                               context.l10n.tapToExpand,
-                              style: context.responsiveTextStyle(
-                                fontSize: 12,
+                              style: context.appTheme.body3.copyWith(
                                 color: AppColors.textSecondary,
                               ),
                             ),
@@ -185,25 +174,28 @@ class UnscheduledTasksCard extends HookWidget {
                         ...tasks.asMap().entries.map((entry) {
                           final index = entry.key;
                           final task = entry.value;
-                          final priorityColor = _getPriorityColor(task.priority);
+                          final priorityColor = _getPriorityColor(
+                            task.priority,
+                          );
                           return TweenAnimationBuilder<double>(
                             tween: Tween(begin: 0.0, end: 1.0),
-                            duration: Duration(milliseconds: 200 + (index * 50)),
+                            duration: Duration(
+                              milliseconds: 200 + (index * 50),
+                            ),
                             curve: Curves.easeOutCubic,
                             builder: (context, value, child) {
                               return Transform.translate(
                                 offset: Offset(20 * (1 - value), 0),
-                                child: Opacity(
-                                  opacity: value,
-                                  child: child,
-                                ),
+                                child: Opacity(opacity: value, child: child),
                               );
                             },
                             child: Container(
                               margin: EdgeInsets.only(
                                 bottom: Responsive.spacing(context, 10),
                               ),
-                              padding: EdgeInsets.all(Responsive.spacing(context, 14)),
+                              padding: EdgeInsets.all(
+                                Responsive.spacing(context, 14),
+                              ),
                               decoration: BoxDecoration(
                                 color: AppColors.background,
                                 borderRadius: BorderRadius.circular(
@@ -220,48 +212,62 @@ class UnscheduledTasksCard extends HookWidget {
                                 children: [
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           task.title,
-                                          style: context.responsiveTextStyle(
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.textPrimary,
+                                          style: context.appTheme.body3
+                                              .copyWith(
+                                                color: AppColors.textPrimary,
+                                              ),
+                                        ),
+                                        SizedBox(
+                                          height: Responsive.spacing(
+                                            context,
+                                            4,
                                           ),
                                         ),
-                                        SizedBox(height: Responsive.spacing(context, 4)),
                                         Row(
                                           children: [
                                             Icon(
                                               CustomIcons.clock,
-                                              size: Responsive.iconSize(context, 12),
+                                              size: Responsive.iconSize(
+                                                context,
+                                                12,
+                                              ),
                                               color: AppColors.textSecondary,
                                             ),
-                                            SizedBox(width: Responsive.spacing(context, 4)),
+                                            SizedBox(
+                                              width: Responsive.spacing(
+                                                context,
+                                                4,
+                                              ),
+                                            ),
                                             Text(
                                               task.estimate != null
                                                   ? '${task.estimate}m'
                                                   : context.l10n.noEstimate,
-                                              style: context.responsiveTextStyle(
-                                                fontSize: 12,
-                                                color: AppColors.textSecondary,
-                                              ),
+                                              style: context.appTheme.body3
+                                                  .copyWith(
+                                                    color:
+                                                        AppColors.textSecondary,
+                                                  ),
                                             ),
                                             if (task.priority != 'medium') ...[
                                               Text(
                                                 ' • ',
-                                                style: TextStyle(
-                                                  color: AppColors.border,
-                                                ),
+                                                style: context.appTheme.body3
+                                                    .copyWith(
+                                                      color: AppColors.border,
+                                                    ),
                                               ),
                                               Text(
                                                 task.priority.toUpperCase(),
-                                                style: context.responsiveTextStyle(
-                                                  fontSize: 11,
-                                                  fontWeight: FontWeight.w600,
-                                                  color: priorityColor,
-                                                ),
+                                                style: context.appTheme.body3
+                                                    .copyWith(
+                                                      color: priorityColor,
+                                                    ),
                                               ),
                                             ],
                                           ],
@@ -276,8 +282,14 @@ class UnscheduledTasksCard extends HookWidget {
                                     },
                                     child: Container(
                                       padding: EdgeInsets.symmetric(
-                                        horizontal: Responsive.spacing(context, 12),
-                                        vertical: Responsive.spacing(context, 6),
+                                        horizontal: Responsive.spacing(
+                                          context,
+                                          12,
+                                        ),
+                                        vertical: Responsive.spacing(
+                                          context,
+                                          6,
+                                        ),
                                       ),
                                       decoration: BoxDecoration(
                                         color: priorityColor,
@@ -287,9 +299,7 @@ class UnscheduledTasksCard extends HookWidget {
                                       ),
                                       child: Text(
                                         context.l10n.schedule,
-                                        style: context.responsiveTextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
+                                        style: context.appTheme.body3.copyWith(
                                           color: Colors.white,
                                         ),
                                       ),
@@ -300,7 +310,6 @@ class UnscheduledTasksCard extends HookWidget {
                             ),
                           );
                         }).toList(),
-                       
                       ],
                     ),
                   ),

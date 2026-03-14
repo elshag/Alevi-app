@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../../core/utils/responsive.dart';
@@ -49,14 +50,13 @@ class AppTextField extends HookWidget {
         keyboardType: keyboardType,
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: const TextStyle(color: AppColors.textSecondary),
+          hintStyle: context.appTheme.body3.copyWith(
+            color: AppColors.textSecondary,
+          ),
           border: InputBorder.none,
           contentPadding: EdgeInsets.all(Responsive.spacing(context, 16)),
         ),
-        style: TextStyle(
-          fontSize: Responsive.fontSize(context, 16),
-          color: AppColors.textPrimary,
-        ),
+        style: context.appTheme.body3.copyWith(color: AppColors.textPrimary),
         onChanged: onChanged,
       ),
     );

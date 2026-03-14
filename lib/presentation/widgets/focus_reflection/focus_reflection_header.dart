@@ -1,6 +1,6 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 
@@ -28,20 +28,13 @@ class FocusReflectionHeader extends StatelessWidget {
         SizedBox(height: Responsive.spacing(context, 24)),
         Text(
           context.l10n.focusReflection,
-          style: context.responsiveTextStyle(
-            fontSize: 32,
-            fontWeight: FontWeight.w800,
-            color: AppColors.textPrimary,
-            height: 1.2,
-          ),
+          style: context.appTheme.title2.copyWith(color: AppColors.textPrimary),
         ),
         SizedBox(height: Responsive.spacing(context, 12)),
         Text(
           context.l10n.takeMomentToReflect,
-          style: context.responsiveTextStyle(
-            fontSize: 16,
+          style: context.appTheme.body3.copyWith(
             color: AppColors.textSecondary,
-            height: 1.5,
           ),
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:intl/intl.dart';
@@ -39,16 +40,13 @@ class DateRangeHeader extends StatelessWidget {
                   children: [
                     Text(
                       DateFormat('MMMM yyyy').format(selectedDate),
-                      style: context.responsiveTextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
+                      style: context.appTheme.title2.copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
                     Text(
                       'Week of ${DateFormat('MMM d').format(weekStart)}',
-                      style: context.responsiveTextStyle(
-                        fontSize: 12,
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -72,9 +70,7 @@ class DateRangeHeader extends StatelessWidget {
                   ),
                   child: Text(
                     'Clear',
-                    style: context.responsiveTextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textPrimary,
                     ),
                   ),

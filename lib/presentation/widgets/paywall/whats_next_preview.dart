@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/localization_extension.dart';
@@ -16,10 +17,7 @@ class WhatsNextPreview extends StatelessWidget {
         borderRadius: BorderRadius.circular(
           Responsive.borderRadius(context, 12),
         ),
-        border: Border.all(
-          color: AppColors.border,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,9 +32,7 @@ class WhatsNextPreview extends StatelessWidget {
               SizedBox(width: Responsive.spacing(context, 8)),
               Text(
                 context.l10n.whatsNext,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 14),
-                  fontWeight: FontWeight.w600,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -91,10 +87,7 @@ class _TaskItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(
           Responsive.borderRadius(context, 8),
         ),
-        border: Border.all(
-          color: AppColors.border,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       child: Row(
         children: [
@@ -113,9 +106,7 @@ class _TaskItem extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 14),
-                    fontWeight: FontWeight.w600,
+                  style: context.appTheme.body3.copyWith(
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -130,8 +121,7 @@ class _TaskItem extends StatelessWidget {
                     SizedBox(width: Responsive.spacing(context, 4)),
                     Text(
                       time,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 12),
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -145,4 +135,3 @@ class _TaskItem extends StatelessWidget {
     );
   }
 }
-

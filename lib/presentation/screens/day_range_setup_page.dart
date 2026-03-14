@@ -1,22 +1,22 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/day_range_store.dart';
 import '../../core/injection/injection.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
-import '../../core/services/navigation_service.dart';
+import '../../core/services/app_navigator.dart';
 import '../theme/app_colors.dart';
 import '../widgets/day_range_editor.dart';
 
-class DayRangeSetupScreen extends StatelessWidget {
+@RoutePage()
+class DayRangeSetupPage extends StatelessWidget {
   final bool isInitialSetup;
   final DayRangeStore dayRangeStore = getIt<DayRangeStore>();
-  final NavigationService navigationService = getIt<NavigationService>();
+  final AppNavigator appNavigator = getIt<AppNavigator>();
 
-  DayRangeSetupScreen({
-    super.key,
-    this.isInitialSetup = false,
-  });
+  DayRangeSetupPage({super.key, this.isInitialSetup = false});
 
   Future<void> _handleSave(BuildContext context) async {
     final success = await dayRangeStore.saveDayRange();
@@ -25,7 +25,7 @@ class DayRangeSetupScreen extends StatelessWidget {
 
     if (success) {
       if (isInitialSetup) {
-        navigationService.pop();
+        appNavigator.pop();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -33,7 +33,7 @@ class DayRangeSetupScreen extends StatelessWidget {
             backgroundColor: AppColors.primary,
           ),
         );
-        navigationService.pop();
+        appNavigator.pop();
       }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -55,19 +55,12 @@ class DayRangeSetupScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color: AppColors.textPrimary,
-          ),
-          onPressed: () => navigationService.pop(),
+          icon: Icon(Icons.arrow_back, color: AppColors.textPrimary),
+          onPressed: () => appNavigator.pop(),
         ),
         title: Text(
           context.l10n.setYourDayRange,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 20),
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
-          ),
+          style: context.appTheme.title2,
         ),
       ),
       body: SafeArea(
@@ -85,19 +78,12 @@ class DayRangeSetupScreen extends StatelessWidget {
                   if (isInitialSetup) ...[
                     Text(
                       context.l10n.setYourDayRange,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 28),
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
-                      ),
+                      style: context.appTheme.title2,
                     ),
                     SizedBox(height: Responsive.spacing(context, 12)),
                     Text(
                       context.l10n.dayRangeDescription,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 16),
-                        color: AppColors.textSecondary,
-                      ),
+                      style: context.appTheme.body3,
                     ),
                     SizedBox(height: Responsive.spacing(context, 32)),
                   ],
@@ -140,16 +126,14 @@ class DayRangeSetupScreen extends StatelessWidget {
                               width: Responsive.fontSize(context, 20),
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  Colors.white,
+                                ),
                               ),
                             )
                           : Text(
                               context.l10n.saveDayRange,
-                              style: TextStyle(
-                                fontSize: Responsive.fontSize(context, 16),
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
+                              style: context.appTheme.subtitle1,
                             ),
                     ),
                   ),
@@ -158,14 +142,10 @@ class DayRangeSetupScreen extends StatelessWidget {
                     SizedBox(
                       width: double.infinity,
                       child: TextButton(
-                        onPressed: () => navigationService.pop(),
+                        onPressed: () => appNavigator.pop(),
                         child: Text(
                           context.l10n.skip,
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 16),
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textSecondary,
-                          ),
+                          style: context.appTheme.body3,
                         ),
                       ),
                     ),
@@ -180,4 +160,3 @@ class DayRangeSetupScreen extends StatelessWidget {
     );
   }
 }
-

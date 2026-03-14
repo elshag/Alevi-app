@@ -1,10 +1,9 @@
 import 'package:injectable/injectable.dart';
 import 'package:mobx/mobx.dart';
 
-import '../../domain/entities/task.dart';
-import '../../domain/entities/task_status.dart';
-import '../../domain/stores/task_store.dart';
-import '../../core/injection/injection.dart';
+import '../entities/task.dart';
+import '../entities/task_status.dart';
+import 'task_store.dart';
 part 'add_task_store.g.dart';
 
 @singleton

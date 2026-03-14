@@ -1,9 +1,9 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
-import '../../../core/services/navigation_service.dart';
-import '../../../core/constants/app_routes.dart';
+import '../../../core/services/app_navigator.dart';
+import '../../navigation/app_router.dart';
 import '../../../core/injection/injection.dart';
 import '../../theme/app_colors.dart';
 import '../common/app_card.dart';
@@ -11,14 +11,11 @@ import '../common/app_card.dart';
 class ActiveHoursCard extends StatelessWidget {
   final VoidCallback onDismiss;
 
-  const ActiveHoursCard({
-    super.key,
-    required this.onDismiss,
-  });
+  const ActiveHoursCard({super.key, required this.onDismiss});
 
   @override
   Widget build(BuildContext context) {
-    final navigationService = getIt<NavigationService>();
+    final appNavigator = getIt<AppNavigator>();
 
     return AppCard(
       padding: EdgeInsets.all(Responsive.spacing(context, 20)),
@@ -45,19 +42,15 @@ class ActiveHoursCard extends StatelessWidget {
                   children: [
                     Text(
                       context.l10n.activeHoursCardTitle,
-                      style: context.responsiveTextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
                     SizedBox(height: Responsive.spacing(context, 8)),
                     Text(
                       context.l10n.activeHoursCardMessage,
-                      style: context.responsiveTextStyle(
-                        fontSize: 14,
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textSecondary,
-                        height: 1.4,
                       ),
                     ),
                   ],
@@ -81,16 +74,13 @@ class ActiveHoursCard extends StatelessWidget {
               Expanded(
                 child: OutlinedButton(
                   onPressed: () {
-                    navigationService.push('${AppRoutes.dayRangeSetup}?initial=true');
+                    appNavigator.push(DayRangeSetupRoute(isInitialSetup: true));
                   },
                   style: OutlinedButton.styleFrom(
                     padding: EdgeInsets.symmetric(
                       vertical: Responsive.spacing(context, 12),
                     ),
-                    side: BorderSide(
-                      color: AppColors.primary,
-                      width: 1.5,
-                    ),
+                    side: BorderSide(color: AppColors.primary, width: 1.5),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
                         Responsive.borderRadius(context, 12),
@@ -99,9 +89,7 @@ class ActiveHoursCard extends StatelessWidget {
                   ),
                   child: Text(
                     context.l10n.setActiveHours,
-                    style: context.responsiveTextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.primary,
                     ),
                   ),
@@ -123,9 +111,7 @@ class ActiveHoursCard extends StatelessWidget {
                   ),
                   child: Text(
                     context.l10n.notNow,
-                    style: context.responsiveTextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -138,4 +124,3 @@ class ActiveHoursCard extends StatelessWidget {
     );
   }
 }
-

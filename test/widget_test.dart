@@ -11,7 +11,7 @@ void main() {
     final appRouter = AppRouter();
     final languageStore = getIt<LanguageStore>();
     await languageStore.initialize();
-    await tester.pumpWidget(MyApp(router: appRouter.router, languageStore: languageStore));
+    await tester.pumpWidget(MyApp(routerConfig: appRouter.config()));
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 }

@@ -1,7 +1,7 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 
@@ -56,9 +56,8 @@ class FocusReflectionTextField extends HookWidget {
             onChanged: onChanged,
             decoration: InputDecoration(
               hintText: context.l10n.shareYourThoughts,
-              hintStyle: TextStyle(
-                color: AppColors.textSecondary.withOpacity(0.6),
-                fontSize: Responsive.fontSize(context, 16),
+              hintStyle: context.appTheme.body3.copyWith(
+                color: AppColors.textSecondary,
               ),
               filled: true,
               fillColor: AppColors.cardBackground,
@@ -85,10 +84,8 @@ class FocusReflectionTextField extends HookWidget {
               ),
               contentPadding: EdgeInsets.all(Responsive.spacing(context, 20)),
             ),
-            style: context.responsiveTextStyle(
-              fontSize: 16,
+            style: context.appTheme.body3.copyWith(
               color: AppColors.textPrimary,
-              height: 1.6,
             ),
           ),
         );

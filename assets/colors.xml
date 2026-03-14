@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Red brand -->
+    <color name="red_brand_25">#FDECEB</color>
+    <color name="red_brand_50">#F8C6C2</color>
+    <color name="red_brand_100">#F4A19A</color>
+    <color name="red_brand_200">#F28E86</color>
+    <color name="red_brand_300">#F07B72</color>
+    <color name="red_brand_400">#ED685D</color>
+    <color name="red_brand_500">#E94235</color>
+    <color name="red_brand_600">#D23B30</color>
+    <color name="red_brand_700">#BA352A</color>
+    <color name="red_brand_800">#A32E25</color>
+    <color name="red_brand_850">#8C2820</color>
+    <color name="red_brand_900">#5D1A15</color>
+    <color name="red_brand_950">#2F0D0B</color>
+
+    <!-- Orange brand -->
+    <color name="orange_brand_25">#FEF3EA</color>
+    <color name="orange_brand_50">#FDE7D5</color>
+    <color name="orange_brand_100">#FBCFAC</color>
+    <color name="orange_brand_200">#F8B682</color>
+    <color name="orange_brand_300">#F69E59</color>
+    <color name="orange_brand_400">#F4862F</color>
+    <color name="orange_brand_500">#E46500</color>
+    <color name="orange_brand_600">#CE5B00</color>
+    <color name="orange_brand_700">#B14E00</color>
+    <color name="orange_brand_800">#954200</color>
+    <color name="orange_brand_850">#703100</color>
+    <color name="orange_brand_900">#572600</color>
+    <color name="orange_brand_950">#371800</color>
+
+    <!-- Yellow brand -->
+    <color name="yellow_brand_25">#FEF6EC</color>
+    <color name="yellow_brand_50">#FDEED9</color>
+    <color name="yellow_brand_100">#FDE5C6</color>
+    <color name="yellow_brand_200">#FCDCB3</color>
+    <color name="yellow_brand_300">#FACB8D</color>
+    <color name="yellow_brand_400">#F9B967</color>
+    <color name="yellow_brand_500">#F7A841</color>
+    <color name="yellow_brand_600">#DE973B</color>
+    <color name="yellow_brand_700">#C68634</color>
+    <color name="yellow_brand_800">#AD762E</color>
+    <color name="yellow_brand_850">#946527</color>
+    <color name="yellow_brand_900">#7C5421</color>
+    <color name="yellow_brand_950">#35220A</color>
+
+    <!-- Grey brand -->
+    <color name="grey_brand_25">#FFFFFF</color>
+    <color name="grey_brand_50">#F3F3F3</color>
+    <color name="grey_brand_100">#E7E7E7</color>
+    <color name="grey_brand_200">#CFCFCF</color>
+    <color name="grey_brand_250">#A0A0A0</color>
+    <color name="grey_brand_300">#B8B8B8</color>
+    <color name="grey_brand_400">#A0A0A0</color>
+    <color name="grey_brand_500">#888888</color>
+    <color name="grey_brand_600">#6D6D6D</color>
+    <color name="grey_brand_700">#5F5F5F</color>
+    <color name="grey_brand_800">#525252</color>
+    <color name="grey_brand_850">#444444</color>
+    <color name="grey_brand_900">#2D2D2D</color>
+    <color name="grey_brand_900_opacity80">#CC2D2D2D</color>
+    <color name="grey_brand_950">#141414</color>
+
+    <!-- UI blue -->
+    <color name="ui_blue_25">#E6F7FF</color>
+    <color name="ui_blue_50">#CCEEFF</color>
+    <color name="ui_blue_100">#B3E6FF</color>
+    <color name="ui_blue_200">#99DDFF</color>
+    <color name="ui_blue_300">#4DC4FF</color>
+    <color name="ui_blue_400">#2CBDFF</color>
+    <color name="ui_blue_500">#00AAFF</color>
+    <color name="ui_blue_600">#0099E6</color>
+    <color name="ui_blue_700">#0088CC</color>
+    <color name="ui_blue_800">#0077B3</color>
+    <color name="ui_blue_850">#006699</color>
+    <color name="ui_blue_900">#005580</color>
+    <color name="ui_blue_950">#00334C</color>
+
+    <!-- UI green -->
+    <color name="ui_green_25">#E8F7E9</color>
+    <color name="ui_green_50">#D1EED2</color>
+    <color name="ui_green_100">#B9E6BC</color>
+    <color name="ui_green_200">#8BD68F</color>
+    <color name="ui_green_300">#5DC562</color>
+    <color name="ui_green_400">#45BD4B</color>
+    <color name="ui_green_500">#17AC1E</color>
+    <color name="ui_green_600">#159B1B</color>
+    <color name="ui_green_700">#107815</color>
+    <color name="ui_green_800">#0E6712</color>
+    <color name="ui_green_850">#0C560F</color>
+    <color name="ui_green_900">#073409</color>
+    <color name="ui_green_950">#011B02</color>
+
+    <!-- UI red -->
+    <color name="ui_red_25">#FBE7E7</color>
+    <color name="ui_red_50">#F2B6B6</color>
+    <color name="ui_red_100">#EA8585</color>
+    <color name="ui_red_200">#E66C6D</color>
+    <color name="ui_red_300">#E25454</color>
+    <color name="ui_red_400">#DD3B3C</color>
+    <color name="ui_red_500">#D50A0B</color>
+    <color name="ui_red_600">#C0090A</color>
+    <color name="ui_red_700">#AA0809</color>
+    <color name="ui_red_800">#950708</color>
+    <color name="ui_red_850">#800607</color>
+    <color name="ui_red_900">#6B0506</color>
+    <color name="ui_red_950">#400303</color>
+
+    <!-- White -->
+    <color name="white">#FFFFFF</color>
+
+    <!-- Black -->
+    <color name="black">#000000</color>
+    <color name="black_20">#33000000</color>
+    <color name="black_30">#4D000000</color>
+
+    <color name="transparent">#00000000</color>
+</resources>

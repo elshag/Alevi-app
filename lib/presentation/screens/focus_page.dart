@@ -1,10 +1,12 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../domain/stores/focus_store.dart';
 import '../../core/injection/injection.dart';
-import '../../core/services/navigation_service.dart';
+import '../../core/services/app_navigator.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
@@ -14,15 +16,16 @@ import '../widgets/focus/timer_display.dart';
 import '../widgets/focus/timer_controls.dart';
 import '../widgets/focus/timer_info.dart';
 import '../widgets/focus/duration_selector.dart';
-import '../../core/constants/app_routes.dart';
+import '../navigation/app_router.dart';
 
-class FocusScreen extends HookWidget {
-  const FocusScreen({super.key});
+@RoutePage()
+class FocusPage extends HookWidget {
+  const FocusPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final focusStore = getIt<FocusStore>();
-    final navigationService = getIt<NavigationService>();
+    final appNavigator = getIt<AppNavigator>();
     final pulseScale = useState<double>(1.0);
     final appLifecycleState = useAppLifecycleState();
 
@@ -51,10 +54,7 @@ class FocusScreen extends HookWidget {
               Expanded(
                 child: Text(
                   context.l10n.timeAboutToExpire,
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 14),
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: context.appTheme.body3,
                 ),
               ),
             ],
@@ -73,18 +73,25 @@ class FocusScreen extends HookWidget {
     }
 
     void showIntentionScreen() {
-      navigationService.push(AppRoutes.focusIntention);
+      appNavigator.push(
+        FocusIntentionRoute(
+          onConfirm: (intention) =>
+              focusStore.toggleTimer(intention: intention),
+          onCancel: () {},
+        ),
+      );
     }
 
     void showReflectionScreen() {
       if (!context.mounted || focusStore.focusIntention == null) return;
 
       final intention = focusStore.focusIntention!;
-      final uri = Uri(
-        path: AppRoutes.focusReflection,
-        queryParameters: {'intention': intention},
+      appNavigator.push(
+        FocusReflectionRoute(
+          intention: intention,
+          onConfirm: (reflection) => focusStore.setFocusReflection(reflection),
+        ),
       );
-      navigationService.push(uri.toString());
     }
 
     useEffect(() {
@@ -134,7 +141,7 @@ class FocusScreen extends HookWidget {
           children: [
             ScreenHeader(
               title: context.l10n.focusMode,
-              onClose: () => navigationService.pop(),
+              onClose: () => appNavigator.pop(),
             ),
             Expanded(
               child: Center(

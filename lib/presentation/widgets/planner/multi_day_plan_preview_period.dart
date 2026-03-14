@@ -29,14 +29,7 @@ class _MultiDayPlanPeriod extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: context.responsiveTextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: color,
-                ),
-              ),
+              Text(title, style: context.appTheme.body3.copyWith(color: color)),
               SizedBox(height: Responsive.spacing(context, 4)),
               ...tasks.map(
                 (item) => Padding(
@@ -45,8 +38,7 @@ class _MultiDayPlanPeriod extends StatelessWidget {
                   ),
                   child: Text(
                     '• ${item.task.title}',
-                    style: context.responsiveTextStyle(
-                      fontSize: 12,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textPrimary,
                     ),
                   ),

@@ -1,11 +1,12 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../core/utils/responsive.dart';
-import '../../core/utils/responsive_text_styles.dart';
 import '../../core/utils/localization_extension.dart';
 import '../../core/injection/injection.dart';
-import '../../core/services/navigation_service.dart';
+import '../../core/services/app_navigator.dart';
 import '../../domain/stores/focus_reflection_store.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/screen_header.dart';
@@ -18,8 +19,9 @@ import '../widgets/focus_reflection/focus_reflection_ai_feedback_card.dart';
 import '../widgets/focus_reflection/focus_reflection_loading_card.dart';
 import '../widgets/focus_reflection/focus_reflection_close_button.dart';
 
-class FocusReflectionScreen extends HookWidget {
-  const FocusReflectionScreen({
+@RoutePage()
+class FocusReflectionPage extends HookWidget {
+  const FocusReflectionPage({
     super.key,
     required this.intention,
     required this.onConfirm,
@@ -49,7 +51,7 @@ class FocusReflectionScreen extends HookWidget {
           ),
       [animationController],
     );
-    final navigationService = getIt<NavigationService>();
+    final appNavigator = getIt<AppNavigator>();
     final reflectionStore = getIt<FocusReflectionStore>();
 
     useEffect(() {
@@ -66,17 +68,17 @@ class FocusReflectionScreen extends HookWidget {
         });
       } else {
         onConfirm('');
-        navigationService.pop();
+        appNavigator.pop();
       }
     }
 
     void handleSkip() {
       onConfirm('');
-      navigationService.pop();
+      appNavigator.pop();
     }
 
     void handleCloseAfterAssessment() {
-      navigationService.pop();
+      appNavigator.pop();
     }
 
     void onTextChanged(String value) {
@@ -146,8 +148,7 @@ class FocusReflectionScreen extends HookWidget {
                               SizedBox(height: Responsive.spacing(context, 16)),
                               Text(
                                 'Waiting for assessment...',
-                                style: context.responsiveTextStyle(
-                                  fontSize: 14,
+                                style: context.appTheme.body3.copyWith(
                                   color: AppColors.textSecondary,
                                 ),
                               ),

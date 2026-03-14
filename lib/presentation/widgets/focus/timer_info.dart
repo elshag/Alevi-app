@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/focus_store.dart';
@@ -32,20 +33,16 @@ class TimerInfo extends StatelessWidget {
                 isFocus
                     ? context.l10n.focusFor25Minutes
                     : context.l10n.relaxFor5Minutes,
-                style: context.responsiveTextStyle(
-                  fontSize: 14,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textSecondary,
-                  height: 1.4,
                 ),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: Responsive.spacing(context, 4)),
               Text(
                 '$duration min',
-                style: context.responsiveTextStyle(
-                  fontSize: 12,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w600,
                 ),
                 textAlign: TextAlign.center,
               ),

@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:intl/intl.dart';
@@ -49,9 +50,7 @@ class CalendarStrip extends StatelessWidget {
                   children: [
                     Text(
                       'Selected: $startStr → $endStr ($days days)',
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 14),
-                        fontWeight: FontWeight.w600,
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -72,10 +71,21 @@ class CalendarStrip extends StatelessWidget {
               final date = dates[index];
               return Observer(
                 builder: (_) {
-                  final isSelected = _isSameDay(date, plannerStore.selectedDate);
-                  final isInRange = _isInRange(date, plannerStore.rangeStart, plannerStore.rangeEnd);
-                  final isRangeStart = plannerStore.rangeStart != null && _isSameDay(date, plannerStore.rangeStart!);
-                  final isRangeEnd = plannerStore.rangeEnd != null && _isSameDay(date, plannerStore.rangeEnd!);
+                  final isSelected = _isSameDay(
+                    date,
+                    plannerStore.selectedDate,
+                  );
+                  final isInRange = _isInRange(
+                    date,
+                    plannerStore.rangeStart,
+                    plannerStore.rangeEnd,
+                  );
+                  final isRangeStart =
+                      plannerStore.rangeStart != null &&
+                      _isSameDay(date, plannerStore.rangeStart!);
+                  final isRangeEnd =
+                      plannerStore.rangeEnd != null &&
+                      _isSameDay(date, plannerStore.rangeEnd!);
                   return _DateItem(
                     date: date,
                     isSelected: isSelected,
@@ -116,7 +126,7 @@ class _DateItem extends StatelessWidget {
     final isToday = date.day == DateTime.now().day;
     final isRangeEdge = isRangeStart || isRangeEnd;
     final shouldHighlight = isSelected || isInRange || isRangeEdge;
-    
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -150,18 +160,14 @@ class _DateItem extends StatelessWidget {
           children: [
             Text(
               DateFormat('EEE').format(date),
-              style: TextStyle(
-                fontSize: Responsive.fontSize(context, 12),
-                fontWeight: FontWeight.w600,
+              style: context.appTheme.body3.copyWith(
                 color: shouldHighlight ? Colors.white : AppColors.textSecondary,
               ),
             ),
             SizedBox(height: Responsive.spacing(context, 4)),
             Text(
               '${date.day}',
-              style: TextStyle(
-                fontSize: Responsive.fontSize(context, 20),
-                fontWeight: FontWeight.w700,
+              style: context.appTheme.body3.copyWith(
                 color: shouldHighlight ? Colors.white : AppColors.textPrimary,
               ),
             ),

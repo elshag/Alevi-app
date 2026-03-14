@@ -1,6 +1,6 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 
@@ -14,19 +14,13 @@ class FocusReflectionQuestion extends StatelessWidget {
       children: [
         Text(
           context.l10n.howDidItGo,
-          style: context.responsiveTextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
-          ),
+          style: context.appTheme.title2.copyWith(color: AppColors.textPrimary),
         ),
         SizedBox(height: Responsive.spacing(context, 12)),
         Text(
           context.l10n.reflectionQuestion,
-          style: context.responsiveTextStyle(
-            fontSize: 16,
+          style: context.appTheme.body3.copyWith(
             color: AppColors.textSecondary,
-            height: 1.6,
           ),
         ),
       ],

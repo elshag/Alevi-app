@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../../domain/entities/message.dart';
@@ -77,10 +78,8 @@ class MessageBubble extends HookWidget {
                   children: [
                     Text(
                       message.text,
-                      style: context.responsiveTextStyle(
-                        fontSize: 15,
+                      style: context.appTheme.body3.copyWith(
                         color: isUser ? Colors.white : AppColors.textPrimary,
-                        height: 1.5,
                       ),
                     ),
                     if (!isUser && message.taskSuggestion != null) ...[
@@ -97,8 +96,7 @@ class MessageBubble extends HookWidget {
                 ),
                 child: Text(
                   message.time,
-                  style: context.responsiveTextStyle(
-                    fontSize: 12,
+                  style: context.appTheme.body3.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),
@@ -149,9 +147,7 @@ class MessageBubble extends HookWidget {
                 children: [
                   Text(
                     suggestion.title,
-                    style: context.responsiveTextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textPrimary,
                     ),
                     maxLines: 1,
@@ -162,8 +158,7 @@ class MessageBubble extends HookWidget {
                     SizedBox(height: Responsive.spacing(context, 4)),
                     Text(
                       suggestion.description!,
-                      style: context.responsiveTextStyle(
-                        fontSize: 12,
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textSecondary,
                       ),
                       maxLines: 2,

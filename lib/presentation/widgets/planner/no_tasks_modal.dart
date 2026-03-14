@@ -1,6 +1,6 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
@@ -8,10 +8,7 @@ import '../custom_icons.dart';
 class NoTasksModal extends StatelessWidget {
   final VoidCallback onCreateTask;
 
-  const NoTasksModal({
-    super.key,
-    required this.onCreateTask,
-  });
+  const NoTasksModal({super.key, required this.onCreateTask});
 
   @override
   Widget build(BuildContext context) {
@@ -54,9 +51,7 @@ class NoTasksModal extends StatelessWidget {
               SizedBox(height: Responsive.spacing(context, 24)),
               Text(
                 context.l10n.noTasksToPlan,
-                style: context.responsiveTextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textPrimary,
                 ),
                 textAlign: TextAlign.center,
@@ -64,8 +59,7 @@ class NoTasksModal extends StatelessWidget {
               SizedBox(height: Responsive.spacing(context, 12)),
               Text(
                 context.l10n.createTasksFirstMessage,
-                style: context.responsiveTextStyle(
-                  fontSize: 16,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textSecondary,
                 ),
                 textAlign: TextAlign.center,
@@ -93,16 +87,11 @@ class NoTasksModal extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
-                        Icons.add,
-                        size: Responsive.iconSize(context, 20),
-                      ),
+                      Icon(Icons.add, size: Responsive.iconSize(context, 20)),
                       SizedBox(width: Responsive.spacing(context, 8)),
                       Text(
                         context.l10n.createTask,
-                        style: context.responsiveTextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                        style: context.appTheme.body3.copyWith(
                           color: Colors.white,
                         ),
                       ),
@@ -128,9 +117,7 @@ class NoTasksModal extends StatelessWidget {
                   ),
                   child: Text(
                     context.l10n.cancel,
-                    style: context.responsiveTextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textPrimary,
                     ),
                   ),
@@ -143,4 +130,3 @@ class NoTasksModal extends StatelessWidget {
     );
   }
 }
-

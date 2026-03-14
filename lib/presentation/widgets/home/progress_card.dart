@@ -3,9 +3,9 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/task_store.dart';
 import '../../../core/injection/injection.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_theme.dart';
 import '../common/app_card.dart';
 
 class ProgressCard extends StatelessWidget {
@@ -25,11 +25,9 @@ class ProgressCard extends StatelessWidget {
                 children: [
                   Text(
                     context.l10n.todaysProgress,
-                    style: context.responsiveTextStyle(
-                      fontSize: isTablet ? 18 : 16,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: isTablet
+                        ? context.appTheme.title3
+                        : context.appTheme.subtitle1,
                   ),
                   SizedBox(height: Responsive.spacing(context, 8)),
                   Text(
@@ -37,10 +35,7 @@ class ProgressCard extends StatelessWidget {
                       taskStore.todayCompletedCount,
                       taskStore.todayTasksForProgress.length,
                     ),
-                    style: context.responsiveTextStyle(
-                      fontSize: 14,
-                      color: AppColors.textSecondary,
-                    ),
+                    style: context.appTheme.body3Secondary,
                   ),
                   SizedBox(height: Responsive.spacing(context, 16)),
                   _ProgressBar(progress: taskStore.progress),
@@ -105,11 +100,8 @@ class _ProgressCircle extends StatelessWidget {
       child: Center(
         child: Text(
           "${progress.round()}%",
-          style: context.responsiveTextStyle(
-            fontSize: isTablet ? 28 : 24,
-            fontWeight: FontWeight.w700,
-            color: AppColors.primary,
-          ),
+          style: (isTablet ? context.appTheme.title2 : context.appTheme.title3)
+              .copyWith(color: AppColors.primary),
         ),
       ),
     );

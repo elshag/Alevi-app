@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
@@ -53,11 +54,7 @@ class FocusReflectionCloseButton extends StatelessWidget {
                   SizedBox(width: Responsive.spacing(context, 8)),
                   Text(
                     'Got it, thanks!',
-                    style: context.responsiveTextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
+                    style: context.appTheme.body3.copyWith(color: Colors.white),
                   ),
                 ],
               ),

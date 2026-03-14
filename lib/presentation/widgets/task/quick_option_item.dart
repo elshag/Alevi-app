@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../theme/app_colors.dart';
@@ -53,9 +54,7 @@ class QuickOptionItem extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 15),
-                  fontWeight: FontWeight.w500,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -63,8 +62,7 @@ class QuickOptionItem extends StatelessWidget {
             if (subtitle != null)
               Text(
                 subtitle!,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 14),
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textSecondary,
                 ),
               ),

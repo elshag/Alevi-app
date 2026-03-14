@@ -68,12 +68,7 @@ class PlannerContent extends StatelessWidget {
                                     ),
                                     child: Text(
                                       DateFormat('MMM d, yyyy').format(date),
-                                      style: TextStyle(
-                                        fontSize: Responsive.fontSize(
-                                          context,
-                                          20,
-                                        ),
-                                        fontWeight: FontWeight.w700,
+                                      style: context.appTheme.body3.copyWith(
                                         color: AppColors.textPrimary,
                                       ),
                                     ),
@@ -101,12 +96,7 @@ class PlannerContent extends StatelessWidget {
                                   ),
                                   child: Text(
                                     DateFormat('MMM d, yyyy').format(date),
-                                    style: TextStyle(
-                                      fontSize: Responsive.fontSize(
-                                        context,
-                                        20,
-                                      ),
-                                      fontWeight: FontWeight.w700,
+                                    style: context.appTheme.body3.copyWith(
                                       color: AppColors.textPrimary,
                                     ),
                                   ),

@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/localization_extension.dart';
@@ -16,10 +17,7 @@ class AiConversationPreview extends StatelessWidget {
         borderRadius: BorderRadius.circular(
           Responsive.borderRadius(context, 12),
         ),
-        border: Border.all(
-          color: AppColors.border,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,29 +41,18 @@ class AiConversationPreview extends StatelessWidget {
               SizedBox(width: Responsive.spacing(context, 12)),
               Text(
                 context.l10n.aiConversation,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 14),
-                  fontWeight: FontWeight.w600,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
             ],
           ),
           SizedBox(height: Responsive.spacing(context, 16)),
-          _MessageBubble(
-            text: context.l10n.whatShouldIDoNow,
-            isUser: true,
-          ),
+          _MessageBubble(text: context.l10n.whatShouldIDoNow, isUser: true),
           SizedBox(height: Responsive.spacing(context, 8)),
-          _MessageBubble(
-            text: context.l10n.basedOnSchedule,
-            isUser: false,
-          ),
+          _MessageBubble(text: context.l10n.basedOnSchedule, isUser: false),
           SizedBox(height: Responsive.spacing(context, 8)),
-          _MessageBubble(
-            text: context.l10n.afterBreakMessage,
-            isUser: false,
-          ),
+          _MessageBubble(text: context.l10n.afterBreakMessage, isUser: false),
         ],
       ),
     );
@@ -76,10 +63,7 @@ class _MessageBubble extends StatelessWidget {
   final String text;
   final bool isUser;
 
-  const _MessageBubble({
-    required this.text,
-    required this.isUser,
-  });
+  const _MessageBubble({required this.text, required this.isUser});
 
   @override
   Widget build(BuildContext context) {
@@ -101,9 +85,7 @@ class _MessageBubble extends StatelessWidget {
         ),
         child: Text(
           text,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 13),
-            fontWeight: FontWeight.w500,
+          style: context.appTheme.body3.copyWith(
             color: isUser ? Colors.white : AppColors.textPrimary,
           ),
         ),
@@ -111,4 +93,3 @@ class _MessageBubble extends StatelessWidget {
     );
   }
 }
-

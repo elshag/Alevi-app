@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/focus_store.dart';
@@ -30,9 +31,7 @@ class DurationSelector extends StatelessWidget {
             children: [
               Text(
                 context.l10n.selectDuration,
-                style: context.responsiveTextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textSecondary,
                 ),
               ),
@@ -86,9 +85,7 @@ class _DurationChips extends StatelessWidget {
       children: [
         Text(
           label,
-          style: context.responsiveTextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
+          style: context.appTheme.body3.copyWith(
             color: AppColors.textSecondary,
           ),
         ),
@@ -115,9 +112,7 @@ class _DurationChips extends StatelessWidget {
                     ),
                     child: Text(
                       '$m min',
-                      style: context.responsiveTextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                      style: context.appTheme.body3.copyWith(
                         color: selectedMinutes == m
                             ? Colors.white
                             : AppColors.textSecondary,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_theme.dart';
 import '../common/app_card.dart';
 
 class QuickActionCard extends StatelessWidget {
@@ -48,14 +48,7 @@ class QuickActionCard extends StatelessWidget {
               ),
             ),
             SizedBox(height: Responsive.spacing(context, 12)),
-            Text(
-              title,
-              style: context.responsiveTextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
-              ),
-            ),
+            Text(title, style: context.appTheme.subtitle2),
           ],
         ),
       ),

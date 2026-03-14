@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_theme.dart';
 import 'close_button.dart' as custom;
 
 class ScreenHeader extends StatelessWidget {
@@ -26,14 +26,7 @@ class ScreenHeader extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: context.responsiveTextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-            ),
-          ),
+          Text(title, style: context.appTheme.title2),
           if (onClose != null) custom.CloseButton(onTap: onClose!),
         ],
       ),

@@ -1,20 +1,25 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/task_store.dart';
 import '../../domain/entities/task.dart';
 import '../../core/injection/injection.dart';
+import '../../core/services/app_navigator.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
 import '../widgets/custom_icons.dart';
 import 'package:intl/intl.dart';
 
-class TasksStoryScreen extends StatelessWidget {
-  const TasksStoryScreen({super.key});
+@RoutePage()
+class TasksStoryPage extends StatelessWidget {
+  const TasksStoryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final taskStore = getIt<TaskStore>();
+    final appNavigator = getIt<AppNavigator>();
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -27,16 +32,9 @@ class TasksStoryScreen extends StatelessWidget {
             color: AppColors.textPrimary,
             size: Responsive.iconSize(context, 24),
           ),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => appNavigator.pop(),
         ),
-        title: Text(
-          context.l10n.tasksStory,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 20),
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
-          ),
-        ),
+        title: Text(context.l10n.tasksStory, style: context.appTheme.title2),
         centerTitle: true,
       ),
       body: Observer(
@@ -61,19 +59,12 @@ class TasksStoryScreen extends StatelessWidget {
                   SizedBox(height: Responsive.spacing(context, 24)),
                   Text(
                     context.l10n.noCompletedTasksYet,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 20),
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
+                    style: context.appTheme.title2,
                   ),
                   SizedBox(height: Responsive.spacing(context, 8)),
                   Text(
                     context.l10n.completeSomeTasks,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 16),
-                      color: AppColors.textSecondary,
-                    ),
+                    style: context.appTheme.body3,
                   ),
                 ],
               ),
@@ -144,10 +135,7 @@ class _TaskStoryCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(
           Responsive.borderRadius(context, 16),
         ),
-        border: Border.all(
-          color: AppColors.border,
-          width: 1,
-        ),
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,23 +161,13 @@ class _TaskStoryCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      task.title,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 18),
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
+                    Text(task.title, style: context.appTheme.title3),
                     if (task.description != null &&
                         task.description!.isNotEmpty) ...[
                       SizedBox(height: Responsive.spacing(context, 4)),
                       Text(
                         task.description!,
-                        style: TextStyle(
-                          fontSize: Responsive.fontSize(context, 14),
-                          color: AppColors.textSecondary,
-                        ),
+                        style: context.appTheme.body3,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -224,11 +202,7 @@ class _TaskStoryCard extends StatelessWidget {
                     SizedBox(width: Responsive.spacing(context, 4)),
                     Text(
                       task.priority.toUpperCase(),
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 12),
-                        fontWeight: FontWeight.w600,
-                        color: priorityColor,
-                      ),
+                      style: context.appTheme.body3,
                     ),
                   ],
                 ),
@@ -243,10 +217,7 @@ class _TaskStoryCard extends StatelessWidget {
                 SizedBox(width: Responsive.spacing(context, 4)),
                 Text(
                   _formatDate(completionDate, context),
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 12),
-                    color: AppColors.textSecondary,
-                  ),
+                  style: context.appTheme.body3,
                 ),
               ],
             ],
@@ -256,4 +227,3 @@ class _TaskStoryCard extends StatelessWidget {
     );
   }
 }
-

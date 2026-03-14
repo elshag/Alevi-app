@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -5,11 +6,11 @@ import 'package:intl/intl.dart';
 
 import '../../domain/stores/task_store.dart';
 import '../../core/injection/injection.dart';
-import '../../core/services/navigation_service.dart';
-import '../../core/constants/app_routes.dart';
+import '../../core/services/app_navigator.dart';
+import '../navigation/app_router.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
-import '../stores/add_task_store.dart';
+import '../../domain/stores/add_task_store.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/screen_header.dart';
 import '../widgets/common/app_text_field.dart';
@@ -20,14 +21,15 @@ import '../widgets/task/quick_option_item.dart';
 import '../widgets/task/reminder_picker_modal.dart';
 import '../widgets/custom_icons.dart';
 
-part 'add_task_form.dart';
-part 'add_task_footer.dart';
+part '../widgets/task/add_task_form.dart';
+part '../widgets/task/add_task_footer.dart';
 
-class AddTaskScreen extends HookWidget {
+@RoutePage()
+class AddTaskPage extends HookWidget {
   final DateTime? initialDate;
   final int? initialHour;
 
-  const AddTaskScreen({super.key, this.initialDate, this.initialHour});
+  const AddTaskPage({super.key, this.initialDate, this.initialHour});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,7 @@ class AddTaskScreen extends HookWidget {
     final descriptionController = useTextEditingController();
     final timeEstimateController = useTextEditingController();
 
-    final navigationService = useMemoized(() => getIt<NavigationService>());
+    final appNavigator = useMemoized(() => getIt<AppNavigator>());
     final store = useMemoized(() => AddTaskStore(getIt<TaskStore>()));
 
     useEffect(() {
@@ -105,7 +107,7 @@ class AddTaskScreen extends HookWidget {
         }
         return;
       }
-      navigationService.go(AppRoutes.planner);
+      appNavigator.pop();
     }
 
     return Scaffold(
@@ -115,7 +117,7 @@ class AddTaskScreen extends HookWidget {
           children: [
             ScreenHeader(
               title: context.l10n.newTask,
-              onClose: () => navigationService.pop(),
+              onClose: () => appNavigator.pop(),
             ),
             Expanded(
               child: SingleChildScrollView(

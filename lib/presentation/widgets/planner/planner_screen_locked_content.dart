@@ -24,17 +24,14 @@ class _PlannerLockedContent extends StatelessWidget {
                     SizedBox(height: Responsive.spacing(context, 16)),
                     Text(
                       context.l10n.pleaseLoginToAccessPlanner,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 18),
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     SizedBox(height: Responsive.spacing(context, 8)),
                     Text(
                       context.l10n.loginToViewSchedule,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 14),
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textSecondary,
                       ),
                     ),

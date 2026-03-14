@@ -1,8 +1,9 @@
 import 'dart:async';
-import 'package:alevi/core/constants/app_routes.dart';
 import 'package:alevi/core/injection/injection.dart';
-import 'package:alevi/core/services/navigation_service.dart';
+import 'package:alevi/core/services/app_navigator.dart';
+import 'package:alevi/presentation/navigation/app_router.dart';
 import 'package:alevi/domain/stores/auth_store.dart';
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:alevi/presentation/widgets/auth/login_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,7 +13,6 @@ import '../../../domain/entities/task.dart';
 import '../../../domain/entities/task_status.dart';
 import '../../../domain/stores/task_store.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
@@ -31,7 +31,7 @@ class TimelineView extends HookWidget {
   final ValueNotifier<bool>? isDraggingNotifier;
 
   final authStore = getIt<AuthStore>();
-  final navigationService = getIt<NavigationService>();
+  final appNavigator = getIt<AppNavigator>();
   TimelineView({
     super.key,
     required this.schedule,
@@ -123,11 +123,7 @@ class TimelineView extends HookWidget {
                             ),
                             child: Text(
                               slot.shortLabel,
-                              style: context.responsiveTextStyle(
-                                fontSize: isCurrentHour ? 14 : 12,
-                                fontWeight: isCurrentHour
-                                    ? FontWeight.w700
-                                    : FontWeight.w600,
+                              style: context.appTheme.body3.copyWith(
                                 color: isCurrentHour
                                     ? AppColors.primary
                                     : AppColors.textSecondary,
@@ -161,12 +157,11 @@ class TimelineView extends HookWidget {
                                         selectedDate.month,
                                         selectedDate.day,
                                       );
-                                      navigationService.go(
-                                        AppRoutes.addTask,
-                                        extra: {
-                                          'date': dateOnly,
-                                          'hour': slot.hour,
-                                        },
+                                      appNavigator.push(
+                                        AddTaskRoute(
+                                          initialDate: dateOnly,
+                                          initialHour: slot.hour,
+                                        ),
                                       );
                                     } else {
                                       showModalBottomSheet(
@@ -180,8 +175,7 @@ class TimelineView extends HookWidget {
                                   },
                                   child: Text(
                                     context.l10n.addTask,
-                                    style: context.responsiveTextStyle(
-                                      fontSize: 11,
+                                    style: context.appTheme.body3.copyWith(
                                       color: AppColors.textSecondary.withValues(
                                         alpha: 0.5,
                                       ),
@@ -504,9 +498,7 @@ class TimelineView extends HookWidget {
                                   children: [
                                     Text(
                                       timelineTask.task.title,
-                                      style: context.responsiveTextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w700,
+                                      style: context.appTheme.body3.copyWith(
                                         color: Colors.white,
                                       ),
                                       maxLines: 2,
@@ -532,12 +524,12 @@ class TimelineView extends HookWidget {
                                         ),
                                         Text(
                                           '${timelineTask.duration}m',
-                                          style: context.responsiveTextStyle(
-                                            fontSize: 12,
-                                            color: Colors.white.withValues(
-                                              alpha: 0.9,
-                                            ),
-                                          ),
+                                          style: context.appTheme.body3
+                                              .copyWith(
+                                                color: Colors.white.withValues(
+                                                  alpha: 0.9,
+                                                ),
+                                              ),
                                         ),
                                       ],
                                     ),
@@ -1066,11 +1058,7 @@ class _FloatingTaskWidget extends StatelessWidget {
                 children: [
                   Text(
                     task.title,
-                    style: context.responsiveTextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
+                    style: context.appTheme.body3.copyWith(color: Colors.white),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -1085,17 +1073,14 @@ class _FloatingTaskWidget extends StatelessWidget {
                       SizedBox(width: Responsive.spacing(context, 4)),
                       Text(
                         timeString,
-                        style: context.responsiveTextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                        style: context.appTheme.body3.copyWith(
                           color: Colors.white.withValues(alpha: 0.9),
                         ),
                       ),
                       SizedBox(width: Responsive.spacing(context, 4)),
                       Text(
                         '• ${timelineTask.duration}m',
-                        style: context.responsiveTextStyle(
-                          fontSize: 12,
+                        style: context.appTheme.body3.copyWith(
                           color: Colors.white.withValues(alpha: 0.9),
                         ),
                       ),

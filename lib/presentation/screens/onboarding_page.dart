@@ -1,21 +1,23 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../core/services/onboarding_service.dart';
-import '../../core/services/navigation_service.dart';
+import '../../core/services/app_navigator.dart';
 import '../../core/injection/injection.dart';
 import '../../core/utils/responsive.dart';
-import '../../core/constants/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/submit_button.dart';
 
-class OnboardingScreen extends HookWidget {
-  const OnboardingScreen({super.key});
+@RoutePage()
+class OnboardingPage extends HookWidget {
+  const OnboardingPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final pageController = usePageController();
     final onboardingService = useMemoized(() => getIt<OnboardingService>());
-    final navigationService = useMemoized(() => getIt<NavigationService>());
+    final appNavigator = useMemoized(() => getIt<AppNavigator>());
     final currentPage = useState<int>(0);
     final autoSwipeEnabled = useState<bool>(true);
 
@@ -56,7 +58,7 @@ class OnboardingScreen extends HookWidget {
 
     Future<void> completeOnboarding() async {
       await onboardingService.completeOnboarding();
-      navigationService.go(AppRoutes.home);
+      appNavigator.navigateToHome();
     }
 
     void onPageChanged(int index) {
@@ -102,14 +104,7 @@ class OnboardingScreen extends HookWidget {
                 alignment: Alignment.topRight,
                 child: TextButton(
                   onPressed: completeOnboarding,
-                  child: Text(
-                    'Skip',
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 16),
-                      color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
+                  child: Text('Skip', style: context.appTheme.body3),
                 ),
               ),
             ),
@@ -261,23 +256,13 @@ class _OnboardingPage extends StatelessWidget {
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 32),
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                  height: 1.2,
-                ),
+                style: context.appTheme.title2,
               ),
               SizedBox(height: Responsive.spacing(context, 24)),
               Text(
                 description,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 16),
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.textSecondary,
-                  height: 1.6,
-                ),
+                style: context.appTheme.body3,
               ),
             ],
           ),

@@ -1,3 +1,5 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -5,8 +7,8 @@ import '../../domain/stores/coach_store.dart';
 import '../../domain/stores/auth_store.dart';
 import '../../domain/entities/user_type.dart';
 import '../../core/injection/injection.dart';
-import '../../core/services/navigation_service.dart';
-import '../../core/constants/app_routes.dart';
+import '../../core/services/app_navigator.dart';
+import '../navigation/app_router.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../../l10n/app_localizations.dart';
@@ -16,8 +18,9 @@ import '../widgets/coach/message_bubble.dart';
 import '../widgets/coach/message_input.dart';
 import '../widgets/coach/typing_indicator.dart';
 
-class CoachScreen extends HookWidget {
-  const CoachScreen({super.key});
+@RoutePage()
+class CoachPage extends HookWidget {
+  const CoachPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +28,7 @@ class CoachScreen extends HookWidget {
     final scrollController = useScrollController();
     final coachStore = useMemoized(() => getIt<CoachStore>());
     final authStore = useMemoized(() => getIt<AuthStore>());
-    final navigationService = useMemoized(() => getIt<NavigationService>());
+    final appNavigator = useMemoized(() => getIt<AppNavigator>());
 
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -44,7 +47,7 @@ class CoachScreen extends HookWidget {
 
       final userType = authStore.auth?.user.userType ?? UserType.regular;
       if (userType != UserType.pro) {
-        navigationService.push(AppRoutes.paywall);
+        appNavigator.push(const PaywallRoute());
         return;
       }
 
@@ -92,19 +95,12 @@ class CoachScreen extends HookWidget {
                           SizedBox(height: Responsive.spacing(context, 16)),
                           Text(
                             context.l10n.pleaseLoginToAccessCoach,
-                            style: TextStyle(
-                              fontSize: Responsive.fontSize(context, 18),
-                              color: AppColors.textSecondary,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style: context.appTheme.title3,
                           ),
                           SizedBox(height: Responsive.spacing(context, 8)),
                           Text(
                             context.l10n.loginToChatWithCoach,
-                            style: TextStyle(
-                              fontSize: Responsive.fontSize(context, 14),
-                              color: AppColors.textSecondary,
-                            ),
+                            style: context.appTheme.body3,
                           ),
                         ],
                       ),
@@ -147,25 +143,18 @@ class CoachScreen extends HookWidget {
                             SizedBox(height: Responsive.spacing(context, 16)),
                             Text(
                               'Upgrade to Pro',
-                              style: TextStyle(
-                                fontSize: Responsive.fontSize(context, 24),
-                                color: AppColors.textPrimary,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: context.appTheme.title2,
                             ),
                             SizedBox(height: Responsive.spacing(context, 8)),
                             Text(
                               'AI Coach is available for Pro users only. Upgrade now to unlock unlimited AI coaching.',
                               textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: Responsive.fontSize(context, 16),
-                                color: AppColors.textSecondary,
-                              ),
+                              style: context.appTheme.body3,
                             ),
                             SizedBox(height: Responsive.spacing(context, 24)),
                             ElevatedButton(
                               onPressed: () =>
-                                  navigationService.push(AppRoutes.paywall),
+                                  appNavigator.push(const PaywallRoute()),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.primary,
                                 foregroundColor: Colors.white,
@@ -179,10 +168,7 @@ class CoachScreen extends HookWidget {
                               ),
                               child: Text(
                                 'Upgrade to Pro',
-                                style: TextStyle(
-                                  fontSize: Responsive.fontSize(context, 16),
-                                  fontWeight: FontWeight.w600,
-                                ),
+                                style: context.appTheme.subtitle1,
                               ),
                             ),
                           ],

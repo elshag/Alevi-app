@@ -1,3 +1,5 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -6,22 +8,22 @@ import '../../domain/stores/auth_store.dart';
 import '../../domain/stores/task_store.dart';
 import '../../domain/stores/language_store.dart';
 import '../../core/injection/injection.dart';
-import '../../core/services/navigation_service.dart';
+import '../../core/services/app_navigator.dart';
+import '../navigation/app_router.dart';
 import '../../core/services/active_hours_service.dart';
 import '../../core/services/onboarding_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
-import '../../core/constants/app_routes.dart';
 import '../theme/app_colors.dart';
 import '../widgets/custom_icons.dart';
 
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+@RoutePage()
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final authStore = getIt<AuthStore>();
-    final navigationService = getIt<NavigationService>();
     final taskStore = getIt<TaskStore>();
 
     return Scaffold(
@@ -29,11 +31,9 @@ class ProfileScreen extends StatelessWidget {
       body: Observer(
         builder: (_) {
           if (!authStore.isAuthenticated) {
-            return _UnauthenticatedView(
-              navigationService: navigationService,
-            );
+            return _UnauthenticatedView();
           }
-          
+
           return SafeArea(
             child: Center(
               child: ConstrainedBox(
@@ -42,7 +42,6 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 child: Observer(
                   builder: (_) {
-
                     final user = authStore.auth?.user;
                     final completedCount = taskStore.completedCount;
                     final totalTasks = taskStore.tasks.length;
@@ -59,16 +58,9 @@ class ProfileScreen extends StatelessWidget {
                             totalTasks: totalTasks,
                           ),
                           SizedBox(height: Responsive.spacing(context, 24)),
-                          _DayRangeSection(
-                            authStore: authStore,
-                            navigationService: navigationService,
-                          ),
+                          _DayRangeSection(),
                           SizedBox(height: Responsive.spacing(context, 24)),
-                          _MenuSection(
-                            navigationService: navigationService,
-                            authStore: authStore,
-                            taskStore: taskStore,
-                          ),
+                          _MenuSection(),
                           SizedBox(height: Responsive.spacing(context, 40)),
                         ],
                       ),
@@ -85,9 +77,8 @@ class ProfileScreen extends StatelessWidget {
 }
 
 class _UnauthenticatedView extends StatelessWidget {
-  final NavigationService navigationService;
-
-  const _UnauthenticatedView({required this.navigationService});
+  _UnauthenticatedView();
+  final appNavigator = getIt<AppNavigator>();
 
   @override
   Widget build(BuildContext context) {
@@ -104,13 +95,15 @@ class _UnauthenticatedView extends StatelessWidget {
             authStore.auth!.user.id,
           );
         }
-        
-        final isOnboardingCompleted = await onboardingService.isOnboardingCompleted();
+
+        final isOnboardingCompleted = await onboardingService
+            .isOnboardingCompleted();
         if (!isOnboardingCompleted) {
-          navigationService.push(AppRoutes.onboarding);
+          appNavigator.push(const OnboardingRoute());
         }
       }
     }
+
     return Container(
       width: double.infinity,
       height: double.infinity,
@@ -138,23 +131,13 @@ class _UnauthenticatedView extends StatelessWidget {
                 SizedBox(height: Responsive.spacing(context, 16)),
                 Text(
                   context.l10n.appTitle,
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 40),
-                    fontWeight: FontWeight.w800,
+                  style: context.appTheme.title1.copyWith(
                     color: AppColors.white,
-                    letterSpacing: -1,
                   ),
                 ),
                 SizedBox(height: Responsive.spacing(context, 8)),
                 // Tagline with typing animation
-                _TypingText(
-                  text: context.l10n.appTagline,
-                  textStyle: TextStyle(
-                    fontSize: Responsive.fontSize(context, 16),
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.white.withOpacity(0.9),
-                  ),
-                ),
+                _TypingText(text: context.l10n.appTagline),
                 SizedBox(height: Responsive.spacing(context, 60)),
                 // White Card
                 _buildLoginCard(context, authStore, handleGoogleSignIn),
@@ -167,10 +150,8 @@ class _UnauthenticatedView extends StatelessWidget {
                   child: Text(
                     context.l10n.termsAndPrivacy,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 12),
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.white.withOpacity(0.7),
-                      height: 1.4,
                     ),
                   ),
                 ),
@@ -240,35 +221,30 @@ class _UnauthenticatedView extends StatelessWidget {
         children: [
           Text(
             context.l10n.welcomeBack,
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 28),
-              fontWeight: FontWeight.w700,
+            style: context.appTheme.title3.copyWith(
               color: AppColors.loginTextDark,
-              letterSpacing: -0.5,
             ),
           ),
           SizedBox(height: Responsive.spacing(context, 8)),
           // Subtitle
           Text(
             context.l10n.signInToContinue,
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 16),
-              fontWeight: FontWeight.w400,
+            style: context.appTheme.body3.copyWith(
               color: AppColors.loginTextGray,
             ),
           ),
           SizedBox(height: Responsive.spacing(context, 32)),
           // Google Sign In Button
           Observer(
-            builder: (_) => _buildGoogleSignInButton(context, authStore, onPressed),
+            builder: (_) =>
+                _buildGoogleSignInButton(context, authStore, onPressed),
           ),
           SizedBox(height: Responsive.spacing(context, 16)),
           // Secure Authentication Text
           Center(
             child: Text(
               context.l10n.secureAuthentication,
-              style: TextStyle(
-                fontSize: Responsive.fontSize(context, 12),
+              style: context.appTheme.body3.copyWith(
                 color: AppColors.loginTextLightGray,
               ),
             ),
@@ -279,9 +255,7 @@ class _UnauthenticatedView extends StatelessWidget {
             builder: (_) {
               if (authStore.errorMessage != null) {
                 return Container(
-                  padding: EdgeInsets.all(
-                    Responsive.spacing(context, 12),
-                  ),
+                  padding: EdgeInsets.all(Responsive.spacing(context, 12)),
                   decoration: BoxDecoration(
                     color: AppColors.priorityHigh.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(
@@ -291,8 +265,7 @@ class _UnauthenticatedView extends StatelessWidget {
                   child: Text(
                     authStore.errorMessage!,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 14),
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.priorityHigh,
                     ),
                   ),
@@ -324,10 +297,7 @@ class _UnauthenticatedView extends StatelessWidget {
           borderRadius: BorderRadius.circular(
             Responsive.borderRadius(context, 12),
           ),
-          border: Border.all(
-            color: AppColors.loginButtonBorder,
-            width: 1,
-          ),
+          border: Border.all(color: AppColors.loginButtonBorder, width: 1),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -338,7 +308,9 @@ class _UnauthenticatedView extends StatelessWidget {
                 height: Responsive.spacing(context, 20),
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.loginLoadingIndicator),
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    AppColors.loginLoadingIndicator,
+                  ),
                 ),
               )
             else ...[
@@ -351,9 +323,7 @@ class _UnauthenticatedView extends StatelessWidget {
                   height: Responsive.spacing(context, 20),
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                      ),
+                      decoration: BoxDecoration(shape: BoxShape.circle),
                       child: Icon(
                         Icons.g_mobiledata,
                         size: Responsive.spacing(context, 20),
@@ -367,9 +337,7 @@ class _UnauthenticatedView extends StatelessWidget {
               // Button Text
               Text(
                 context.l10n.continueWithGoogle,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 16),
-                  fontWeight: FontWeight.w500,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.loginButtonText,
                 ),
               ),
@@ -383,14 +351,8 @@ class _UnauthenticatedView extends StatelessWidget {
 
 class _TypingText extends HookWidget {
   final String text;
-  final TextStyle textStyle;
-  final Duration typingDuration;
 
-  const _TypingText({
-    required this.text,
-    required this.textStyle,
-    this.typingDuration = const Duration(milliseconds: 50),
-  });
+  const _TypingText({required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -403,13 +365,7 @@ class _TypingText extends HookWidget {
     useEffect(() {
       // Start typing animation
       Future.delayed(const Duration(milliseconds: 500), () {
-        _startTyping(
-          displayText,
-          currentIndex,
-          dotCount,
-          isTyping,
-          timerRef,
-        );
+        _startTyping(displayText, currentIndex, dotCount, isTyping, timerRef);
       });
 
       return () {
@@ -419,7 +375,7 @@ class _TypingText extends HookWidget {
 
     return Text(
       displayText.value,
-      style: textStyle,
+      style: context.appTheme.body3.copyWith(color: AppColors.textPrimary),
     );
   }
 
@@ -447,9 +403,9 @@ class _TypingText extends HookWidget {
     if (currentIndex.value < text.length && isTyping.value) {
       displayText.value = text.substring(0, currentIndex.value + 1);
       currentIndex.value++;
-      
+
       timerRef.value?.cancel();
-      timerRef.value = Timer(typingDuration, () {
+      timerRef.value = Timer(const Duration(milliseconds: 50), () {
         _typeNextChar(displayText, currentIndex, dotCount, isTyping, timerRef);
       });
     } else if (isTyping.value) {
@@ -467,7 +423,7 @@ class _TypingText extends HookWidget {
     if (dotCount.value < 3) {
       displayText.value = text + '.' * (dotCount.value + 1);
       dotCount.value++;
-      
+
       timerRef.value?.cancel();
       timerRef.value = Timer(const Duration(milliseconds: 500), () {
         _showDots(displayText, dotCount, currentIndex, isTyping, timerRef);
@@ -490,12 +446,7 @@ class _ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final initials = user?.name != null && user!.name.isNotEmpty
-        ? user!.name
-            .split(' ')
-            .map((n) => n[0])
-            .take(2)
-            .join()
-            .toUpperCase()
+        ? user!.name.split(' ').map((n) => n[0]).take(2).join().toUpperCase()
         : 'U';
 
     return Column(
@@ -524,28 +475,19 @@ class _ProfileHeader extends StatelessWidget {
           child: Center(
             child: Text(
               initials,
-              style: TextStyle(
-                fontSize: Responsive.fontSize(context, 36),
-                fontWeight: FontWeight.w700,
-                color: AppColors.white,
-              ),
+              style: context.appTheme.title1.copyWith(color: AppColors.white),
             ),
           ),
         ),
         SizedBox(height: Responsive.spacing(context, 20)),
         Text(
           user?.name ?? context.l10n.user,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 28),
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
-          ),
+          style: context.appTheme.title3.copyWith(color: AppColors.textPrimary),
         ),
         SizedBox(height: Responsive.spacing(context, 8)),
         Text(
           user?.email ?? '',
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 16),
+          style: context.appTheme.body3.copyWith(
             color: AppColors.textSecondary,
           ),
         ),
@@ -558,10 +500,7 @@ class _StatsCard extends StatelessWidget {
   final int completedCount;
   final int totalTasks;
 
-  const _StatsCard({
-    required this.completedCount,
-    required this.totalTasks,
-  });
+  const _StatsCard({required this.completedCount, required this.totalTasks});
 
   @override
   Widget build(BuildContext context) {
@@ -627,17 +566,12 @@ class _StatItem extends StatelessWidget {
         SizedBox(height: Responsive.spacing(context, 8)),
         Text(
           value,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 24),
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
-          ),
+          style: context.appTheme.title3.copyWith(color: AppColors.textPrimary),
         ),
         SizedBox(height: Responsive.spacing(context, 4)),
         Text(
           label,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 14),
+          style: context.appTheme.body3.copyWith(
             color: AppColors.textSecondary,
           ),
         ),
@@ -647,15 +581,11 @@ class _StatItem extends StatelessWidget {
 }
 
 class _MenuSection extends StatelessWidget {
-  final NavigationService navigationService;
-  final AuthStore authStore;
-  final TaskStore taskStore;
+  _MenuSection();
 
-  const _MenuSection({
-    required this.navigationService,
-    required this.authStore,
-    required this.taskStore,
-  });
+  final AuthStore authStore = getIt<AuthStore>();
+  final TaskStore taskStore = getIt<TaskStore>();
+  final AppNavigator appNavigator = getIt<AppNavigator>();
 
   @override
   Widget build(BuildContext context) {
@@ -666,7 +596,7 @@ class _MenuSection extends StatelessWidget {
           title: context.l10n.tasksStory,
           subtitle: context.l10n.viewCompletedTasks,
           onTap: () {
-            navigationService.push(AppRoutes.tasksStory);
+            appNavigator.push(const TasksStoryRoute());
           },
           iconColor: AppColors.primary,
         ),
@@ -685,16 +615,13 @@ class _MenuSection extends StatelessWidget {
               builder: (context) => AlertDialog(
                 title: Text(
                   context.l10n.logout,
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 20),
-                    fontWeight: FontWeight.w700,
+                  style: context.appTheme.title1.copyWith(
                     color: AppColors.textPrimary,
                   ),
                 ),
                 content: Text(
                   context.l10n.logoutConfirm,
-                  style: TextStyle(
-                    fontSize: Responsive.fontSize(context, 16),
+                  style: context.appTheme.body3.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),
@@ -708,9 +635,8 @@ class _MenuSection extends StatelessWidget {
                     onPressed: () => Navigator.of(context).pop(false),
                     child: Text(
                       context.l10n.cancel,
-                      style: TextStyle(
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
@@ -718,9 +644,8 @@ class _MenuSection extends StatelessWidget {
                     onPressed: () => Navigator.of(context).pop(true),
                     child: Text(
                       context.l10n.logout,
-                      style: TextStyle(
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.priorityHigh,
-                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
@@ -731,7 +656,7 @@ class _MenuSection extends StatelessWidget {
             if (shouldLogout == true) {
               await authStore.signOut();
               if (context.mounted) {
-                navigationService.go(AppRoutes.home);
+                appNavigator.navigateToHome();
               }
             }
           },
@@ -768,10 +693,7 @@ class _MenuCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(
             Responsive.borderRadius(context, 16),
           ),
-          border: Border.all(
-            color: AppColors.border,
-            width: 1,
-          ),
+          border: Border.all(color: AppColors.border, width: 1),
         ),
         child: Row(
           children: [
@@ -796,17 +718,14 @@ class _MenuCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 18),
-                      fontWeight: FontWeight.w700,
+                    style: context.appTheme.title3.copyWith(
                       color: AppColors.textPrimary,
                     ),
                   ),
                   SizedBox(height: Responsive.spacing(context, 4)),
                   Text(
                     subtitle,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 14),
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -829,7 +748,7 @@ class _LanguageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final languageStore = getIt<LanguageStore>();
-    
+
     return Observer(
       builder: (_) => GestureDetector(
         onTap: () => _showLanguageSelector(context, languageStore),
@@ -840,10 +759,7 @@ class _LanguageCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(
               Responsive.borderRadius(context, 16),
             ),
-            border: Border.all(
-              color: AppColors.border,
-              width: 1,
-            ),
+            border: Border.all(color: AppColors.border, width: 1),
           ),
           child: Row(
             children: [
@@ -868,16 +784,16 @@ class _LanguageCard extends StatelessWidget {
                   children: [
                     Text(
                       context.l10n.languages,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 18),
-                        fontWeight: FontWeight.w700,
+                      style: context.appTheme.title3.copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
                     SizedBox(height: Responsive.spacing(context, 4)),
                     Text(
-                      languageStore.getLanguageName(languageStore.currentLocale),
-                      style: TextStyle(
+                      languageStore.getLanguageName(
+                        languageStore.currentLocale,
+                      ),
+                      style: context.appTheme.body3.copyWith(
                         fontSize: Responsive.fontSize(context, 14),
                         color: AppColors.textSecondary,
                       ),
@@ -896,22 +812,26 @@ class _LanguageCard extends StatelessWidget {
       ),
     );
   }
-  
-  void _showLanguageSelector(BuildContext context, LanguageStore languageStore) {
+
+  void _showLanguageSelector(
+    BuildContext context,
+    LanguageStore languageStore,
+  ) {
     showModalBottomSheet(
       context: context,
       backgroundColor: AppColors.cardBackground.withOpacity(0),
       isScrollControlled: true,
-      builder: (context) => _LanguageSelectorSheet(languageStore: languageStore),
+      builder: (context) =>
+          _LanguageSelectorSheet(languageStore: languageStore),
     );
   }
 }
 
 class _LanguageSelectorSheet extends StatelessWidget {
   final LanguageStore languageStore;
-  
+
   const _LanguageSelectorSheet({required this.languageStore});
-  
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -956,9 +876,7 @@ class _LanguageSelectorSheet extends StatelessWidget {
                   Expanded(
                     child: Text(
                       context.l10n.languages,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 24),
-                        fontWeight: FontWeight.w700,
+                      style: context.appTheme.title3.copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -987,61 +905,61 @@ class _LanguageSelectorSheet extends StatelessWidget {
                     Responsive.spacing(context, 24),
                   ),
                   itemCount: languageStore.supportedLocales.length,
-                  separatorBuilder: (_, __) => SizedBox(height: Responsive.spacing(context, 8)),
+                  separatorBuilder: (_, __) =>
+                      SizedBox(height: Responsive.spacing(context, 8)),
                   itemBuilder: (context, index) {
                     final locale = languageStore.supportedLocales[index];
-                    final isSelected = currentLocale.languageCode == locale.languageCode;
-                  
-                  return GestureDetector(
-                    onTap: () async {
-                      await languageStore.setLocale(locale);
-                      if (context.mounted) {
-                        Navigator.of(context).pop();
-                      }
-                    },
-                    child: Container(
-                      padding: EdgeInsets.all(Responsive.spacing(context, 20)),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColors.primary.withValues(alpha: 0.1)
-                            : AppColors.cardBackground,
-                        borderRadius: BorderRadius.circular(
-                          Responsive.borderRadius(context, 16),
+                    final isSelected =
+                        currentLocale.languageCode == locale.languageCode;
+
+                    return GestureDetector(
+                      onTap: () async {
+                        await languageStore.setLocale(locale);
+                        if (context.mounted) {
+                          Navigator.of(context).pop();
+                        }
+                      },
+                      child: Container(
+                        padding: EdgeInsets.all(
+                          Responsive.spacing(context, 20),
                         ),
-                        border: Border.all(
+                        decoration: BoxDecoration(
                           color: isSelected
-                              ? AppColors.primary
-                              : AppColors.border,
-                          width: isSelected ? 2 : 1,
+                              ? AppColors.primary.withValues(alpha: 0.1)
+                              : AppColors.cardBackground,
+                          borderRadius: BorderRadius.circular(
+                            Responsive.borderRadius(context, 16),
+                          ),
+                          border: Border.all(
+                            color: isSelected
+                                ? AppColors.primary
+                                : AppColors.border,
+                            width: isSelected ? 2 : 1,
+                          ),
                         ),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              languageStore.getLanguageName(locale),
-                              style: TextStyle(
-                                fontSize: Responsive.fontSize(context, 16),
-                                fontWeight: isSelected
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
-                                color: isSelected
-                                    ? AppColors.primary
-                                    : AppColors.textPrimary,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                languageStore.getLanguageName(locale),
+                                style: context.appTheme.title3.copyWith(
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : AppColors.textPrimary,
+                                ),
                               ),
                             ),
-                          ),
-                          if (isSelected)
-                            Icon(
-                              Icons.check_circle,
-                              color: AppColors.primary,
-                              size: Responsive.iconSize(context, 24),
-                            ),
-                        ],
+                            if (isSelected)
+                              Icon(
+                                Icons.check_circle,
+                                color: AppColors.primary,
+                                size: Responsive.iconSize(context, 24),
+                              ),
+                          ],
+                        ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
                 );
               },
             ),
@@ -1054,13 +972,9 @@ class _LanguageSelectorSheet extends StatelessWidget {
 }
 
 class _DayRangeSection extends StatelessWidget {
-  final AuthStore authStore;
-  final NavigationService navigationService;
-
-  const _DayRangeSection({
-    required this.authStore,
-    required this.navigationService,
-  });
+  _DayRangeSection();
+  final AuthStore authStore = getIt<AuthStore>();
+  final AppNavigator appNavigator = getIt<AppNavigator>();
 
   String _formatTime(int? minutes) {
     if (minutes == null) return '';
@@ -1094,10 +1008,7 @@ class _DayRangeSection extends StatelessWidget {
             borderRadius: BorderRadius.circular(
               Responsive.borderRadius(context, 16),
             ),
-            border: Border.all(
-              color: AppColors.border,
-              width: 1,
-            ),
+            border: Border.all(color: AppColors.border, width: 1),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1125,17 +1036,14 @@ class _DayRangeSection extends StatelessWidget {
                       children: [
                         Text(
                           context.l10n.dayRange,
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 18),
-                            fontWeight: FontWeight.w700,
+                          style: context.appTheme.title3.copyWith(
                             color: AppColors.textPrimary,
                           ),
                         ),
                         SizedBox(height: Responsive.spacing(context, 4)),
                         Text(
                           context.l10n.editDayRange,
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 14),
+                          style: context.appTheme.body3.copyWith(
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -1144,7 +1052,7 @@ class _DayRangeSection extends StatelessWidget {
                   ),
                   IconButton(
                     onPressed: () {
-                      navigationService.push(AppRoutes.dayRangeSetup);
+                      appNavigator.push(DayRangeSetupRoute());
                     },
                     icon: Icon(
                       Icons.edit,
@@ -1154,7 +1062,9 @@ class _DayRangeSection extends StatelessWidget {
                   ),
                 ],
               ),
-              if (dayStartTime != null && dayEndTime != null && dailyEstimate != null) ...[
+              if (dayStartTime != null &&
+                  dayEndTime != null &&
+                  dailyEstimate != null) ...[
                 SizedBox(height: Responsive.spacing(context, 20)),
                 Divider(color: AppColors.border),
                 SizedBox(height: Responsive.spacing(context, 16)),
@@ -1193,8 +1103,7 @@ class _DayRangeSection extends StatelessWidget {
                       Expanded(
                         child: Text(
                           context.l10n.dayRangeNotSet,
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 14),
+                          style: context.appTheme.body3.copyWith(
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -1215,10 +1124,7 @@ class _DayRangeInfoItem extends StatelessWidget {
   final String label;
   final String value;
 
-  const _DayRangeInfoItem({
-    required this.label,
-    required this.value,
-  });
+  const _DayRangeInfoItem({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -1227,18 +1133,13 @@ class _DayRangeInfoItem extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 14),
+          style: context.appTheme.body3.copyWith(
             color: AppColors.textSecondary,
           ),
         ),
         Text(
           value,
-          style: TextStyle(
-            fontSize: Responsive.fontSize(context, 14),
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
-          ),
+          style: context.appTheme.body3.copyWith(color: AppColors.textPrimary),
         ),
       ],
     );
@@ -1255,8 +1156,9 @@ class _NotificationCard extends StatelessWidget {
     return Observer(
       builder: (_) {
         final currentAuth = authStore.auth;
-        final notificationsEnabled = currentAuth?.user.notificationsEnabled ?? true;
-        
+        final notificationsEnabled =
+            currentAuth?.user.notificationsEnabled ?? true;
+
         return Container(
           padding: EdgeInsets.all(Responsive.spacing(context, 20)),
           decoration: BoxDecoration(
@@ -1264,10 +1166,7 @@ class _NotificationCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(
               Responsive.borderRadius(context, 16),
             ),
-            border: Border.all(
-              color: AppColors.border,
-              width: 1,
-            ),
+            border: Border.all(color: AppColors.border, width: 1),
           ),
           child: Row(
             children: [
@@ -1292,17 +1191,14 @@ class _NotificationCard extends StatelessWidget {
                   children: [
                     Text(
                       context.l10n.notifications,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 18),
-                        fontWeight: FontWeight.w700,
+                      style: context.appTheme.title3.copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
                     SizedBox(height: Responsive.spacing(context, 4)),
                     Text(
                       context.l10n.manageNotifications,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 14),
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textSecondary,
                       ),
                     ),

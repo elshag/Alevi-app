@@ -1,6 +1,6 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../theme/app_colors.dart';
 
 class FocusReflectionLoadingCard extends StatelessWidget {
@@ -62,18 +62,14 @@ class FocusReflectionLoadingCard extends StatelessWidget {
               children: [
                 Text(
                   'Analyzing Your Productivity...',
-                  style: context.responsiveTextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+                  style: context.appTheme.body3.copyWith(
                     color: AppColors.textPrimary,
                   ),
                 ),
                 SizedBox(height: Responsive.spacing(context, 4)),
                 Text(
                   'Comparing your intention with what you accomplished',
-                  style: context.responsiveTextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w400,
+                  style: context.appTheme.body3.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),

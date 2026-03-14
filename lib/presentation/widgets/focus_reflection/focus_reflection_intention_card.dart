@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
@@ -47,20 +48,15 @@ class FocusReflectionIntentionCard extends StatelessWidget {
               children: [
                 Text(
                   context.l10n.yourIntention,
-                  style: context.responsiveTextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
+                  style: context.appTheme.body3.copyWith(
                     color: AppColors.primary,
                   ),
                 ),
                 SizedBox(height: Responsive.spacing(context, 8)),
                 Text(
                   intention,
-                  style: context.responsiveTextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
+                  style: context.appTheme.body3.copyWith(
                     color: AppColors.textPrimary,
-                    height: 1.5,
                   ),
                 ),
               ],

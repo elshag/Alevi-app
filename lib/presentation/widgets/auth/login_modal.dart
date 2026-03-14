@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../core/utils/responsive.dart';
@@ -24,7 +25,7 @@ class LoginModal extends StatelessWidget {
             authStore.auth!.user.id,
           );
         }
-        
+
         Navigator.of(context).pop();
       }
     }
@@ -51,38 +52,28 @@ class LoginModal extends StatelessWidget {
               borderRadius: BorderRadius.circular(2),
             ),
           ),
-          Text(
-            context.l10n.loginRequired,
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 24),
-              fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
-            ),
-          ),
+          Text(context.l10n.loginRequired, style: context.appTheme.title3),
           SizedBox(height: Responsive.spacing(context, 8)),
           Text(
             context.l10n.pleaseLoginToAddTasks,
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 16),
-              color: AppColors.textSecondary,
-            ),
+            style: context.appTheme.body3,
           ),
           SizedBox(height: Responsive.spacing(context, 32)),
           Observer(
-            builder: (_) => _buildGoogleSignInButton(context, authStore, handleGoogleSignIn),
+            builder: (_) => _buildGoogleSignInButton(
+              context,
+              authStore,
+              handleGoogleSignIn,
+            ),
           ),
           SizedBox(height: Responsive.spacing(context, 12)),
           Observer(
             builder: (_) {
               if (authStore.errorMessage != null) {
                 return Container(
-                  padding: EdgeInsets.all(
-                    Responsive.spacing(context, 12),
-                  ),
+                  padding: EdgeInsets.all(Responsive.spacing(context, 12)),
                   decoration: BoxDecoration(
-                    color: AppColors.priorityHigh.withValues(
-                      alpha: 0.1,
-                    ),
+                    color: AppColors.priorityHigh.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(
                       Responsive.borderRadius(context, 12),
                     ),
@@ -90,10 +81,7 @@ class LoginModal extends StatelessWidget {
                   child: Text(
                     authStore.errorMessage!,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 14),
-                      color: AppColors.priorityHigh,
-                    ),
+                    style: context.appTheme.body3,
                   ),
                 );
               }
@@ -123,10 +111,7 @@ class LoginModal extends StatelessWidget {
           borderRadius: BorderRadius.circular(
             Responsive.borderRadius(context, 16),
           ),
-          border: Border.all(
-            color: AppColors.border,
-            width: 2,
-          ),
+          border: Border.all(color: AppColors.border, width: 2),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -163,11 +148,7 @@ class LoginModal extends StatelessWidget {
               SizedBox(width: Responsive.spacing(context, 12)),
               Text(
                 context.l10n.continueWithGoogle,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 16),
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
+                style: context.appTheme.body3,
               ),
             ],
           ],

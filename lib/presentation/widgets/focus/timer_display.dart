@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/focus_store.dart';
@@ -48,13 +49,8 @@ class TimerDisplay extends StatelessWidget {
                 children: [
                   Text(
                     '${focusStore.minutes.toString().padLeft(2, '0')}:${focusStore.seconds.toString().padLeft(2, '0')}',
-                    style: context
-                        .responsiveTextStyle(
-                          fontSize: 64,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
-                          height: 1.0,
-                        )
+                    style: context.appTheme.body3
+                        .copyWith(color: AppColors.textPrimary, height: 1.0)
                         .copyWith(
                           fontFeatures: [const FontFeature.tabularFigures()],
                         ),
@@ -64,10 +60,8 @@ class TimerDisplay extends StatelessWidget {
                     focusStore.mode == "focus"
                         ? context.l10n.stayFocused
                         : context.l10n.takeABreak,
-                    style: context.responsiveTextStyle(
-                      fontSize: 16,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],

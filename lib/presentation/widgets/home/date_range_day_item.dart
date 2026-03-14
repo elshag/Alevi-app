@@ -1,9 +1,9 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:intl/intl.dart';
 import '../../../domain/stores/planner_store.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../theme/app_colors.dart';
 
 class DateRangeDayItem extends StatelessWidget {
@@ -27,9 +27,17 @@ class DateRangeDayItem extends StatelessWidget {
     return Observer(
       builder: (_) {
         final isSelected = isSameDay(day, plannerStore.selectedDate);
-        final isInRangeValue = isInRange(day, plannerStore.rangeStart, plannerStore.rangeEnd);
-        final isRangeStart = plannerStore.rangeStart != null && isSameDay(day, plannerStore.rangeStart!);
-        final isRangeEnd = plannerStore.rangeEnd != null && isSameDay(day, plannerStore.rangeEnd!);
+        final isInRangeValue = isInRange(
+          day,
+          plannerStore.rangeStart,
+          plannerStore.rangeEnd,
+        );
+        final isRangeStart =
+            plannerStore.rangeStart != null &&
+            isSameDay(day, plannerStore.rangeStart!);
+        final isRangeEnd =
+            plannerStore.rangeEnd != null &&
+            isSameDay(day, plannerStore.rangeEnd!);
         final isToday = isSameDay(day, today);
         final isRangeEdge = isRangeStart || isRangeEnd;
         final shouldHighlight = isSelected || isInRangeValue || isRangeEdge;
@@ -42,13 +50,15 @@ class DateRangeDayItem extends StatelessWidget {
               vertical: Responsive.spacing(context, 10),
               horizontal: Responsive.spacing(context, 16),
             ),
-            constraints: BoxConstraints(minWidth: Responsive.iconSize(context, 60)),
+            constraints: BoxConstraints(
+              minWidth: Responsive.iconSize(context, 60),
+            ),
             decoration: BoxDecoration(
               color: shouldHighlight
                   ? AppColors.primary
                   : isToday
-                      ? AppColors.lightBlue
-                      : Colors.transparent,
+                  ? AppColors.lightBlue
+                  : Colors.transparent,
               borderRadius: BorderRadius.circular(
                 Responsive.borderRadius(context, 12),
               ),
@@ -62,36 +72,36 @@ class DateRangeDayItem extends StatelessWidget {
               children: [
                 Text(
                   DateFormat('EEE').format(day),
-                  style: context.responsiveTextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
+                  style: context.appTheme.body3.copyWith(
                     color: shouldHighlight
                         ? Colors.white
                         : isToday
-                            ? AppColors.primary
-                            : AppColors.textSecondary,
+                        ? AppColors.primary
+                        : AppColors.textSecondary,
                   ),
                 ),
                 SizedBox(height: Responsive.spacing(context, 4)),
                 Text(
                   '${day.day}',
-                  style: context.responsiveTextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
+                  style: context.appTheme.body3.copyWith(
                     color: shouldHighlight
                         ? Colors.white
                         : isToday
-                            ? AppColors.primary
-                            : AppColors.textPrimary,
+                        ? AppColors.primary
+                        : AppColors.textPrimary,
                   ),
                 ),
                 if (!shouldHighlight)
                   Container(
                     width: 6,
                     height: 6,
-                    margin: EdgeInsets.only(top: Responsive.spacing(context, 4)),
+                    margin: EdgeInsets.only(
+                      top: Responsive.spacing(context, 4),
+                    ),
                     decoration: BoxDecoration(
-                      color: isToday ? AppColors.primary : AppColors.textSecondary.withOpacity(0.3),
+                      color: isToday
+                          ? AppColors.primary
+                          : AppColors.textSecondary.withOpacity(0.3),
                       shape: BoxShape.circle,
                     ),
                   ),

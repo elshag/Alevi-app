@@ -44,16 +44,13 @@ class _MultiDayPlanDay extends StatelessWidget {
             children: [
               Text(
                 dateStr,
-                style: context.responsiveTextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
               Text(
                 '$totalTasks tasks • ${_formatMinutes(totalMinutes)}',
-                style: context.responsiveTextStyle(
-                  fontSize: 12,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textSecondary,
                 ),
               ),

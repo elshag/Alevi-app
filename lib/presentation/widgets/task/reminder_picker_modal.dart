@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:intl/intl.dart';
@@ -20,9 +21,7 @@ class ReminderPickerModal extends HookWidget {
   Widget build(BuildContext context) {
     final selectedDate = useState<DateTime?>(initialReminder);
     final selectedTime = useState<TimeOfDay?>(
-      initialReminder != null
-          ? TimeOfDay.fromDateTime(initialReminder!)
-          : null,
+      initialReminder != null ? TimeOfDay.fromDateTime(initialReminder!) : null,
     );
     final isReminderSet = useState<bool>(initialReminder != null);
 
@@ -71,8 +70,11 @@ class ReminderPickerModal extends HookWidget {
     Future<void> handleSelectTime() async {
       final pickedTime = await showTimePicker(
         context: context,
-        initialTime: selectedTime.value ??
-            TimeOfDay.fromDateTime(DateTime.now().add(const Duration(hours: 1))),
+        initialTime:
+            selectedTime.value ??
+            TimeOfDay.fromDateTime(
+              DateTime.now().add(const Duration(hours: 1)),
+            ),
         builder: (context, child) {
           return Theme(
             data: Theme.of(context).copyWith(
@@ -135,7 +137,9 @@ class ReminderPickerModal extends HookWidget {
     }
 
     String getReminderDisplayText() {
-      if (!isReminderSet.value || selectedDate.value == null || selectedTime.value == null) {
+      if (!isReminderSet.value ||
+          selectedDate.value == null ||
+          selectedTime.value == null) {
         return context.l10n.none;
       }
 
@@ -150,7 +154,11 @@ class ReminderPickerModal extends HookWidget {
       final now = DateTime.now();
       final today = DateTime(now.year, now.month, now.day);
       final tomorrow = today.add(const Duration(days: 1));
-      final selectedDay = DateTime(selectedDate.value!.year, selectedDate.value!.month, selectedDate.value!.day);
+      final selectedDay = DateTime(
+        selectedDate.value!.year,
+        selectedDate.value!.month,
+        selectedDate.value!.day,
+      );
 
       String dateStr;
       if (selectedDay == today) {
@@ -184,9 +192,7 @@ class ReminderPickerModal extends HookWidget {
                   Expanded(
                     child: Text(
                       context.l10n.setReminder,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 20),
-                        fontWeight: FontWeight.w700,
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -237,9 +243,7 @@ class ReminderPickerModal extends HookWidget {
                           isReminderSet.value
                               ? context.l10n.reminderEnabled
                               : context.l10n.noReminder,
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 15),
-                            fontWeight: FontWeight.w600,
+                          style: context.appTheme.body3.copyWith(
                             color: isReminderSet.value
                                 ? AppColors.primary
                                 : AppColors.textPrimary,
@@ -269,7 +273,8 @@ class ReminderPickerModal extends HookWidget {
                   onTap: handleSelectTime,
                   icon: Icons.access_time,
                 ),
-                if (selectedDate.value != null && selectedTime.value != null) ...[
+                if (selectedDate.value != null &&
+                    selectedTime.value != null) ...[
                   SizedBox(height: Responsive.spacing(context, 16)),
                   Container(
                     padding: EdgeInsets.all(Responsive.spacing(context, 16)),
@@ -290,9 +295,7 @@ class ReminderPickerModal extends HookWidget {
                         Expanded(
                           child: Text(
                             getReminderDisplayText(),
-                            style: TextStyle(
-                              fontSize: Responsive.fontSize(context, 14),
-                              fontWeight: FontWeight.w600,
+                            style: context.appTheme.body3.copyWith(
                               color: AppColors.textPrimary,
                             ),
                           ),
@@ -306,7 +309,8 @@ class ReminderPickerModal extends HookWidget {
               SubmitButton(
                 text: context.l10n.setReminder,
                 onPressed: handleSubmit,
-                enabled: !isReminderSet.value ||
+                enabled:
+                    !isReminderSet.value ||
                     (selectedDate.value != null && selectedTime.value != null),
               ),
             ],
@@ -334,16 +338,11 @@ class _DateTimePickerButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(
-        Responsive.borderRadius(context, 12),
-      ),
+      borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 12)),
       child: Container(
         padding: EdgeInsets.all(Responsive.spacing(context, 16)),
         decoration: BoxDecoration(
-          border: Border.all(
-            color: AppColors.border,
-            width: 1,
-          ),
+          border: Border.all(color: AppColors.border, width: 1),
           borderRadius: BorderRadius.circular(
             Responsive.borderRadius(context, 12),
           ),
@@ -362,17 +361,14 @@ class _DateTimePickerButton extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 12),
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textSecondary,
                     ),
                   ),
                   SizedBox(height: Responsive.spacing(context, 4)),
                   Text(
                     value,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 15),
-                      fontWeight: FontWeight.w600,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textPrimary,
                     ),
                   ),
@@ -390,4 +386,3 @@ class _DateTimePickerButton extends StatelessWidget {
     );
   }
 }
-

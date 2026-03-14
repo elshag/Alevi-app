@@ -2,14 +2,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:go_router/go_router.dart';
 import '../l10n/app_localizations.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'firebase_options.dart';
 import 'presentation/theme/app_theme.dart';
 import 'presentation/navigation/app_router.dart';
 import 'core/injection/injection.dart';
-import 'core/services/navigation_service.dart';
 import 'core/services/push_notification_service.dart';
 import 'domain/stores/auth_store.dart';
 import 'domain/stores/focus_store.dart';
@@ -32,7 +30,6 @@ void main() async {
   await getIt<FocusStore>().restoreFromPersistence();
 
   final authStore = getIt<AuthStore>();
-  final navigationService = getIt<NavigationService>();
   final pushNotificationService = getIt<PushNotificationService>();
   final taskStore = getIt<TaskStore>();
 
@@ -64,9 +61,7 @@ void main() async {
   final languageStore = getIt<LanguageStore>();
   await languageStore.initialize();
 
-  final appRouter = AppRouter();
-
-  navigationService.setRouter(appRouter.router);
+  final appRouter = getIt<AppRouter>();
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -76,14 +71,13 @@ void main() async {
     ),
   );
 
-  runApp(MyApp(router: appRouter.router, languageStore: languageStore));
+  runApp(MyApp(routerConfig: appRouter.config()));
 }
 
 class MyApp extends StatelessWidget {
-  final GoRouter router;
-  final LanguageStore languageStore;
-
-  const MyApp({super.key, required this.router, required this.languageStore});
+  final dynamic routerConfig;
+  final LanguageStore languageStore = getIt<LanguageStore>();
+  MyApp({super.key, required this.routerConfig});
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +86,7 @@ class MyApp extends StatelessWidget {
         title: 'Alevi',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.theme,
-        routerConfig: router,
+        routerConfig: routerConfig,
         locale: languageStore.currentLocale,
         localizationsDelegates: [
           AppLocalizations.delegate,

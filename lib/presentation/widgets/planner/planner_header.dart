@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/responsive_text_styles.dart';
@@ -27,18 +28,14 @@ class PlannerHeader extends StatelessWidget {
             children: [
               Text(
                 context.l10n.aiSmartPlanner,
-                style: context.responsiveTextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textSecondary,
                 ),
               ),
               SizedBox(height: Responsive.spacing(context, 4)),
               Text(
                 context.l10n.yourDay,
-                style: context.responsiveTextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w700,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -75,9 +72,7 @@ class PlannerHeader extends StatelessWidget {
                     SizedBox(width: Responsive.spacing(context, 8)),
                     Text(
                       context.l10n.aiPlanMyDay,
-                      style: context.responsiveTextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
+                      style: context.appTheme.body3.copyWith(
                         color: Colors.white,
                       ),
                     ),
@@ -114,11 +109,7 @@ class PlannerHeader extends StatelessWidget {
                   SizedBox(width: Responsive.spacing(context, 8)),
                   Text(
                     context.l10n.optimize,
-                    style: context.responsiveTextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
+                    style: context.appTheme.body3.copyWith(color: Colors.white),
                   ),
                 ],
               ),

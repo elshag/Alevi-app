@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/auth_store.dart';
 import '../../../core/injection/injection.dart';
-import '../../../core/services/navigation_service.dart';
-import '../../../core/constants/app_routes.dart';
+import '../../../core/services/app_navigator.dart';
+import '../../navigation/app_router.dart';
 import '../../../core/utils/responsive.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
@@ -15,7 +15,7 @@ class CreateTaskFAB extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authStore = getIt<AuthStore>();
-    final navigationService = getIt<NavigationService>();
+    final appNavigator = getIt<AppNavigator>();
 
     return Observer(
       builder: (_) {
@@ -23,7 +23,7 @@ class CreateTaskFAB extends StatelessWidget {
         return FloatingActionButton(
           onPressed: () {
             if (isAuthenticated) {
-              navigationService.go(AppRoutes.addTask);
+              appNavigator.push(AddTaskRoute());
             } else {
               showModalBottomSheet(
                 context: context,

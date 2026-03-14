@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/localization_extension.dart';
@@ -17,9 +18,21 @@ class PrioritySelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final priorities = [
-      {"value": "low", "label": context.l10n.priorityLow, "color": AppColors.priorityLow},
-      {"value": "medium", "label": context.l10n.priorityMedium, "color": AppColors.priorityMedium},
-      {"value": "high", "label": context.l10n.priorityHigh, "color": AppColors.priorityHigh},
+      {
+        "value": "low",
+        "label": context.l10n.priorityLow,
+        "color": AppColors.priorityLow,
+      },
+      {
+        "value": "medium",
+        "label": context.l10n.priorityMedium,
+        "color": AppColors.priorityMedium,
+      },
+      {
+        "value": "high",
+        "label": context.l10n.priorityHigh,
+        "color": AppColors.priorityHigh,
+      },
     ];
 
     return Row(
@@ -58,9 +71,7 @@ class PrioritySelector extends StatelessWidget {
                     SizedBox(height: Responsive.spacing(context, 8)),
                     Text(
                       p["label"] as String,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 13),
-                        fontWeight: FontWeight.w600,
+                      style: context.appTheme.body3.copyWith(
                         color: isSelected
                             ? Colors.white
                             : AppColors.textSecondary,

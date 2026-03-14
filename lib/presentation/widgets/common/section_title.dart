@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
-import '../../theme/app_colors.dart';
+import '../../theme/app_theme.dart';
 
 class SectionTitle extends StatelessWidget {
   final String title;
@@ -12,13 +11,9 @@ class SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isTablet = Responsive.isTablet(context);
-    return Text(
-      title,
-      style: context.responsiveTextStyle(
-        fontSize: fontSize ?? (isTablet ? 20 : 18),
-        fontWeight: FontWeight.w700,
-        color: AppColors.textPrimary,
-      ),
-    );
+    final style = fontSize != null
+        ? context.appTheme.title3.copyWith(fontSize: fontSize)
+        : (isTablet ? context.appTheme.title2 : context.appTheme.title3);
+    return Text(title, style: style);
   }
 }

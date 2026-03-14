@@ -1,5 +1,7 @@
 library planner_screen;
 
+import 'package:alevi/presentation/theme/app_theme.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -11,8 +13,8 @@ import '../../domain/stores/task_store.dart';
 import '../../domain/entities/draft_plan.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/ai_planning_service.dart';
-import '../../core/services/navigation_service.dart';
-import '../../core/constants/app_routes.dart';
+import '../../core/services/app_navigator.dart';
+import '../navigation/app_router.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
 import '../theme/app_colors.dart';
@@ -27,19 +29,20 @@ import '../widgets/planner/no_tasks_modal.dart';
 import '../widgets/auth/login_modal.dart';
 import '../widgets/common/create_task_fab.dart';
 
-part 'planner_screen_locked_content.dart';
-part 'planner_screen_content.dart';
+part '../widgets/planner/planner_screen_locked_content.dart';
+part '../widgets/planner/planner_screen_content.dart';
 
 enum PlanPreviewAction { apply, edit, tryAnother }
 
-class PlannerScreen extends HookWidget {
-  PlannerScreen({super.key});
+@RoutePage()
+class PlannerPage extends HookWidget {
+  PlannerPage({super.key});
 
   final plannerStore = getIt<PlannerStore>();
   final authStore = getIt<AuthStore>();
   final taskStore = getIt<TaskStore>();
   final aiPlanningService = getIt<AiPlanningService>();
-  final navigationService = getIt<NavigationService>();
+  final appNavigator = getIt<AppNavigator>();
   @override
   Widget build(BuildContext context) {
     final scrollController = useScrollController();
@@ -81,7 +84,7 @@ class PlannerScreen extends HookWidget {
         builder: (dialogContext) => PlanSuccessCelebration(
           tasksPlanned: tasksPlanned,
           onDismiss: () {
-            navigationService.pop();
+            appNavigator.pop();
           },
         ),
       );
@@ -97,10 +100,10 @@ class PlannerScreen extends HookWidget {
         backgroundColor: Colors.transparent,
         builder: (modalContext) => MultiDayPlanPreviewModal(
           multiDayPlan: multiDayPlan,
-          onApply: () => navigationService.pop(PlanPreviewAction.apply),
-          onEdit: () => navigationService.pop(PlanPreviewAction.edit),
+          onApply: () => appNavigator.pop(result: PlanPreviewAction.apply),
+          onEdit: () => appNavigator.pop(result: PlanPreviewAction.edit),
           onTryAnother: () =>
-              navigationService.pop(PlanPreviewAction.tryAnother),
+              appNavigator.pop(result: PlanPreviewAction.tryAnother),
         ),
       );
 
@@ -145,10 +148,10 @@ class PlannerScreen extends HookWidget {
         backgroundColor: Colors.transparent,
         builder: (modalContext) => AiPlanPreviewModal(
           draftPlan: draftPlan,
-          onApply: () => navigationService.pop(PlanPreviewAction.apply),
-          onEdit: () => navigationService.pop(PlanPreviewAction.edit),
+          onApply: () => appNavigator.pop(result: PlanPreviewAction.apply),
+          onEdit: () => appNavigator.pop(result: PlanPreviewAction.edit),
           onTryAnother: () =>
-              navigationService.pop(PlanPreviewAction.tryAnother),
+              appNavigator.pop(result: PlanPreviewAction.tryAnother),
         ),
       );
 
@@ -204,7 +207,7 @@ class PlannerScreen extends HookWidget {
             backgroundColor: Colors.transparent,
             builder: (context) => NoTasksModal(
               onCreateTask: () {
-                navigationService.push(AppRoutes.addTask);
+                appNavigator.push(AddTaskRoute());
               },
             ),
           );

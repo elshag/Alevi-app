@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/entities/task.dart';
@@ -50,17 +51,14 @@ class UnfinishedTasksModal extends StatelessWidget {
           ),
           Text(
             context.l10n.unfinishedTasks,
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 24),
-              fontWeight: FontWeight.w700,
+            style: context.appTheme.body3.copyWith(
               color: AppColors.textPrimary,
             ),
           ),
           SizedBox(height: Responsive.spacing(context, 8)),
           Text(
             context.l10n.unfinishedTasksFromPreviousDays,
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 16),
+            style: context.appTheme.body3.copyWith(
               color: AppColors.textSecondary,
             ),
           ),
@@ -110,11 +108,7 @@ class UnfinishedTasksModal extends StatelessWidget {
               ),
               child: Text(
                 context.l10n.done,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 16),
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
+                style: context.appTheme.body3.copyWith(color: Colors.white),
               ),
             ),
           ),
@@ -164,9 +158,7 @@ class UnfinishedTasksModal extends StatelessWidget {
             children: [
               Text(
                 context.l10n.addToTodaysPlan,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 18),
-                  fontWeight: FontWeight.w700,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -237,9 +229,7 @@ class _UnfinishedTaskCard extends StatelessWidget {
         children: [
           Text(
             task.title,
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 16),
-              fontWeight: FontWeight.w600,
+            style: context.appTheme.body3.copyWith(
               color: AppColors.textPrimary,
             ),
           ),
@@ -247,8 +237,7 @@ class _UnfinishedTaskCard extends StatelessWidget {
             SizedBox(height: Responsive.spacing(context, 4)),
             Text(
               task.description!,
-              style: TextStyle(
-                fontSize: Responsive.fontSize(context, 14),
+              style: context.appTheme.body3.copyWith(
                 color: AppColors.textSecondary,
               ),
               maxLines: 2,
@@ -321,11 +310,7 @@ class _ActionChip extends StatelessWidget {
             SizedBox(width: Responsive.spacing(context, 6)),
             Text(
               label,
-              style: TextStyle(
-                fontSize: Responsive.fontSize(context, 13),
-                fontWeight: FontWeight.w600,
-                color: AppColors.primary,
-              ),
+              style: context.appTheme.body3.copyWith(color: AppColors.primary),
             ),
           ],
         ),
@@ -366,9 +351,7 @@ class _BlockOption extends StatelessWidget {
             SizedBox(width: Responsive.spacing(context, 12)),
             Text(
               label,
-              style: TextStyle(
-                fontSize: Responsive.fontSize(context, 16),
-                fontWeight: FontWeight.w600,
+              style: context.appTheme.body3.copyWith(
                 color: AppColors.textPrimary,
               ),
             ),

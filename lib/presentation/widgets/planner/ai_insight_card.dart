@@ -1,6 +1,6 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
@@ -33,9 +33,7 @@ class AiInsightCard extends StatelessWidget {
               SizedBox(width: Responsive.spacing(context, 8)),
               Text(
                 context.l10n.aiInsight,
-                style: context.responsiveTextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.primary,
                 ),
               ),
@@ -44,10 +42,8 @@ class AiInsightCard extends StatelessWidget {
           SizedBox(height: Responsive.spacing(context, 8)),
           Text(
             context.l10n.aiInsightMessage,
-            style: context.responsiveTextStyle(
-              fontSize: 15,
+            style: context.appTheme.body3.copyWith(
               color: AppColors.textPrimary,
-              height: 1.5,
             ),
           ),
         ],

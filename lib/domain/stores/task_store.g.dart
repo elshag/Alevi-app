@@ -94,6 +94,14 @@ mixin _$TaskStore on _TaskStore, Store {
     () => super.todayTasks,
     name: '_TaskStore.todayTasks',
   )).value;
+  Computed<List<Task>>? _$todayActivePlannedTasksComputed;
+
+  @override
+  List<Task> get todayActivePlannedTasks =>
+      (_$todayActivePlannedTasksComputed ??= Computed<List<Task>>(
+        () => super.todayActivePlannedTasks,
+        name: '_TaskStore.todayActivePlannedTasks',
+      )).value;
   Computed<List<Task>>? _$unfinishedPreviousDayTasksComputed;
 
   @override
@@ -325,6 +333,7 @@ tasksByMorning: ${tasksByMorning},
 tasksByAfternoon: ${tasksByAfternoon},
 tasksByEvening: ${tasksByEvening},
 todayTasks: ${todayTasks},
+todayActivePlannedTasks: ${todayActivePlannedTasks},
 unfinishedPreviousDayTasks: ${unfinishedPreviousDayTasks}
     ''';
   }

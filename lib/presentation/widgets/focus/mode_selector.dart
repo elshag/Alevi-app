@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/focus_store.dart';
@@ -84,9 +85,7 @@ class _ModeButton extends StatelessWidget {
             SizedBox(width: Responsive.spacing(context, 8)),
             Text(
               label,
-              style: context.responsiveTextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
+              style: context.appTheme.body3.copyWith(
                 color: isActive ? Colors.white : AppColors.textSecondary,
               ),
             ),

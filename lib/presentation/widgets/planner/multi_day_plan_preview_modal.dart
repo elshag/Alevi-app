@@ -1,11 +1,11 @@
 library multi_day_plan_preview_modal;
 
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../domain/entities/draft_plan.dart';
 import '../../../domain/entities/task_status.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
@@ -80,9 +80,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                         children: [
                           Text(
                             context.l10n.previewPlan,
-                            style: context.responsiveTextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
+                            style: context.appTheme.body3.copyWith(
                               color: AppColors.textPrimary,
                             ),
                           ),
@@ -93,8 +91,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                               dates.length,
                               dates.length > 1 ? 's' : '',
                             ),
-                            style: context.responsiveTextStyle(
-                              fontSize: 14,
+                            style: context.appTheme.body3.copyWith(
                               color: AppColors.textSecondary,
                             ),
                           ),
@@ -122,8 +119,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                           Expanded(
                             child: Text(
                               explanation,
-                              style: context.responsiveTextStyle(
-                                fontSize: 14,
+                              style: context.appTheme.body3.copyWith(
                                 color: AppColors.textSecondary,
                               ),
                             ),
@@ -163,9 +159,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                       children: [
                         Text(
                           '${context.l10n.unplanned} (${multiDayPlan.unplannedTasks.length})',
-                          style: context.responsiveTextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                          style: context.appTheme.body3.copyWith(
                             color: AppColors.textSecondary,
                           ),
                         ),
@@ -177,8 +171,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                             ),
                             child: Text(
                               '• ${task.title}',
-                              style: context.responsiveTextStyle(
-                                fontSize: 13,
+                              style: context.appTheme.body3.copyWith(
                                 color: AppColors.textSecondary,
                               ),
                             ),
@@ -207,9 +200,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                         ),
                         child: Text(
                           context.l10n.editManually,
-                          style: context.responsiveTextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                          style: context.appTheme.body3.copyWith(
                             color: AppColors.textPrimary,
                           ),
                         ),
@@ -232,9 +223,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                         ),
                         child: Text(
                           context.l10n.tryAnother,
-                          style: context.responsiveTextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
+                          style: context.appTheme.body3.copyWith(
                             color: AppColors.textPrimary,
                           ),
                         ),
@@ -261,9 +250,7 @@ class MultiDayPlanPreviewModal extends StatelessWidget {
                     ),
                     child: Text(
                       context.l10n.applyPlan,
-                      style: context.responsiveTextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                      style: context.appTheme.body3.copyWith(
                         color: Colors.white,
                       ),
                     ),

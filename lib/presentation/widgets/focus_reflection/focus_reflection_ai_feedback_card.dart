@@ -1,6 +1,6 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 
@@ -99,18 +99,14 @@ class FocusReflectionAiFeedbackCard extends StatelessWidget {
                     children: [
                       Text(
                         'Productivity Assessment',
-                        style: context.responsiveTextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
+                        style: context.appTheme.body3.copyWith(
                           color: iconColor,
                         ),
                       ),
                       SizedBox(height: Responsive.spacing(context, 4)),
                       Text(
                         'AI Analysis',
-                        style: context.responsiveTextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
+                        style: context.appTheme.body3.copyWith(
                           color: AppColors.textSecondary,
                         ),
                       ),
@@ -147,11 +143,8 @@ class FocusReflectionAiFeedbackCard extends StatelessWidget {
               ),
               child: Text(
                 feedback,
-                style: context.responsiveTextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textPrimary,
-                  height: 1.6,
                 ),
               ),
             ),

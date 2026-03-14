@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
@@ -117,10 +118,7 @@ class _TimePickerCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(
             Responsive.borderRadius(context, 16),
           ),
-          border: Border.all(
-            color: AppColors.border,
-            width: 1,
-          ),
+          border: Border.all(color: AppColors.border, width: 1),
         ),
         child: Row(
           children: [
@@ -128,22 +126,9 @@ class _TimePickerCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 14),
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
+                  Text(label, style: context.appTheme.body3),
                   SizedBox(height: Responsive.spacing(context, 8)),
-                  Text(
-                    time,
-                    style: TextStyle(
-                      fontSize: Responsive.fontSize(context, 24),
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
+                  Text(time, style: context.appTheme.title3),
                 ],
               ),
             ),

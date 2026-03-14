@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../core/utils/responsive.dart';
@@ -47,9 +48,7 @@ class FocusReflectionActionButtons extends StatelessWidget {
                     ),
                     child: Text(
                       context.l10n.skip,
-                      style: context.responsiveTextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -82,9 +81,7 @@ class FocusReflectionActionButtons extends StatelessWidget {
                       child: Center(
                         child: Text(
                           context.l10n.complete,
-                          style: context.responsiveTextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                          style: context.appTheme.body3.copyWith(
                             color: hasText
                                 ? Colors.white
                                 : AppColors.textSecondary,

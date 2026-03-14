@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../domain/entities/task.dart';
 import '../../../domain/stores/task_store.dart';
@@ -39,9 +40,7 @@ class UnplannedTasksSection extends StatelessWidget {
               SizedBox(width: Responsive.spacing(context, 8)),
               Text(
                 context.l10n.unplannedTasks,
-                style: context.responsiveTextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -49,10 +48,7 @@ class UnplannedTasksSection extends StatelessWidget {
           ),
           SizedBox(height: Responsive.spacing(context, 16)),
           ...tasks.map(
-            (task) => _UnplannedTaskItem(
-              task: task,
-              taskStore: taskStore,
-            ),
+            (task) => _UnplannedTaskItem(task: task, taskStore: taskStore),
           ),
         ],
       ),
@@ -64,10 +60,7 @@ class _UnplannedTaskItem extends StatelessWidget {
   final Task task;
   final TaskStore taskStore;
 
-  const _UnplannedTaskItem({
-    required this.task,
-    required this.taskStore,
-  });
+  const _UnplannedTaskItem({required this.task, required this.taskStore});
 
   @override
   Widget build(BuildContext context) {
@@ -100,18 +93,16 @@ class _UnplannedTaskItem extends StatelessWidget {
                       children: [
                         Text(
                           task.title,
-                          style: context.responsiveTextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
+                          style: context.appTheme.body3.copyWith(
                             color: AppColors.textPrimary,
                           ),
                         ),
-                        if (task.description != null && task.description!.isNotEmpty) ...[
+                        if (task.description != null &&
+                            task.description!.isNotEmpty) ...[
                           SizedBox(height: Responsive.spacing(context, 4)),
                           Text(
                             task.description!,
-                            style: context.responsiveTextStyle(
-                              fontSize: 13,
+                            style: context.appTheme.body3.copyWith(
                               color: AppColors.textSecondary,
                             ),
                             maxLines: 1,
@@ -127,10 +118,7 @@ class _UnplannedTaskItem extends StatelessWidget {
           ),
         ),
       ),
-      childWhenDragging: Opacity(
-        opacity: 0.3,
-        child: _buildTaskCard(context),
-      ),
+      childWhenDragging: Opacity(opacity: 0.3, child: _buildTaskCard(context)),
       child: _buildTaskCard(context),
     );
   }
@@ -161,18 +149,16 @@ class _UnplannedTaskItem extends StatelessWidget {
               children: [
                 Text(
                   task.title,
-                  style: context.responsiveTextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                  style: context.appTheme.body3.copyWith(
                     color: AppColors.textPrimary,
                   ),
                 ),
-                if (task.description != null && task.description!.isNotEmpty) ...[
+                if (task.description != null &&
+                    task.description!.isNotEmpty) ...[
                   SizedBox(height: Responsive.spacing(context, 4)),
                   Text(
                     task.description!,
-                    style: context.responsiveTextStyle(
-                      fontSize: 13,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textSecondary,
                     ),
                     maxLines: 2,
@@ -191,8 +177,7 @@ class _UnplannedTaskItem extends StatelessWidget {
                       SizedBox(width: Responsive.spacing(context, 4)),
                       Text(
                         '${task.estimate} ${context.l10n.minutes}',
-                        style: context.responsiveTextStyle(
-                          fontSize: 12,
+                        style: context.appTheme.body3.copyWith(
                           color: AppColors.textSecondary,
                         ),
                       ),
@@ -212,4 +197,3 @@ class _UnplannedTaskItem extends StatelessWidget {
     );
   }
 }
-

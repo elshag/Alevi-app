@@ -1,10 +1,10 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../domain/entities/schedule_item.dart';
 import '../../../domain/entities/task.dart';
 import '../../../domain/entities/task_status.dart';
 import '../../../domain/stores/task_store.dart';
 import '../../../core/utils/responsive.dart';
-import '../../../core/utils/responsive_text_styles.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
@@ -54,17 +54,14 @@ class ScheduleSection extends StatelessWidget {
                   children: [
                     Text(
                       _getLocalizedPeriodName(context, section.plannedBlock),
-                      style: context.responsiveTextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
                     SizedBox(height: Responsive.spacing(context, 2)),
                     Text(
                       section.time,
-                      style: context.responsiveTextStyle(
-                        fontSize: 13,
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -86,10 +83,7 @@ class ScheduleSection extends StatelessWidget {
                     Responsive.borderRadius(context, 16),
                   ),
                   border: isHighlighted
-                      ? Border.all(
-                          color: sectionColor,
-                          width: 2,
-                        )
+                      ? Border.all(color: sectionColor, width: 2)
                       : null,
                   color: isHighlighted
                       ? sectionColor.withOpacity(0.1)
@@ -109,7 +103,9 @@ class ScheduleSection extends StatelessWidget {
                     ),
                     if (section.tasks.isEmpty)
                       Container(
-                        padding: EdgeInsets.all(Responsive.spacing(context, 24)),
+                        padding: EdgeInsets.all(
+                          Responsive.spacing(context, 24),
+                        ),
                         decoration: BoxDecoration(
                           border: Border.all(
                             color: AppColors.border,
@@ -125,14 +121,10 @@ class ScheduleSection extends StatelessWidget {
                             isHighlighted
                                 ? context.l10n.dropTaskHere
                                 : context.l10n.dragTasksHere,
-                            style: context.responsiveTextStyle(
-                              fontSize: 14,
+                            style: context.appTheme.body3.copyWith(
                               color: isHighlighted
                                   ? sectionColor
                                   : AppColors.textSecondary,
-                              fontWeight: isHighlighted
-                                  ? FontWeight.w600
-                                  : FontWeight.normal,
                             ),
                           ),
                         ),
@@ -203,8 +195,9 @@ class _ScheduleTaskItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final canDrag = task.task != null && task.task!.status != TaskStatus.inProgress;
-    
+    final canDrag =
+        task.task != null && task.task!.status != TaskStatus.inProgress;
+
     final taskCard = AppCard(
       padding: EdgeInsets.all(Responsive.spacing(context, 16)),
       margin: EdgeInsets.only(bottom: Responsive.spacing(context, 12)),
@@ -228,17 +221,14 @@ class _ScheduleTaskItem extends StatelessWidget {
                 children: [
                   Text(
                     task.title,
-                    style: context.responsiveTextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textPrimary,
                     ),
                   ),
                   SizedBox(height: Responsive.spacing(context, 4)),
                   Text(
                     '${task.time} • ${task.duration}',
-                    style: context.responsiveTextStyle(
-                      fontSize: 13,
+                    style: context.appTheme.body3.copyWith(
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -281,10 +271,7 @@ class _ScheduleTaskItem extends StatelessWidget {
           ),
         ),
       ),
-      childWhenDragging: Opacity(
-        opacity: 0.3,
-        child: taskCard,
-      ),
+      childWhenDragging: Opacity(opacity: 0.3, child: taskCard),
       child: taskCard,
     );
   }

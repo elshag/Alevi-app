@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import '../../../core/utils/responsive.dart';
@@ -9,10 +10,7 @@ import '../common/submit_button.dart';
 class TaskEstimateModal extends HookWidget {
   final Function(int) onEstimateSelected;
 
-  const TaskEstimateModal({
-    super.key,
-    required this.onEstimateSelected,
-  });
+  const TaskEstimateModal({super.key, required this.onEstimateSelected});
 
   static const int minEstimateMinutes = 10;
 
@@ -38,7 +36,7 @@ class TaskEstimateModal extends HookWidget {
 
     void handleSubmit() {
       int? estimate;
-      
+
       if (isCustom.value) {
         final customValue = int.tryParse(customEstimateController.text.trim());
         if (customValue == null || customValue < minEstimateMinutes) {
@@ -80,9 +78,7 @@ class TaskEstimateModal extends HookWidget {
                   Expanded(
                     child: Text(
                       context.l10n.estimateRequired,
-                      style: TextStyle(
-                        fontSize: Responsive.fontSize(context, 20),
-                        fontWeight: FontWeight.w700,
+                      style: context.appTheme.body3.copyWith(
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -97,17 +93,14 @@ class TaskEstimateModal extends HookWidget {
               SizedBox(height: Responsive.spacing(context, 8)),
               Text(
                 context.l10n.estimateRequiredMessage,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 14),
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textSecondary,
                 ),
               ),
               SizedBox(height: Responsive.spacing(context, 24)),
               Text(
                 context.l10n.selectEstimate,
-                style: TextStyle(
-                  fontSize: Responsive.fontSize(context, 16),
-                  fontWeight: FontWeight.w600,
+                style: context.appTheme.body3.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -118,7 +111,8 @@ class TaskEstimateModal extends HookWidget {
                     child: _QuickEstimateOption(
                       minutes: 30,
                       label: '30 ${context.l10n.minutes}',
-                      isSelected: !isCustom.value && selectedEstimate.value == 30,
+                      isSelected:
+                          !isCustom.value && selectedEstimate.value == 30,
                       onTap: () => handleQuickSelect(30),
                     ),
                   ),
@@ -127,7 +121,8 @@ class TaskEstimateModal extends HookWidget {
                     child: _QuickEstimateOption(
                       minutes: 90,
                       label: '1.5 ${context.l10n.hours}',
-                      isSelected: !isCustom.value && selectedEstimate.value == 90,
+                      isSelected:
+                          !isCustom.value && selectedEstimate.value == 90,
                       onTap: () => handleQuickSelect(90),
                     ),
                   ),
@@ -136,7 +131,8 @@ class TaskEstimateModal extends HookWidget {
                     child: _QuickEstimateOption(
                       minutes: 180,
                       label: '3 ${context.l10n.hours}',
-                      isSelected: !isCustom.value && selectedEstimate.value == 180,
+                      isSelected:
+                          !isCustom.value && selectedEstimate.value == 180,
                       onTap: () => handleQuickSelect(180),
                     ),
                   ),
@@ -167,7 +163,9 @@ class TaskEstimateModal extends HookWidget {
                   child: Row(
                     children: [
                       Icon(
-                        isCustom.value ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+                        isCustom.value
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_unchecked,
                         color: isCustom.value
                             ? AppColors.primary
                             : AppColors.textSecondary,
@@ -176,9 +174,7 @@ class TaskEstimateModal extends HookWidget {
                       SizedBox(width: Responsive.spacing(context, 12)),
                       Text(
                         context.l10n.customEstimate,
-                        style: TextStyle(
-                          fontSize: Responsive.fontSize(context, 15),
-                          fontWeight: FontWeight.w600,
+                        style: context.appTheme.body3.copyWith(
                           color: isCustom.value
                               ? AppColors.primary
                               : AppColors.textPrimary,
@@ -192,7 +188,8 @@ class TaskEstimateModal extends HookWidget {
                 SizedBox(height: Responsive.spacing(context, 16)),
                 AppTextField(
                   controller: customEstimateController,
-                  hintText: '${context.l10n.minimumEstimationRequired} (${context.l10n.minutes})',
+                  hintText:
+                      '${context.l10n.minimumEstimationRequired} (${context.l10n.minutes})',
                   keyboardType: TextInputType.number,
                 ),
               ],
@@ -200,7 +197,9 @@ class TaskEstimateModal extends HookWidget {
               SubmitButton(
                 text: context.l10n.setEstimate,
                 onPressed: handleSubmit,
-                enabled: (isCustom.value && customEstimateController.text.trim().isNotEmpty) ||
+                enabled:
+                    (isCustom.value &&
+                        customEstimateController.text.trim().isNotEmpty) ||
                     (!isCustom.value && selectedEstimate.value != null),
               ),
             ],
@@ -228,9 +227,7 @@ class _QuickEstimateOption extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(
-        Responsive.borderRadius(context, 12),
-      ),
+      borderRadius: BorderRadius.circular(Responsive.borderRadius(context, 12)),
       child: Container(
         padding: EdgeInsets.symmetric(
           vertical: Responsive.spacing(context, 16),
@@ -251,12 +248,8 @@ class _QuickEstimateOption extends StatelessWidget {
         child: Center(
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: Responsive.fontSize(context, 14),
-              fontWeight: FontWeight.w600,
-              color: isSelected
-                  ? AppColors.primary
-                  : AppColors.textPrimary,
+            style: context.appTheme.body3.copyWith(
+              color: isSelected ? AppColors.primary : AppColors.textPrimary,
             ),
           ),
         ),
@@ -264,4 +257,3 @@ class _QuickEstimateOption extends StatelessWidget {
     );
   }
 }
-

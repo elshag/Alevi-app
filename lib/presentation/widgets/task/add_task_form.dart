@@ -1,4 +1,4 @@
-part of 'add_task_screen.dart';
+part of '../../screens/add_task_page.dart';
 
 class _AddTaskForm extends StatelessWidget {
   final AddTaskStore store;

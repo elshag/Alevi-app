@@ -1,3 +1,4 @@
+import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../theme/app_colors.dart';
@@ -34,9 +35,7 @@ class PricingCard extends StatelessWidget {
             Responsive.borderRadius(context, 16),
           ),
           border: Border.all(
-            color: isRecommended
-                ? AppColors.primary
-                : AppColors.border,
+            color: isRecommended ? AppColors.primary : AppColors.border,
             width: isRecommended ? 2 : 1,
           ),
         ),
@@ -51,9 +50,7 @@ class PricingCard extends StatelessWidget {
                     children: [
                       Text(
                         title,
-                        style: TextStyle(
-                          fontSize: Responsive.fontSize(context, 18),
-                          fontWeight: FontWeight.w700,
+                        style: context.appTheme.body3.copyWith(
                           color: isRecommended
                               ? Colors.white
                               : AppColors.textPrimary,
@@ -76,9 +73,7 @@ class PricingCard extends StatelessWidget {
                           ),
                           child: Text(
                             savings!,
-                            style: TextStyle(
-                              fontSize: Responsive.fontSize(context, 12),
-                              fontWeight: FontWeight.w600,
+                            style: context.appTheme.body3.copyWith(
                               color: isRecommended
                                   ? Colors.white
                                   : AppColors.primary,
@@ -94,9 +89,7 @@ class PricingCard extends StatelessWidget {
                     children: [
                       Text(
                         price,
-                        style: TextStyle(
-                          fontSize: Responsive.fontSize(context, 24),
-                          fontWeight: FontWeight.w700,
+                        style: context.appTheme.body3.copyWith(
                           color: isRecommended
                               ? Colors.white
                               : AppColors.textPrimary,
@@ -108,9 +101,7 @@ class PricingCard extends StatelessWidget {
                         ),
                         child: Text(
                           period,
-                          style: TextStyle(
-                            fontSize: Responsive.fontSize(context, 14),
-                            fontWeight: FontWeight.w500,
+                          style: context.appTheme.body3.copyWith(
                             color: isRecommended
                                 ? Colors.white.withValues(alpha: 0.9)
                                 : AppColors.textSecondary,
@@ -120,30 +111,29 @@ class PricingCard extends StatelessWidget {
                     ],
                   ),
                 ],
+              ),
             ),
-          ),
-          isLoading
-              ? SizedBox(
-                  width: Responsive.iconSize(context, 20),
-                  height: Responsive.iconSize(context, 20),
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      isRecommended ? Colors.white : AppColors.primary,
+            isLoading
+                ? SizedBox(
+                    width: Responsive.iconSize(context, 20),
+                    height: Responsive.iconSize(context, 20),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        isRecommended ? Colors.white : AppColors.primary,
+                      ),
                     ),
+                  )
+                : Icon(
+                    Icons.arrow_forward_ios,
+                    color: isRecommended
+                        ? Colors.white
+                        : AppColors.textSecondary,
+                    size: Responsive.iconSize(context, 20),
                   ),
-                )
-              : Icon(
-                  Icons.arrow_forward_ios,
-                  color: isRecommended
-                      ? Colors.white
-                      : AppColors.textSecondary,
-                  size: Responsive.iconSize(context, 20),
-                ),
           ],
         ),
       ),
     );
   }
 }
-
