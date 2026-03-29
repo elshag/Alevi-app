@@ -1,30 +1,65 @@
+import 'dart:math' as math;
+
 import 'package:alevi/presentation/theme/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
-import '../../../domain/entities/task.dart';
-import '../../../domain/entities/task_status.dart';
-import '../../../domain/stores/task_store.dart';
+
 import '../../../core/injection/injection.dart';
-import '../../../core/utils/responsive.dart';
 import '../../../core/utils/localization_extension.dart';
+import '../../../core/utils/responsive.dart';
 import '../../../core/utils/tracked_bottom_sheet.dart';
+import '../../../domain/entities/task.dart';
+import '../../../domain/stores/task_store.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 import 'task_estimate_modal.dart';
 
-class UnfinishedTasksModal extends StatelessWidget {
+class UnfinishedTasksModal extends HookWidget {
   final List<Task> tasks;
   final VoidCallback onDismiss;
-  final TaskStore taskStore = getIt<TaskStore>();
 
-  UnfinishedTasksModal({
+  const UnfinishedTasksModal({
     super.key,
     required this.tasks,
     required this.onDismiss,
   });
 
+  static const Duration _entranceDuration = Duration(milliseconds: 720);
+
   @override
   Widget build(BuildContext context) {
+    final taskStore = useMemoized(() => getIt<TaskStore>());
+    final entrance = useAnimationController(duration: _entranceDuration);
+    useEffect(() {
+      entrance.forward();
+      return null;
+    }, [entrance]);
+
+    Animation<double> interval(double start, double end) {
+      return CurvedAnimation(
+        parent: entrance,
+        curve: Interval(start, end, curve: Curves.easeOutCubic),
+      );
+    }
+
+    Widget fadeSlide({
+      required Animation<double> animation,
+      required Widget child,
+      Offset slideBegin = const Offset(0, 0.1),
+    }) {
+      return FadeTransition(
+        opacity: animation,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: slideBegin,
+            end: Offset.zero,
+          ).animate(animation),
+          child: child,
+        ),
+      );
+    }
+
     return Container(
       constraints: BoxConstraints(
         maxHeight: MediaQuery.of(context).size.height * 0.85,
@@ -41,26 +76,36 @@ class UnfinishedTasksModal extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            width: Responsive.spacing(context, 40),
-            height: 4,
-            margin: EdgeInsets.only(bottom: Responsive.spacing(context, 24)),
-            decoration: BoxDecoration(
-              color: AppColors.border,
-              borderRadius: BorderRadius.circular(2),
+          fadeSlide(
+            animation: interval(0.0, 0.22),
+            slideBegin: const Offset(0, -0.15),
+            child: Container(
+              width: 20,
+              height: 1,
+              margin: EdgeInsets.only(bottom: Responsive.spacing(context, 16)),
+              decoration: BoxDecoration(
+                color: AppColors.border,
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
           ),
-          Text(
-            context.l10n.unfinishedTasks,
-            style: context.appTheme.body3.copyWith(
-              color: AppColors.textPrimary,
+          fadeSlide(
+            animation: interval(0.06, 0.34),
+            child: Text(
+              context.l10n.unfinishedTasks,
+              style: context.appTheme.title2.copyWith(
+                color: AppColors.textPrimary,
+              ),
             ),
           ),
           SizedBox(height: Responsive.spacing(context, 8)),
-          Text(
-            context.l10n.unfinishedTasksFromPreviousDays,
-            style: context.appTheme.body3.copyWith(
-              color: AppColors.textSecondary,
+          fadeSlide(
+            animation: interval(0.1, 0.38),
+            child: Text(
+              context.l10n.unfinishedTasksFromPreviousDays,
+              style: context.appTheme.body3.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
           ),
           SizedBox(height: Responsive.spacing(context, 24)),
@@ -72,19 +117,30 @@ class UnfinishedTasksModal extends StatelessWidget {
                   return const SizedBox.shrink();
                 }
 
+                final n = unfinishedTasks.length;
                 return ListView.separated(
                   shrinkWrap: true,
                   itemCount: unfinishedTasks.length,
                   separatorBuilder: (_, __) =>
                       SizedBox(height: Responsive.spacing(context, 12)),
                   itemBuilder: (context, index) {
+                    final slot = n <= 1 ? 0.0 : index / (n - 1);
+                    final start = 0.16 + slot * 0.38;
+                    final end = math.min(start + 0.4, 1.0);
+                    final anim = CurvedAnimation(
+                      parent: entrance,
+                      curve: Interval(start, end, curve: Curves.easeOutCubic),
+                    );
                     final task = unfinishedTasks[index];
-                    return _UnfinishedTaskCard(
-                      task: task,
-                      onRestart: () => _handleRestart(context, task),
-                      onAddToTodaysPlan: () =>
-                          _showPlannedBlockPicker(context, task),
-                      onComplete: () => taskStore.completeTask(task.id),
+                    return fadeSlide(
+                      animation: anim,
+                      slideBegin: const Offset(0, 0.12),
+                      child: _UnfinishedTaskCard(
+                        task: task,
+                        onAddToTodaysPlan: () =>
+                            _handleAddToTodaysPlan(context, taskStore, task),
+                        onComplete: () => taskStore.completeTask(task.id),
+                      ),
                     );
                   },
                 );
@@ -92,24 +148,27 @@ class UnfinishedTasksModal extends StatelessWidget {
             ),
           ),
           SizedBox(height: Responsive.spacing(context, 24)),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: onDismiss,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                padding: EdgeInsets.symmetric(
-                  vertical: Responsive.spacing(context, 16),
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(
-                    Responsive.borderRadius(context, 12),
+          fadeSlide(
+            animation: interval(0.52, 0.92),
+            child: SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: onDismiss,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  padding: EdgeInsets.symmetric(
+                    vertical: Responsive.spacing(context, 16),
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(
+                      Responsive.borderRadius(context, 12),
+                    ),
                   ),
                 ),
-              ),
-              child: Text(
-                context.l10n.done,
-                style: context.appTheme.body3.copyWith(color: Colors.white),
+                child: Text(
+                  context.l10n.done,
+                  style: context.appTheme.body3.copyWith(color: Colors.white),
+                ),
               ),
             ),
           ),
@@ -117,101 +176,42 @@ class UnfinishedTasksModal extends StatelessWidget {
       ),
     );
   }
+}
 
-  Future<void> _handleRestart(BuildContext context, Task task) async {
-    final hasValidEstimate =
-        task.estimate != null &&
-        task.estimate! >= TaskEstimateModal.minEstimateMinutes;
-    if (hasValidEstimate) {
-      await taskStore.startTask(task.id);
-      return;
-    }
-    if (!context.mounted) return;
-    showTrackedModalBottomSheet(
-      context: context,
-      modalName: 'task_estimate_modal_sheet',
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (modalContext) => TaskEstimateModal(
-        onEstimateSelected: (estimate) async {
-          await taskStore.updateTaskEstimate(task.id, estimate);
-          await taskStore.startTask(task.id);
-        },
-      ),
-    );
+Future<void> _handleAddToTodaysPlan(
+  BuildContext context,
+  TaskStore taskStore,
+  Task task,
+) async {
+  final hasValidEstimate =
+      task.estimate != null &&
+      task.estimate! >= TaskEstimateModal.minEstimateMinutes;
+  if (hasValidEstimate) {
+    await taskStore.planTaskForTodayUsingCurrentTimeBlock(task.id);
+    return;
   }
-
-  void _showPlannedBlockPicker(BuildContext context, Task task) {
-    showTrackedModalBottomSheet(
-      context: context,
-      modalName: 'planned_block_picker_modal_sheet',
-      backgroundColor: Colors.transparent,
-      builder: (sheetContext) => Container(
-        padding: EdgeInsets.all(Responsive.spacing(context, 24)),
-        decoration: BoxDecoration(
-          color: AppColors.background,
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(Responsive.borderRadius(context, 24)),
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                context.l10n.addToTodaysPlan,
-                style: context.appTheme.body3.copyWith(
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              SizedBox(height: Responsive.spacing(context, 16)),
-              _BlockOption(
-                label: context.l10n.morning,
-                icon: CustomIcons.sun,
-                color: AppColors.morningColor,
-                onTap: () {
-                  Navigator.of(sheetContext).pop();
-                  taskStore.planTaskForToday(task.id, PlannedBlock.morning);
-                },
-              ),
-              SizedBox(height: Responsive.spacing(context, 8)),
-              _BlockOption(
-                label: context.l10n.afternoon,
-                icon: CustomIcons.sunset,
-                color: AppColors.afternoonColor,
-                onTap: () {
-                  Navigator.of(sheetContext).pop();
-                  taskStore.planTaskForToday(task.id, PlannedBlock.afternoon);
-                },
-              ),
-              SizedBox(height: Responsive.spacing(context, 8)),
-              _BlockOption(
-                label: context.l10n.evening,
-                icon: CustomIcons.moon,
-                color: AppColors.eveningColor,
-                onTap: () {
-                  Navigator.of(sheetContext).pop();
-                  taskStore.planTaskForToday(task.id, PlannedBlock.evening);
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  if (!context.mounted) return;
+  showTrackedModalBottomSheet(
+    context: context,
+    modalName: 'task_estimate_modal_sheet_todays_plan',
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (modalContext) => TaskEstimateModal(
+      onEstimateSelected: (estimate) async {
+        await taskStore.updateTaskEstimate(task.id, estimate);
+        await taskStore.planTaskForTodayUsingCurrentTimeBlock(task.id);
+      },
+    ),
+  );
 }
 
 class _UnfinishedTaskCard extends StatelessWidget {
   final Task task;
-  final VoidCallback onRestart;
   final VoidCallback onAddToTodaysPlan;
   final VoidCallback onComplete;
 
   const _UnfinishedTaskCard({
     required this.task,
-    required this.onRestart,
     required this.onAddToTodaysPlan,
     required this.onComplete,
   });
@@ -253,11 +253,6 @@ class _UnfinishedTaskCard extends StatelessWidget {
             runSpacing: Responsive.spacing(context, 8),
             children: [
               _ActionChip(
-                label: context.l10n.restart,
-                icon: Icons.play_arrow,
-                onTap: onRestart,
-              ),
-              _ActionChip(
                 label: context.l10n.addToTodaysPlan,
                 icon: CustomIcons.calendar,
                 onTap: onAddToTodaysPlan,
@@ -288,77 +283,38 @@ class _ActionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: Responsive.spacing(context, 12),
-          vertical: Responsive.spacing(context, 8),
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.primary.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(
-            Responsive.borderRadius(context, 10),
+    final radius = BorderRadius.circular(Responsive.borderRadius(context, 10));
+    return Material(
+      color: AppColors.primary.withValues(alpha: 0.1),
+      borderRadius: radius,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        splashColor: AppColors.primary.withValues(alpha: 0.2),
+        highlightColor: AppColors.primary.withValues(alpha: 0.08),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: Responsive.spacing(context, 12),
+            vertical: Responsive.spacing(context, 8),
           ),
-          border: Border.all(color: AppColors.primary.withOpacity(0.3)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: Responsive.iconSize(context, 16),
-              color: AppColors.primary,
-            ),
-            SizedBox(width: Responsive.spacing(context, 6)),
-            Text(
-              label,
-              style: context.appTheme.body3.copyWith(color: AppColors.primary),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _BlockOption extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _BlockOption({
-    required this.label,
-    required this.icon,
-    required this.color,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.all(Responsive.spacing(context, 16)),
-        decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(
-            Responsive.borderRadius(context, 12),
-          ),
-          border: Border.all(color: color.withOpacity(0.3)),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: color, size: Responsive.iconSize(context, 24)),
-            SizedBox(width: Responsive.spacing(context, 12)),
-            Text(
-              label,
-              style: context.appTheme.body3.copyWith(
-                color: AppColors.textPrimary,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: Responsive.iconSize(context, 16),
+                color: AppColors.primary,
               ),
-            ),
-          ],
+              SizedBox(width: Responsive.spacing(context, 6)),
+              Text(
+                label,
+                style: context.appTheme.body3.copyWith(
+                  color: AppColors.primary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

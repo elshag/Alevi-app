@@ -275,6 +275,18 @@ mixin _$TaskStore on _TaskStore, Store {
     );
   }
 
+  late final _$planTaskForTodayUsingCurrentTimeBlockAsyncAction = AsyncAction(
+    '_TaskStore.planTaskForTodayUsingCurrentTimeBlock',
+    context: context,
+  );
+
+  @override
+  Future<void> planTaskForTodayUsingCurrentTimeBlock(String id) {
+    return _$planTaskForTodayUsingCurrentTimeBlockAsyncAction.run(
+      () => super.planTaskForTodayUsingCurrentTimeBlock(id),
+    );
+  }
+
   late final _$unplanTaskAsyncAction = AsyncAction(
     '_TaskStore.unplanTask',
     context: context,

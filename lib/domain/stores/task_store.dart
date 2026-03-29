@@ -1,17 +1,19 @@
-import 'package:mobx/mobx.dart';
-import 'package:injectable/injectable.dart';
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
-import '../entities/task.dart';
-import '../entities/task_status.dart';
-import '../../data/datasources/task_firestore_service.dart';
-import '../../core/services/task_timer_service.dart';
-import '../../core/services/app_date_service.dart';
-import '../../core/services/reminder_service.dart';
+import 'package:injectable/injectable.dart';
+import 'package:mobx/mobx.dart';
+
 import '../../core/injection/injection.dart';
 import '../../core/services/analytics_events.dart';
 import '../../core/services/analytics_service.dart';
+import '../../core/services/app_date_service.dart';
+import '../../core/services/reminder_service.dart';
+import '../../core/services/task_timer_service.dart';
+import '../../data/datasources/task_firestore_service.dart';
+import '../entities/task.dart';
+import '../entities/task_status.dart';
 import 'auth_store.dart';
-import 'dart:async';
 
 part 'task_store.g.dart';
 
@@ -455,6 +457,11 @@ abstract class _TaskStore with Store {
         errorMessage = 'Failed to add task to today\'s plan';
       }
     }
+  }
+
+  @action
+  Future<void> planTaskForTodayUsingCurrentTimeBlock(String id) async {
+    await planTaskForToday(id, _plannedBlockForHour(DateTime.now().hour));
   }
 
   @action

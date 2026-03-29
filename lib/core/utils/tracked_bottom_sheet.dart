@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../injection/injection.dart';
 import '../services/analytics_events.dart';
 import '../services/analytics_service.dart';
@@ -17,6 +18,7 @@ Future<T?> showTrackedModalBottomSheet<T>({
 
   return showModalBottomSheet<T>(
     context: context,
+    barrierColor: Colors.transparent,
     isScrollControlled: isScrollControlled,
     backgroundColor: backgroundColor,
     routeSettings: RouteSettings(name: modalName),
