@@ -15,6 +15,7 @@ import '../../../domain/entities/task.dart';
 import '../../../domain/entities/task_status.dart';
 import '../../../domain/stores/task_store.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/utils/tracked_bottom_sheet.dart';
 import '../../../core/utils/localization_extension.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
@@ -163,8 +164,9 @@ class TimelineView extends HookWidget {
         AddTaskRoute(initialDate: dateOnly, initialHour: slot.hour),
       );
     } else {
-      showModalBottomSheet(
+      showTrackedModalBottomSheet(
         context: context,
+        modalName: 'login_modal_sheet',
         isScrollControlled: true,
         backgroundColor: Colors.transparent,
         builder: (context) => const LoginModal(),

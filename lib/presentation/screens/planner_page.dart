@@ -13,7 +13,10 @@ import '../../domain/stores/task_store.dart';
 import '../../domain/entities/draft_plan.dart';
 import '../../core/injection/injection.dart';
 import '../../core/services/ai_planning_service.dart';
+import '../../core/services/analytics_events.dart';
+import '../../core/services/analytics_service.dart';
 import '../../core/services/app_navigator.dart';
+import '../../core/utils/tracked_bottom_sheet.dart';
 import '../navigation/app_router.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
@@ -40,6 +43,7 @@ class PlannerPage extends HookWidget {
   final authStore = getIt<AuthStore>();
   final taskStore = getIt<TaskStore>();
   final aiPlanningService = getIt<AiPlanningService>();
+  final analyticsService = getIt<AnalyticsService>();
   final appNavigator = getIt<AppNavigator>();
   @override
   Widget build(BuildContext context) {
@@ -92,8 +96,9 @@ class PlannerPage extends HookWidget {
       BuildContext context,
       MultiDayDraftPlan multiDayPlan,
     ) async {
-      final action = await showModalBottomSheet<PlanPreviewAction>(
+      final action = await showTrackedModalBottomSheet<PlanPreviewAction>(
         context: context,
+        modalName: 'multi_day_plan_preview_modal_sheet',
         isScrollControlled: true,
         backgroundColor: Colors.transparent,
         builder: (modalContext) => MultiDayPlanPreviewModal(
@@ -140,8 +145,9 @@ class PlannerPage extends HookWidget {
       BuildContext context,
       DraftPlan draftPlan,
     ) async {
-      final action = await showModalBottomSheet<PlanPreviewAction>(
+      final action = await showTrackedModalBottomSheet<PlanPreviewAction>(
         context: context,
+        modalName: 'ai_plan_preview_modal_sheet',
         isScrollControlled: true,
         backgroundColor: Colors.transparent,
         builder: (modalContext) => AiPlanPreviewModal(
@@ -186,8 +192,9 @@ class PlannerPage extends HookWidget {
 
     void handleAiPlanMyDay() async {
       if (!authStore.isAuthenticated) {
-        showModalBottomSheet(
+        showTrackedModalBottomSheet(
           context: context,
+          modalName: 'login_modal_sheet',
           isScrollControlled: true,
           backgroundColor: Colors.transparent,
           builder: (context) => const LoginModal(),
@@ -199,8 +206,9 @@ class PlannerPage extends HookWidget {
 
       if (unplannedTasks.isEmpty) {
         if (context.mounted) {
-          showModalBottomSheet(
+          showTrackedModalBottomSheet(
             context: context,
+            modalName: 'no_tasks_modal_sheet',
             isScrollControlled: true,
             backgroundColor: Colors.transparent,
             builder: (context) => NoTasksModal(
@@ -219,6 +227,23 @@ class PlannerPage extends HookWidget {
             authStore: authStore,
             aiPlanningService: aiPlanningService,
           );
+          analyticsService.logEvent(
+            name: AnalyticsEvents.planGenerated,
+            parameters: {AnalyticsParams.planType: 'multi_day'},
+          );
+          final hasOverload =
+              multiDayPlan.explanations.any(
+                (e) =>
+                    e.toLowerCase().contains('overbooked') ||
+                    e.toLowerCase().contains('overload'),
+              ) ||
+              multiDayPlan.unplannedTasks.isNotEmpty;
+          if (hasOverload) {
+            analyticsService.logEvent(
+              name: AnalyticsEvents.overloadDetected,
+              parameters: {AnalyticsParams.planType: 'multi_day'},
+            );
+          }
 
           currentMultiDayDraftPlan.value = multiDayPlan;
 
@@ -230,6 +255,23 @@ class PlannerPage extends HookWidget {
             authStore: authStore,
             aiPlanningService: aiPlanningService,
           );
+          analyticsService.logEvent(
+            name: AnalyticsEvents.planGenerated,
+            parameters: {AnalyticsParams.planType: 'single_day'},
+          );
+          final hasOverload =
+              draftPlan.explanations.any(
+                (e) =>
+                    e.toLowerCase().contains('overbooked') ||
+                    e.toLowerCase().contains('overload'),
+              ) ||
+              draftPlan.unplannedTasks.isNotEmpty;
+          if (hasOverload) {
+            analyticsService.logEvent(
+              name: AnalyticsEvents.overloadDetected,
+              parameters: {AnalyticsParams.planType: 'single_day'},
+            );
+          }
 
           currentDraftPlan.value = draftPlan;
 
@@ -238,6 +280,10 @@ class PlannerPage extends HookWidget {
           }
         }
       } catch (e) {
+        analyticsService.logEvent(
+          name: AnalyticsEvents.planFailed,
+          parameters: {AnalyticsParams.reason: e.toString()},
+        );
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(

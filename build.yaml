@@ -13,3 +13,6 @@ targets:
       mobx_codegen:mobx_generator:
         generate_for:
           - lib/**/*.dart
+      auto_route_generator:auto_route_generator:
+        generate_for:
+          - lib/**/*.dart

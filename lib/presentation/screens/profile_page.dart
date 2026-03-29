@@ -15,6 +15,7 @@ import '../../core/services/active_hours_service.dart';
 import '../../core/services/onboarding_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
+import '../../core/utils/tracked_bottom_sheet.dart';
 import '../theme/app_colors.dart';
 import '../widgets/custom_icons.dart';
 
@@ -816,8 +817,9 @@ class _LanguageCard extends StatelessWidget {
     BuildContext context,
     LanguageStore languageStore,
   ) {
-    showModalBottomSheet(
+    showTrackedModalBottomSheet(
       context: context,
+      modalName: 'language_selector_modal_sheet',
       backgroundColor: AppColors.cardBackground.withOpacity(0),
       isScrollControlled: true,
       builder: (context) =>

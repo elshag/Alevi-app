@@ -10,6 +10,7 @@ import '../../core/injection/injection.dart';
 import '../../core/services/app_navigator.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
+import '../../core/utils/tracked_bottom_sheet.dart';
 import '../../domain/stores/add_task_store.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_colors.dart';
@@ -60,8 +61,9 @@ class AddTaskPage extends HookWidget {
     }, [titleController, descriptionController, timeEstimateController, store]);
 
     void openReminderPicker() {
-      showModalBottomSheet(
+      showTrackedModalBottomSheet(
         context: context,
+        modalName: 'reminder_picker_modal_sheet',
         isScrollControlled: true,
         backgroundColor: Colors.transparent,
         builder: (modalContext) => ReminderPickerModal(
@@ -152,8 +154,9 @@ class AddTaskPage extends HookWidget {
                             SizedBox(height: Responsive.spacing(context, 24)),
                             FilledButton(
                               onPressed: () {
-                                showModalBottomSheet(
+                                showTrackedModalBottomSheet(
                                   context: context,
+                                  modalName: 'login_modal_sheet',
                                   isScrollControlled: true,
                                   backgroundColor: Colors.transparent,
                                   builder: (ctx) => const LoginModal(),

@@ -18,6 +18,7 @@ import 'package:alevi/core/services/ai_planning_service.dart' as _i593;
 import 'package:alevi/core/services/ai_service.dart' as _i491;
 import 'package:alevi/core/services/ai_statistics_service.dart' as _i646;
 import 'package:alevi/core/services/ai_task_creation_service.dart' as _i915;
+import 'package:alevi/core/services/analytics_service.dart' as _i869;
 import 'package:alevi/core/services/app_date_service.dart' as _i847;
 import 'package:alevi/core/services/app_navigator.dart' as _i906;
 import 'package:alevi/core/services/coach_conversation_persistence_service.dart'
@@ -63,6 +64,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i757.FocusTimerPersistenceService(),
     );
     gh.singleton<_i206.AiConfigService>(() => _i206.AiConfigService());
+    gh.singleton<_i869.AnalyticsService>(() => _i869.AnalyticsService());
     gh.singleton<_i773.ReminderService>(() => _i773.ReminderService());
     gh.singleton<_i456.CoachConversationPersistenceService>(
       () => _i456.CoachConversationPersistenceService(),

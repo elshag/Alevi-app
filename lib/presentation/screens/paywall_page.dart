@@ -6,6 +6,8 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'dart:math' as math;
 import '../../core/utils/responsive.dart';
 import '../../core/injection/injection.dart';
+import '../../core/services/analytics_events.dart';
+import '../../core/services/analytics_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/common/close_button.dart' as custom;
 import '../widgets/paywall/visual_preview_section.dart';
@@ -18,6 +20,7 @@ class PaywallPage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final subscriptionStore = getIt<SubscriptionStore>();
+    final analyticsService = getIt<AnalyticsService>();
     final _pageController = usePageController();
     final _currentPage = useState(0);
     final _backgroundAnimationController = useAnimationController(
@@ -45,6 +48,9 @@ class PaywallPage extends HookWidget {
     );
 
     useEffect(() {
+      analyticsService.logEvent(
+        name: AnalyticsEvents.subscriptionPaywallViewed,
+      );
       _backgroundAnimationController.repeat();
       _pulseController.repeat(reverse: true);
       _fadeController.forward();
@@ -197,7 +203,10 @@ class PaywallPage extends HookWidget {
                           SizedBox(height: Responsive.spacing(context, 12)),
                           _SocialProofBanner(),
                           SizedBox(height: Responsive.spacing(context, 16)),
-                          _PricingSection(subscriptionStore: subscriptionStore),
+                          _PricingSection(
+                            subscriptionStore: subscriptionStore,
+                            analyticsService: analyticsService,
+                          ),
                           SizedBox(height: Responsive.spacing(context, 12)),
                           _TrialInfo(),
                           SizedBox(height: Responsive.spacing(context, 16)),
@@ -871,8 +880,12 @@ class _SocialProofBanner extends StatelessWidget {
 // Enhanced Pricing Section
 class _PricingSection extends StatelessWidget {
   final SubscriptionStore subscriptionStore;
+  final AnalyticsService analyticsService;
 
-  const _PricingSection({required this.subscriptionStore});
+  const _PricingSection({
+    required this.subscriptionStore,
+    required this.analyticsService,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -922,6 +935,12 @@ class _PricingSection extends StatelessWidget {
             isLoading: subscriptionStore.isLoading,
             onTap: () async {
               await subscriptionStore.purchaseSubscription('monthly');
+              if (subscriptionStore.isSubscribed) {
+                analyticsService.logEvent(
+                  name: AnalyticsEvents.subscriptionStarted,
+                  parameters: {AnalyticsParams.subscriptionType: 'monthly'},
+                );
+              }
               if (subscriptionStore.isSubscribed && context.mounted) {
                 Navigator.of(context).pop();
               } else if (subscriptionStore.errorMessage != null &&
@@ -946,6 +965,12 @@ class _PricingSection extends StatelessWidget {
             isLoading: subscriptionStore.isLoading,
             onTap: () async {
               await subscriptionStore.purchaseSubscription('annual');
+              if (subscriptionStore.isSubscribed) {
+                analyticsService.logEvent(
+                  name: AnalyticsEvents.subscriptionStarted,
+                  parameters: {AnalyticsParams.subscriptionType: 'annual'},
+                );
+              }
               if (subscriptionStore.isSubscribed && context.mounted) {
                 Navigator.of(context).pop();
               } else if (subscriptionStore.errorMessage != null &&

@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../../domain/stores/auth_store.dart';
 import '../../../core/injection/injection.dart';
+import '../../../core/services/analytics_events.dart';
+import '../../../core/services/analytics_service.dart';
 import '../../../core/services/app_navigator.dart';
+import '../../../core/utils/tracked_bottom_sheet.dart';
 import '../../navigation/app_router.dart';
 import '../../../core/utils/responsive.dart';
 import '../../theme/app_colors.dart';
@@ -15,6 +18,7 @@ class CreateTaskFAB extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authStore = getIt<AuthStore>();
+    final analyticsService = getIt<AnalyticsService>();
     final appNavigator = getIt<AppNavigator>();
 
     return Observer(
@@ -22,11 +26,20 @@ class CreateTaskFAB extends StatelessWidget {
         final isAuthenticated = authStore.isAuthenticated;
         return FloatingActionButton(
           onPressed: () {
+            analyticsService.logEvent(
+              name: AnalyticsEvents.dashboardAddTaskClicked,
+              parameters: {
+                AnalyticsParams.authState: isAuthenticated
+                    ? 'authenticated'
+                    : 'guest',
+              },
+            );
             if (isAuthenticated) {
               appNavigator.push(AddTaskRoute());
             } else {
-              showModalBottomSheet(
+              showTrackedModalBottomSheet(
                 context: context,
+                modalName: 'login_modal_sheet',
                 isScrollControlled: true,
                 backgroundColor: Colors.transparent,
                 builder: (context) => const LoginModal(),

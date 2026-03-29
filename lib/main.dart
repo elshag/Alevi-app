@@ -8,6 +8,7 @@ import 'firebase_options.dart';
 import 'presentation/theme/app_theme.dart';
 import 'presentation/navigation/app_router.dart';
 import 'core/injection/injection.dart';
+import 'core/services/analytics_service.dart';
 import 'core/services/push_notification_service.dart';
 import 'domain/stores/auth_store.dart';
 import 'domain/stores/focus_store.dart';
@@ -30,8 +31,15 @@ void main() async {
   await getIt<FocusStore>().restoreFromPersistence();
 
   final authStore = getIt<AuthStore>();
+  final analyticsService = getIt<AnalyticsService>();
   final pushNotificationService = getIt<PushNotificationService>();
   final taskStore = getIt<TaskStore>();
+
+  try {
+    await analyticsService.initialize();
+  } catch (e) {
+    debugPrint('Failed to initialize analytics: $e');
+  }
 
   try {
     await pushNotificationService.initialize();
@@ -57,6 +65,7 @@ void main() async {
   }
 
   await authStore.initiate();
+  await analyticsService.syncUserId();
 
   final languageStore = getIt<LanguageStore>();
   await languageStore.initialize();
@@ -71,7 +80,13 @@ void main() async {
     ),
   );
 
-  runApp(MyApp(routerConfig: appRouter.config()));
+  runApp(
+    MyApp(
+      routerConfig: appRouter.config(
+        navigatorObservers: () => [analyticsService.routeObserver],
+      ),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {

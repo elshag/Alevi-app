@@ -7,6 +7,8 @@ import '../../domain/stores/coach_store.dart';
 import '../../domain/stores/auth_store.dart';
 import '../../domain/entities/user_type.dart';
 import '../../core/injection/injection.dart';
+import '../../core/services/analytics_events.dart';
+import '../../core/services/analytics_service.dart';
 import '../../core/services/app_navigator.dart';
 import '../navigation/app_router.dart';
 import '../../core/utils/responsive.dart';
@@ -28,9 +30,14 @@ class CoachPage extends HookWidget {
     final scrollController = useScrollController();
     final coachStore = useMemoized(() => getIt<CoachStore>());
     final authStore = useMemoized(() => getIt<AuthStore>());
+    final analyticsService = useMemoized(() => getIt<AnalyticsService>());
     final appNavigator = useMemoized(() => getIt<AppNavigator>());
 
     useEffect(() {
+      analyticsService.logEvent(
+        name: AnalyticsEvents.aiChatOpened,
+        parameters: {AnalyticsParams.sourceScreen: 'coach_page'},
+      );
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final l10n = AppLocalizations.of(context);
         if (l10n != null) {
@@ -52,6 +59,12 @@ class CoachPage extends HookWidget {
       }
 
       if (messageController.text.trim().isEmpty) return;
+      analyticsService.logEvent(
+        name: AnalyticsEvents.aiMessageSent,
+        parameters: {
+          AnalyticsParams.messageLength: messageController.text.trim().length,
+        },
+      );
       final l10n = AppLocalizations.of(context);
       if (l10n != null) {
         coachStore.updateLocalization(l10n);

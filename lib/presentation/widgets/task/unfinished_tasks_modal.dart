@@ -7,6 +7,7 @@ import '../../../domain/stores/task_store.dart';
 import '../../../core/injection/injection.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/utils/localization_extension.dart';
+import '../../../core/utils/tracked_bottom_sheet.dart';
 import '../../theme/app_colors.dart';
 import '../custom_icons.dart';
 import 'task_estimate_modal.dart';
@@ -126,8 +127,9 @@ class UnfinishedTasksModal extends StatelessWidget {
       return;
     }
     if (!context.mounted) return;
-    showModalBottomSheet(
+    showTrackedModalBottomSheet(
       context: context,
+      modalName: 'task_estimate_modal_sheet',
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (modalContext) => TaskEstimateModal(
@@ -140,8 +142,9 @@ class UnfinishedTasksModal extends StatelessWidget {
   }
 
   void _showPlannedBlockPicker(BuildContext context, Task task) {
-    showModalBottomSheet(
+    showTrackedModalBottomSheet(
       context: context,
+      modalName: 'planned_block_picker_modal_sheet',
       backgroundColor: Colors.transparent,
       builder: (sheetContext) => Container(
         padding: EdgeInsets.all(Responsive.spacing(context, 24)),

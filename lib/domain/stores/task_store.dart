@@ -7,6 +7,9 @@ import '../../data/datasources/task_firestore_service.dart';
 import '../../core/services/task_timer_service.dart';
 import '../../core/services/app_date_service.dart';
 import '../../core/services/reminder_service.dart';
+import '../../core/injection/injection.dart';
+import '../../core/services/analytics_events.dart';
+import '../../core/services/analytics_service.dart';
 import 'auth_store.dart';
 import 'dart:async';
 
@@ -216,6 +219,10 @@ abstract class _TaskStore with Store {
       isLoading = true;
       errorMessage = null;
       final createdTask = await _taskFirestoreService.createTask(userId, task);
+      getIt<AnalyticsService>().logEvent(
+        name: AnalyticsEvents.taskCreated,
+        parameters: {AnalyticsParams.taskId: createdTask.id},
+      );
 
       if (createdTask.reminder != null) {
         await _reminderService.scheduleReminder(
@@ -241,6 +248,10 @@ abstract class _TaskStore with Store {
     try {
       await _reminderService.cancelReminder(id);
       await _taskFirestoreService.deleteTask(userId, id);
+      getIt<AnalyticsService>().logEvent(
+        name: AnalyticsEvents.taskDeleted,
+        parameters: {AnalyticsParams.taskId: id},
+      );
     } catch (e) {
       debugPrint('Error removing task: $e');
       errorMessage = 'Failed to remove task';

@@ -8,6 +8,7 @@ class _HomePageContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appNavigator = getIt<AppNavigator>();
+    final analyticsService = getIt<AnalyticsService>();
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -18,7 +19,12 @@ class _HomePageContent extends StatelessWidget {
                 child: _AppHeader(
                   title: context.l10n.appTitle,
                   actionIcon: CustomIcons.sparkles,
-                  onActionTap: () => appNavigator.navigate(const CoachRoute()),
+                  onActionTap: () {
+                    analyticsService.logEvent(
+                      name: AnalyticsEvents.dashboardCoachClicked,
+                    );
+                    appNavigator.navigate(const CoachRoute());
+                  },
                 ),
               ),
               SliverToBoxAdapter(

@@ -7,8 +7,11 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import '../../domain/stores/task_store.dart';
 import '../../domain/entities/task_status.dart';
 import '../../core/injection/injection.dart';
+import '../../core/services/analytics_events.dart';
+import '../../core/services/analytics_service.dart';
 import '../../core/services/app_navigator.dart';
 import '../../core/services/app_date_service.dart';
+import '../../core/utils/tracked_bottom_sheet.dart';
 import '../navigation/app_router.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/utils/localization_extension.dart';
@@ -56,8 +59,9 @@ class HomePage extends HookWidget {
             final unfinishedTasks = taskStore.unfinishedPreviousDayTasks;
             if (unfinishedTasks.isNotEmpty && context.mounted) {
               hasShownModal.value = true;
-              showModalBottomSheet(
+              showTrackedModalBottomSheet(
                 context: context,
+                modalName: 'unfinished_tasks_modal_sheet',
                 isScrollControlled: true,
                 backgroundColor: Colors.transparent,
                 builder: (modalContext) => UnfinishedTasksModal(

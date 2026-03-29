@@ -6,6 +6,7 @@ class _QuickActionsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appNavigator = getIt<AppNavigator>();
+    final analyticsService = getIt<AnalyticsService>();
     return Padding(
       padding: Responsive.horizontalPadding(context),
       child: Column(
@@ -23,7 +24,12 @@ class _QuickActionsSection extends StatelessWidget {
                           child: QuickActionCard(
                             icon: CustomIcons.trendingUp,
                             title: context.l10n.smartPlan,
-                            onTap: () => appNavigator.navigate(PlannerRoute()),
+                            onTap: () {
+                              analyticsService.logEvent(
+                                name: AnalyticsEvents.dashboardSmartPlanClicked,
+                              );
+                              appNavigator.navigate(PlannerRoute());
+                            },
                           ),
                         ),
                         SizedBox(width: Responsive.spacing(context, 12)),
@@ -31,8 +37,12 @@ class _QuickActionsSection extends StatelessWidget {
                           child: QuickActionCard(
                             icon: CustomIcons.timer,
                             title: context.l10n.focusMode,
-                            onTap: () =>
-                                appNavigator.navigate(const FocusRoute()),
+                            onTap: () {
+                              analyticsService.logEvent(
+                                name: AnalyticsEvents.dashboardFocusModeClicked,
+                              );
+                              appNavigator.navigate(const FocusRoute());
+                            },
                           ),
                         ),
                       ],
@@ -42,14 +52,23 @@ class _QuickActionsSection extends StatelessWidget {
                         QuickActionCard(
                           icon: CustomIcons.trendingUp,
                           title: context.l10n.smartPlan,
-                          onTap: () => appNavigator.navigate(PlannerRoute()),
+                          onTap: () {
+                            analyticsService.logEvent(
+                              name: AnalyticsEvents.dashboardSmartPlanClicked,
+                            );
+                            appNavigator.navigate(PlannerRoute());
+                          },
                         ),
                         SizedBox(width: Responsive.spacing(context, 12)),
                         QuickActionCard(
                           icon: CustomIcons.timer,
                           title: context.l10n.focusMode,
-                          onTap: () =>
-                              appNavigator.navigate(const FocusRoute()),
+                          onTap: () {
+                            analyticsService.logEvent(
+                              name: AnalyticsEvents.dashboardFocusModeClicked,
+                            );
+                            appNavigator.navigate(const FocusRoute());
+                          },
                         ),
                       ],
                     );
@@ -64,6 +83,7 @@ class _QuickActionsSection extends StatelessWidget {
 class _ActiveTasksTab extends StatelessWidget {
   _ActiveTasksTab();
   final AuthStore authStore = getIt<AuthStore>();
+  final AnalyticsService analyticsService = getIt<AnalyticsService>();
   @override
   Widget build(BuildContext context) {
     final taskStore = getIt<TaskStore>();
@@ -91,10 +111,15 @@ class _ActiveTasksTab extends StatelessWidget {
                 task: task,
                 onTap: () {},
                 onStart: () async {
+                  analyticsService.logEvent(
+                    name: AnalyticsEvents.dashboardTaskStartClicked,
+                    parameters: {AnalyticsParams.taskId: task.id},
+                  );
                   final success = await taskStore.startTask(task.id);
                   if (!success && context.mounted) {
-                    showModalBottomSheet(
+                    showTrackedModalBottomSheet(
                       context: context,
+                      modalName: 'task_estimate_modal_sheet',
                       isScrollControlled: true,
                       backgroundColor: Colors.transparent,
                       builder: (modalContext) => TaskEstimateModal(
@@ -106,7 +131,13 @@ class _ActiveTasksTab extends StatelessWidget {
                     );
                   }
                 },
-                onComplete: () => taskStore.completeTask(task.id),
+                onComplete: () {
+                  analyticsService.logEvent(
+                    name: AnalyticsEvents.dashboardTaskCompleteClicked,
+                    parameters: {AnalyticsParams.taskId: task.id},
+                  );
+                  taskStore.completeTask(task.id);
+                },
                 index: index,
               ),
             );
