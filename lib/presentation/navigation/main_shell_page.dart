@@ -1,3 +1,4 @@
+import 'package:alevi/core/utils/widget_extension.dart';
 import 'package:alevi/presentation/navigation/app_router.gr.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
@@ -39,10 +40,7 @@ class MainShellPage extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Container(
-                padding: EdgeInsets.only(
-                  top: Responsive.spacing(navContext, 8),
-                ),
+              child: SizedBox(
                 height: Responsive.spacing(navContext, 70),
                 child: Observer(
                   builder: (_) => Row(
@@ -75,7 +73,7 @@ class MainShellPage extends StatelessWidget {
                         onTap: () => tabsRouter.setActiveIndex(3),
                       ),
                     ],
-                  ),
+                  ).paddingOnly(bottom: Responsive.spacing(navContext, 16)),
                 ),
               ),
             );

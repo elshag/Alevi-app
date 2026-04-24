@@ -7,10 +7,33 @@ import 'analytics_events.dart';
 
 @singleton
 class AnalyticsService {
-  final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  FirebaseAnalytics? _analytics;
+  FirebaseAuth? _auth;
   final NavigatorObserver routeObserver = _AnalyticsRouteObserver();
   bool _initialized = false;
+
+  AnalyticsService() {
+    try {
+      _analytics = FirebaseAnalytics.instance;
+    } on FirebaseException catch (e) {
+      // Allows widget tests / early startup to run without Firebase.initializeApp().
+      debugPrint('Analytics disabled (Firebase not ready): ${e.code}');
+      _analytics = null;
+    } catch (e) {
+      debugPrint('Analytics disabled (unexpected): $e');
+      _analytics = null;
+    }
+
+    try {
+      _auth = FirebaseAuth.instance;
+    } on FirebaseException catch (e) {
+      debugPrint('Auth not ready (Firebase not ready): ${e.code}');
+      _auth = null;
+    } catch (e) {
+      debugPrint('Auth not ready (unexpected): $e');
+      _auth = null;
+    }
+  }
 
   bool get isInitialized => _initialized;
 
@@ -19,10 +42,16 @@ class AnalyticsService {
       return;
     }
 
+    final analytics = _analytics;
+    if (analytics == null) {
+      _initialized = true;
+      return;
+    }
+
     try {
-      await _analytics.setAnalyticsCollectionEnabled(true);
+      await analytics.setAnalyticsCollectionEnabled(true);
       await syncUserId();
-      await _analytics.logAppOpen();
+      await analytics.logAppOpen();
       await logEvent(
         name: AnalyticsEvents.appOpened,
         parameters: {AnalyticsParams.source: AnalyticsParams.startup},
@@ -38,20 +67,24 @@ class AnalyticsService {
     required String name,
     Map<String, Object>? parameters,
   }) async {
+    final analytics = _analytics;
+    if (analytics == null) return;
     final mergedParams = <String, Object>{...?parameters};
-    final userId = _auth.currentUser?.uid;
+    final userId = _auth?.currentUser?.uid;
     if (userId != null && userId.isNotEmpty) {
       mergedParams[AnalyticsParams.userId] = userId;
     }
-    await _analytics.logEvent(
+    await analytics.logEvent(
       name: name,
       parameters: mergedParams.isEmpty ? null : mergedParams,
     );
   }
 
   Future<void> syncUserId() async {
-    final userId = _auth.currentUser?.uid;
-    await _analytics.setUserId(id: userId);
+    final analytics = _analytics;
+    if (analytics == null) return;
+    final userId = _auth?.currentUser?.uid;
+    await analytics.setUserId(id: userId);
   }
 }
 

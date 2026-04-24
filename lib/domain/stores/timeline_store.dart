@@ -1,5 +1,6 @@
-import 'package:mobx/mobx.dart';
 import 'package:injectable/injectable.dart';
+import 'package:mobx/mobx.dart';
+
 import '../entities/task.dart';
 import '../entities/task_status.dart';
 import 'day_range_store.dart';
@@ -93,31 +94,37 @@ abstract class _TimelineStore with Store {
     required DateTime? selectedDate,
   }) async {
     final task = draggedTask;
+
     final taskId = draggedTaskId;
-    _clearDragState();
     if (task == null || taskId == null) return;
 
-    final (newHour, newMinute) = timeFromPosition(finalTop);
-    final date = selectedDate ?? DateTime.now();
-    final newStartTime = DateTime(
-      date.year,
-      date.month,
-      date.day,
-      newHour,
-      newMinute,
-    );
-    final duration = task.estimate ?? 30;
-    final newEndTime = newStartTime.add(Duration(minutes: duration));
-    final plannedBlock = _plannedBlockForHour(newHour);
+    try {
+      final (newHour, newMinute) = timeFromPosition(finalTop);
+      final date = selectedDate ?? DateTime.now();
+      final newStartTime = DateTime(
+        date.year,
+        date.month,
+        date.day,
+        newHour,
+        newMinute,
+      );
+      final duration = task.estimate ?? 30;
+      final newEndTime = newStartTime.add(Duration(minutes: duration));
+      final plannedBlock = _plannedBlockForHour(newHour);
 
-    final updatedTask = task.copyWith(
-      startTime: newStartTime,
-      endTime: newEndTime,
-      plannedBlock: plannedBlock,
-
-      plannedForDate: date,
-    );
-    await _taskStore.updateTask(updatedTask);
+      final updatedTask = task.copyWith(
+        startTime: newStartTime,
+        endTime: newEndTime,
+        plannedBlock: plannedBlock,
+        plannedForDate: date,
+        status: task.status == TaskStatus.completed
+            ? TaskStatus.completed
+            : TaskStatus.planned,
+      );
+      await _taskStore.updateTask(updatedTask);
+    } finally {
+      _clearDragState();
+    }
   }
 
   @action

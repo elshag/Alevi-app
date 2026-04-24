@@ -1,12 +1,13 @@
-import 'package:mobx/mobx.dart';
 import 'package:injectable/injectable.dart';
+import 'package:mobx/mobx.dart';
+
+import '../../core/services/ai_planning_service.dart';
+import '../entities/draft_plan.dart';
 import '../entities/schedule_item.dart';
 import '../entities/task.dart';
 import '../entities/task_status.dart';
-import '../entities/draft_plan.dart';
 import '../stores/auth_store.dart';
 import '../stores/task_store.dart';
-import '../../core/services/ai_planning_service.dart';
 
 part 'planner_store.g.dart';
 
@@ -117,10 +118,14 @@ abstract class _PlannerStore with Store {
   }
 
   void _updateSingleDaySchedule() {
-    final todayTasks = _taskStore.todayTasks;
+    final selectedDayTasks = _getTasksForDate(selectedDate);
 
-    final morningTasks = todayTasks
-        .where((t) => t.plannedBlock == PlannedBlock.morning)
+    final morningTasks = selectedDayTasks
+        .where(
+          (t) =>
+              t.plannedBlock == PlannedBlock.morning &&
+              t.status != TaskStatus.completed,
+        )
         .map(
           (t) => ScheduleTask(
             title: t.title,
@@ -132,8 +137,12 @@ abstract class _PlannerStore with Store {
         )
         .toList();
 
-    final afternoonTasks = todayTasks
-        .where((t) => t.plannedBlock == PlannedBlock.afternoon)
+    final afternoonTasks = selectedDayTasks
+        .where(
+          (t) =>
+              t.plannedBlock == PlannedBlock.afternoon &&
+              t.status != TaskStatus.completed,
+        )
         .map(
           (t) => ScheduleTask(
             title: t.title,
@@ -145,8 +154,12 @@ abstract class _PlannerStore with Store {
         )
         .toList();
 
-    final eveningTasks = todayTasks
-        .where((t) => t.plannedBlock == PlannedBlock.evening)
+    final eveningTasks = selectedDayTasks
+        .where(
+          (t) =>
+              t.plannedBlock == PlannedBlock.evening &&
+              t.status != TaskStatus.completed,
+        )
         .map(
           (t) => ScheduleTask(
             title: t.title,
@@ -288,24 +301,17 @@ abstract class _PlannerStore with Store {
     final allTasks = _taskStore.tasks;
     final dateKey = DateTime(date.year, date.month, date.day);
 
-    if (plannedByDate.containsKey(dateKey)) {
-      final periods = plannedByDate[dateKey]!;
-      final taskIds = periods
-          .expand((p) => p.tasks.map((t) => t.taskId))
-          .whereType<String>()
-          .toSet();
-      return allTasks.where((t) => taskIds.contains(t.id)).toList();
-    }
-
     return allTasks.where((task) {
       if (task.plannedForDate == null) return false;
+      if (task.plannedBlock == null) return false;
       final plannedDate = DateTime(
         task.plannedForDate!.year,
         task.plannedForDate!.month,
         task.plannedForDate!.day,
       );
       if (plannedDate != dateKey) return false;
-      return task.status == TaskStatus.planned && task.plannedBlock != null;
+      return task.status == TaskStatus.planned ||
+          task.status == TaskStatus.inProgress;
     }).toList();
   }
 

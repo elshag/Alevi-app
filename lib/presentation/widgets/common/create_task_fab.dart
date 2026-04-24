@@ -25,6 +25,7 @@ class CreateTaskFAB extends StatelessWidget {
       builder: (_) {
         final isAuthenticated = authStore.isAuthenticated;
         return FloatingActionButton(
+          heroTag: null,
           onPressed: () {
             analyticsService.logEvent(
               name: AnalyticsEvents.dashboardAddTaskClicked,

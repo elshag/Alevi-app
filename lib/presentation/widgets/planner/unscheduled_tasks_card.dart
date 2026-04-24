@@ -38,6 +38,7 @@ class UnscheduledTasksCard extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final isExpanded = useState(false);
+    final schedulingTaskIds = useState<Set<String>>(<String>{});
     final expandController = useAnimationController(
       duration: const Duration(milliseconds: 300),
     );
@@ -56,10 +57,17 @@ class UnscheduledTasksCard extends HookWidget {
       }
     }
 
-    void handleSchedule(Task task, int hour) {
+    Future<void> handleSchedule(Task task, int hour) async {
       HapticFeedback.mediumImpact();
       if (onQuickSchedule != null) {
-        onQuickSchedule!(task, hour);
+        if (schedulingTaskIds.value.contains(task.id)) return;
+        schedulingTaskIds.value = {...schedulingTaskIds.value, task.id};
+        try {
+          await onQuickSchedule!(task, hour);
+        } finally {
+          final next = {...schedulingTaskIds.value}..remove(task.id);
+          schedulingTaskIds.value = next;
+        }
       }
     }
 
@@ -276,10 +284,15 @@ class UnscheduledTasksCard extends HookWidget {
                                     ),
                                   ),
                                   GestureDetector(
-                                    onTap: () {
-                                      final nextHour = DateTime.now().hour + 1;
-                                      handleSchedule(task, nextHour);
-                                    },
+                                    onTap: schedulingTaskIds.value
+                                            .contains(task.id)
+                                        ? null
+                                        : () async {
+                                            final nextHour =
+                                                (DateTime.now().hour + 1)
+                                                    .clamp(6, 23);
+                                            await handleSchedule(task, nextHour);
+                                          },
                                     child: Container(
                                       padding: EdgeInsets.symmetric(
                                         horizontal: Responsive.spacing(
@@ -297,12 +310,33 @@ class UnscheduledTasksCard extends HookWidget {
                                           Responsive.borderRadius(context, 6),
                                         ),
                                       ),
-                                      child: Text(
-                                        context.l10n.schedule,
-                                        style: context.appTheme.body3.copyWith(
-                                          color: Colors.white,
-                                        ),
-                                      ),
+                                      child: schedulingTaskIds.value
+                                              .contains(task.id)
+                                          ? SizedBox(
+                                              width: Responsive.iconSize(
+                                                context,
+                                                14,
+                                              ),
+                                              height: Responsive.iconSize(
+                                                context,
+                                                14,
+                                              ),
+                                              child:
+                                                  const CircularProgressIndicator(
+                                                strokeWidth: 2,
+                                                valueColor:
+                                                    AlwaysStoppedAnimation(
+                                                  Colors.white,
+                                                ),
+                                              ),
+                                            )
+                                          : Text(
+                                              context.l10n.schedule,
+                                              style: context.appTheme.body3
+                                                  .copyWith(
+                                                color: Colors.white,
+                                              ),
+                                            ),
                                     ),
                                   ),
                                 ],
